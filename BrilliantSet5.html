@@ -4,145 +4,382 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Studycare - Mathematics Brilliant Model Paper 4 (Forensic)</title>
+
+<!-- Tailwind -->
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-  tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins','sans-serif'] }, colors: { primary:'#0ea5e9', primaryDark:'#0284c7', correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8' } } } }
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Poppins','system-ui','sans-serif'], math: ['"Cambria Math"','"Latin Modern Math"','"STIX Two Math"','Georgia','serif'] },
+      colors: {
+        primary:'#0b5cff', primaryDark:'#073fd1', primaryLight:'#e7efff',
+        correct:'#0aa17a', wrong:'#e0344d', unattempted:'#94a3b8',
+        ink:'#0f172a', paper:'#f4f7ff'
+      },
+      boxShadow: {
+        '3d': '0 1px 0 #cfd9ee, 0 2px 0 #b9c6e2, 0 3px 0 #a3b3d6, 0 4px 0 #8da0ca, 0 6px 10px rgba(11,92,255,.28)',
+        '3d-hover': '0 1px 0 #cfd9ee, 0 2px 0 #b9c6e2, 0 3px 0 #a3b3d6, 0 5px 0 #8da0ca, 0 10px 18px rgba(11,92,255,.35)',
+        '3d-active': 'inset 0 2px 6px rgba(0,0,0,.25)',
+        '3d-blue': '0 1px 0 #0a4bd6, 0 2px 0 #083fb8, 0 3px 0 #06349a, 0 4px 0 #052a7c, 0 8px 16px rgba(11,92,255,.45)'
+      }
+    }
+  }
+}
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cambria+Math&family=STIX+Two+Math&display=swap" rel="stylesheet">
+
 <style>
-  body { background: radial-gradient(circle at 15% 20%, rgba(14,165,233,.15), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56,189,248,.15), transparent 40%), linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%); min-height:100vh; }
-  .glass { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border:1px solid rgba(255,255,255,.8); }
-  .option-radio { display:none; }
-  .option-radio:checked + .option-label { background:#e0f2fe; border-color:#0ea5e9; font-weight:600; transform:scale(.99); }
-  .option-radio:checked + .option-label .letter-box { background:#0ea5e9; color:#fff; border-color:#0ea5e9; }
-  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
-  .hl { background:#fef08a; color:#854d0e; padding:1px 4px; border-radius:4px; font-weight:600; }
-  .hl-correct { background:#d1fae5; color:#065f46; padding:1px 4px; border-radius:4px; font-weight:600; }
-  .hl-wrong { background:#fee2e2; color:#991b1b; padding:1px 4px; border-radius:4px; font-weight:600; }
-  .fingerprint-hash { font-family:monospace; font-size:10px; background:#e2e8f0; padding:2px 4px; border-radius:4px; word-break:break-all; }
-  .option-correct { background-color:#d1fae5 !important; border-color:#10b981 !important; }
-  .option-wrong { background-color:#fee2e2 !important; border-color:#ef4444 !important; }
-  .option-correct .letter-box { background:#10b981 !important; color:#fff !important; border-color:#10b981 !important; }
-  .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; border-color:#ef4444 !important; }
-  #desc-ans-container svg, #long-ans-container svg { max-width:100%; height:auto; display:block; margin:8px auto; color:#1e3a8a }
-  #desc-ans-container table, #long-ans-container table { border-collapse:collapse; margin:6px 0; font-size:13px }
-  #desc-ans-container td, #desc-ans-container th, #long-ans-container td, #long-ans-container th { border:1px solid #bae6fd; padding:4px 7px }
-  #desc-ans-container th, #long-ans-container th { background:#e0f2fe }
-  /* ===== Math typography ===== */
+  :root{
+    --blue:#0b5cff; --blue-d:#073fd1; --ink:#0f172a;
+    --paper:#f4f7ff; --card:#ffffff;
+    --green:#0aa17a; --red:#e0344d; --slate:#64748b;
+  }
+  *{ -webkit-tap-highlight-color: transparent; }
+  html,body{ overscroll-behavior-y:contain; }
+  body{
+    background:
+      radial-gradient(1100px 500px at 12% -8%, #cfe0ff 0%, transparent 60%),
+      radial-gradient(900px 480px at 90% 0%, #dbe9ff 0%, transparent 55%),
+      linear-gradient(180deg,#eef3ff 0%, #e8eeff 40%, #f6f9ff 100%);
+    color:var(--ink);
+    font-family:'Poppins',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+  }
+  .glass { background: rgba(255,255,255,.78); backdrop-filter: blur(14px) saturate(140%); border:1px solid rgba(255,255,255,.9); }
+  .card { background: var(--card); border:1px solid #e3ebff; border-radius:20px; }
+  .section-title{ font-weight:800; letter-spacing:.2px; }
+  .divider{ height:1px; background:linear-gradient(90deg,transparent,#c9d8ff,transparent); }
+
+  /* ========== 3D BUTTONS (React-style) ========== */
+  .btn-3d {
+    position:relative; display:inline-flex; align-items:center; justify-content:center;
+    gap:.55rem; font-weight:700; color:#fff; border-radius:16px;
+    padding:.95rem 1.4rem; background:linear-gradient(180deg,#3b82ff 0%, #0b5cff 55%, #0849c7 100%);
+    box-shadow: 0 1px 0 #0a4bd6, 0 2px 0 #083fb8, 0 3px 0 #06349a, 0 4px 0 #052a7c, 0 10px 20px rgba(11,92,255,.35);
+    transform: translateY(0); transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+    border:1px solid rgba(255,255,255,.25);
+    text-shadow: 0 1px 0 rgba(0,0,0,.18);
+    user-select:none;
+  }
+  .btn-3d:hover{ transform: translateY(-1px); filter:brightness(1.05); box-shadow: 0 1px 0 #0a4bd6, 0 2px 0 #083fb8, 0 3px 0 #06349a, 0 5px 0 #052a7c, 0 12px 22px rgba(11,92,255,.42); }
+  .btn-3d:active{ transform: translateY(3px); box-shadow: 0 1px 0 #052a7c, 0 2px 0 #052a7c, 0 3px 0 rgba(0,0,0,.15), inset 0 1px 2px rgba(0,0,0,.18); }
+  .btn-3d:disabled{ filter:grayscale(.3) brightness(.9); cursor:not-allowed; transform:none; }
+
+  .btn-3d-light{
+    color:#0b5cff; background:linear-gradient(180deg,#ffffff 0%, #eef3ff 100%);
+    box-shadow: 0 1px 0 #d6e2ff, 0 2px 0 #c3d5ff, 0 3px 0 #b1c7ff, 0 4px 0 #9fb9ff, 0 8px 14px rgba(11,92,255,.18);
+    border:1px solid #dbe6ff; text-shadow:none;
+  }
+  .btn-3d-light:hover{ box-shadow: 0 1px 0 #d6e2ff, 0 2px 0 #c3d5ff, 0 3px 0 #b1c7ff, 0 5px 0 #9fb9ff, 0 10px 18px rgba(11,92,255,.24); }
+  .btn-3d-light:active{ box-shadow: 0 1px 0 #b1c7ff, 0 2px 0 #b1c7ff, inset 0 1px 2px rgba(0,0,0,.08); }
+
+  .btn-3d-green{
+    background: linear-gradient(180deg,#1cd48f 0%, #0aa17a 55%, #088a68 100%);
+    box-shadow: 0 1px 0 #0a8f6b, 0 2px 0 #088a68, 0 3px 0 #067656, 0 4px 0 #056146, 0 10px 20px rgba(10,161,122,.35);
+  }
+  .btn-3d-green:hover{ box-shadow: 0 1px 0 #0a8f6b, 0 2px 0 #088a68, 0 3px 0 #067656, 0 5px 0 #056146, 0 12px 22px rgba(10,161,122,.45); }
+  .btn-3d-green:active{ box-shadow: 0 1px 0 #056146, 0 2px 0 #056146, inset 0 1px 2px rgba(0,0,0,.15); }
+
+  .tab-btn{ position:relative; padding:.7rem 1.1rem; border-radius:14px; font-weight:700; font-size:.86rem; white-space:nowrap; transition: all .18s ease; border:1px solid #e3ebff; color:#334155; background:#f7faff; }
+  .tab-btn.active{ color:#fff; background:linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7); border-color:#0b5cff; box-shadow: 0 6px 16px rgba(11,92,255,.3), inset 0 1px 0 rgba(255,255,255,.3); }
+
+  /* ========== MCQ Card ========== */
+  .question-card{
+    background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+    border:1px solid #e3ebff;
+    border-radius: 22px;
+    box-shadow: 0 2px 4px rgba(15,23,42,.03), 0 12px 28px rgba(11,92,255,.06);
+    position:relative; overflow:hidden;
+    animation: cardIn .35s ease both;
+  }
+  .question-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+    background: linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7);
+    border-radius:22px 0 0 22px;
+  }
+  @keyframes cardIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+
+  .qnum-badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:2.6em; height:2.6em; padding:0 .6em;
+    background: linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7);
+    color:#fff; font-weight:800; font-size:.9rem; border-radius:14px;
+    margin-right:.6rem; vertical-align:middle;
+    box-shadow: 0 4px 10px rgba(11,92,255,.35), inset 0 1px 0 rgba(255,255,255,.35);
+    flex-shrink:0;
+  }
+
+  .qtext{
+    font-size: 1.045rem;
+    line-height: 1.85;
+    color:#0f172a;
+    font-weight:600;
+    letter-spacing:.1px;
+  }
+  @media(min-width:768px){ .qtext{ font-size:1.11rem; } }
+
+  .option-label{
+    position:relative; display:flex; align-items:flex-start; gap:.75rem;
+    padding:.9rem 1rem; border-radius:16px; cursor:pointer;
+    border:1.6px solid #e5edff; background:#ffffff;
+    transition: all .16s ease;
+    box-shadow: 0 1px 0 #edf3ff;
+  }
+  .option-label:hover{ border-color:#9db9ff; background:#f6f9ff; transform:translateY(-1px); box-shadow:0 6px 16px rgba(11,92,255,.10); }
+
+  .letter-box{
+    flex-shrink:0; width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center;
+    border-radius:11px; font-weight:800; font-size:.85rem; color:#46557a;
+    background:linear-gradient(180deg,#ffffff,#eef3ff); border:1.6px solid #d6e2ff;
+    transition: all .16s ease;
+  }
+  .option-radio{ display:none; }
+  .option-radio:checked + .option-label{
+    border-color:#0b5cff; background: linear-gradient(180deg,#f3f7ff, #e7efff);
+    box-shadow: 0 4px 14px rgba(11,92,255,.15), inset 0 0 0 1px rgba(11,92,255,.08);
+  }
+  .option-radio:checked + .option-label .letter-box{
+    background: linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7);
+    border-color:#0b5cff; color:#fff;
+    box-shadow: 0 3px 8px rgba(11,92,255,.35);
+  }
+
+  .option-correct{ background: linear-gradient(180deg,#effcf6, #d8f8ea) !important; border-color:#0aa17a !important; }
+  .option-correct .letter-box{ background: linear-gradient(180deg,#1cd48f, #0aa17a 60%, #088a68) !important; color:#fff !important; border-color:#0aa17a !important; }
+  .option-wrong{ background: linear-gradient(180deg,#fff1f3, #ffe1e5) !important; border-color:#e0344d !important; }
+  .option-wrong .letter-box{ background: linear-gradient(180deg,#f0546a, #e0344d 60%, #b71f3b) !important; color:#fff !important; border-color:#e0344d !important; }
+
+  /* ========== MATH TYPOGRAPHY ========== */
+  .mathq, .opt-math{
+    font-family: 'Cambria Math','Latin Modern Math','STIX Two Math', Georgia, 'Times New Roman', serif;
+    font-feature-settings: "ss01";
+    letter-spacing: .2px;
+  }
+  .qtext .math-part{
+    font-family:'Cambria Math', Georgia, serif;
+    font-weight:600;
+  }
   sup, sub { line-height:0; }
-  .fr { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 3px; line-height:1.15; }
-  .fr .nu { border-bottom:1.4px solid currentColor; padding:0 4px; }
-  .fr .de { padding:0 4px; }
-  .rt .ov { border-top:1.3px solid currentColor; padding:0 2px; margin-left:1px; }
-  .vc { position:relative; display:inline-block; padding-top:0.1em; }
-  .vc::before { content:"→"; position:absolute; top:-0.8em; left:0; right:0; text-align:center; font-size:0.68em; line-height:1; }
-  .mx { display:inline-block; vertical-align:middle; margin:2px 4px; padding:0 6px; }
-  .mx.bm { border:2.5px solid currentColor; border-top-color:transparent; border-bottom-color:transparent; border-radius:12px; padding:2px 8px; }
-  .mx.dt { border-left:2.5px solid currentColor; border-right:2.5px solid currentColor; padding:2px 8px; }
-  .mg { display:inline-grid; gap:3px 16px; text-align:center; }
-  .lm { display:inline-flex; flex-direction:column; vertical-align:middle; font-size:.68em; line-height:1.15; text-align:center; margin:0 2px; }
-  .mathq { font-size:15px; line-height:1.9; letter-spacing:.1px; }
-  .mathq sup { font-size:.7em; }
-  .mathq sub { font-size:.7em; }
-  .qnum { display:inline-flex; align-items:center; justify-content:center; min-width:2.2em; height:2.2em; padding:0 .5em; background:linear-gradient(135deg,#0ea5e9,#0284c7); color:#fff; font-size:.78em; font-weight:700; border-radius:.6em; margin-right:.5em; vertical-align:middle; }
-  .marks-badge { display:inline-block; font-size:10px; font-weight:700; color:#0369a1; background:#e0f2fe; padding:2px 8px; border-radius:999px; letter-spacing:.4px; margin-left:.4em; vertical-align:middle; }
-  .mathq .hl { background:#fef08a; color:#854d0e; }
-  .mathq .hl-correct { background:#d1fae5; color:#065f46; }
-  .mathq .hl-wrong { background:#fee2e2; color:#991b1b; }
-  .opt-math { font-size:15px; line-height:1.85; }
+  .fr{ display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 4px; line-height:1.15; }
+  .fr .nu{ border-bottom:1.6px solid currentColor; padding:0 5px; }
+  .fr .de{ padding:0 5px; }
+  .rt .ov{ border-top:1.4px solid currentColor; padding:0 3px; margin-left:1px; }
+  .vc{ position:relative; display:inline-block; padding-top:0.12em; }
+  .vc::before{ content:"→"; position:absolute; top:-0.85em; left:0; right:0; text-align:center; font-size:0.68em; line-height:1; }
+  .mx{ display:inline-block; vertical-align:middle; margin:3px 5px; padding:0 8px; }
+  .mx.bm{ border:2.5px solid currentColor; border-top-color:transparent; border-bottom-color:transparent; border-radius:14px; padding:3px 10px; }
+  .mx.dt{ border-left:2.6px solid currentColor; border-right:2.6px solid currentColor; padding:3px 10px; }
+  .mg{ display:inline-grid; gap:4px 18px; text-align:center; }
+  .lm{ display:inline-flex; flex-direction:column; vertical-align:middle; font-size:.7em; line-height:1.15; text-align:center; margin:0 3px; }
+
+  .hl{ background:#fef08a; color:#854d0e; padding:1px 5px; border-radius:5px; font-weight:700; }
+  .hl-correct{ background:#d1fae5; color:#065f46; padding:1px 5px; border-radius:5px; font-weight:700; }
+  .hl-wrong{ background:#fee2e2; color:#991b1b; padding:1px 5px; border-radius:5px; font-weight:700; }
+
+  /* ========== MISC ========== */
+  .badge-mark{ display:inline-flex; align-items:center; gap:.3rem; font-size:10.5px; font-weight:800; color:#0b5cff; background:#e7efff; padding:3px 9px; border-radius:999px; letter-spacing:.4px; margin-left:.5em; vertical-align:middle; border:1px solid #d6e2ff; }
+  .badge-correct{ background: linear-gradient(180deg,#1cd48f, #0aa17a); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; box-shadow:0 3px 8px rgba(10,161,122,.35); }
+  .badge-wrong{ background: linear-gradient(180deg,#f0546a, #e0344d); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; box-shadow:0 3px 8px rgba(224,52,77,.35); }
+
+  .timer-pill{
+    background: linear-gradient(180deg,#ffffff,#eef3ff);
+    color:#0b5cff; font-weight:800; font-size:1rem;
+    padding:.45rem 1rem; border-radius:12px;
+    box-shadow: inset 0 1px 0 #fff, 0 3px 10px rgba(11,92,255,.18), 0 1px 0 #d6e2ff;
+    border:1px solid #dbe6ff;
+    font-variant-numeric: tabular-nums;
+    min-width:96px; text-align:center;
+  }
+  .timer-warn{ color:#e0344d; animation: pulse 1.2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.55} }
+
+  .progress-bar-outer{ height:6px; background:#e7efff; border-radius:999px; overflow:hidden; }
+  .progress-bar-inner{ height:100%; background:linear-gradient(90deg,#3b82ff,#0b5cff); border-radius:999px; transition: width .35s ease; }
+
+  .fingerprint-hash{ font-family:ui-monospace,monospace; font-size:10px; background:#eef3ff; padding:3px 6px; border-radius:5px; word-break:break-all; }
+
+  .admin-row{ transition: background .12s ease; }
+  .admin-row:hover{ background:#f3f7ff; cursor:pointer; }
+
+  .modal-scroll::-webkit-scrollbar{ width:8px; }
+  .modal-scroll::-webkit-scrollbar-thumb{ background:#c9d8ff; border-radius:8px; }
+  .modal-scroll::-webkit-scrollbar-track{ background:transparent; }
+
+  .pill-heading{ display:inline-flex; align-items:center; gap:.4rem; font-size:.78rem; font-weight:800; color:#0b5cff; background:#e7efff; padding:5px 12px; border-radius:999px; letter-spacing:.3px; }
+
+  /* small-screen tweaks */
+  @media (max-width:640px){
+    .btn-3d{ padding:.85rem 1.1rem; font-size:.92rem; }
+    .qnum-badge{ min-width:2.2em; height:2.2em; font-size:.8rem; }
+    .qtext{ font-size:.98rem; line-height:1.85; }
+    .option-label{ padding:.8rem .85rem; }
+    .letter-box{ width:1.9rem; height:1.9rem; font-size:.78rem; }
+  }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
 </style>
 </head>
-<body class="text-gray-800 pb-20 font-sans antialiased">
+<body class="pb-24">
 
-<div class="text-center pt-6 pb-2 relative">
-  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary cursor-pointer inline-block select-none drop-shadow-md">Studycare</h1>
-  <p class="text-lg font-semibold text-gray-700">Mathematics : Brilliant Model Paper 4 </p>
-</div>
-
-<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
-  <div class="bg-blue-50 p-4 rounded-xl mb-6 border border-blue-200">
-    <h4 class="text-blue-700 font-bold mb-2">📝 Instructions for Candidates:</h4>
-    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
-      <li>Total Objective Questions: 100 (Answer any 50) | <b>Time: 3 Hours 15 Mins</b></li>
-      <li>Section-B: Short Answer Questions (Q1–30, 2 marks each, Answer any 15)</li>
-      <li>Section-C: Long Answer Questions (Q31–38, 5 marks each, Answer any 4)</li>
-      <li>No negative marking for wrong answers.</li>
-    </ul>
-  </div>
-  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 transition-all text-lg" placeholder="Enter Your Name">
-  <div class="text-center">
-    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all active:scale-95 text-lg" onclick="startQuiz()">Start Test</button>
+<!-- ========== HEADER ========== -->
+<div class="pt-6 pb-3 relative">
+  <div class="max-w-5xl mx-auto px-4 flex items-center justify-between">
+    <div>
+      <div class="text-[11px] font-black tracking-[3px] text-primary/70 uppercase">Studycare</div>
+      <h1 id="main-title" class="text-2xl md:text-3xl font-extrabold text-ink cursor-pointer select-none tracking-tight leading-tight">
+        Mathematics <span class="text-primary">Model Paper 4</span>
+      </h1>
+      <p class="text-sm text-slate-500 font-semibold">Brilliant Practice Series • 100 MCQs • 195 Minutes</p>
+    </div>
+    <div class="hidden md:flex items-center gap-2">
+      <div class="pill-heading">🔒 Forensic Mode</div>
+      <div class="pill-heading">📘 Bihar Board</div>
+    </div>
   </div>
 </div>
 
+<!-- ========== START SCREEN ========== -->
+<div class="max-w-3xl mx-auto px-4 my-4" id="start-screen">
+  <div class="glass rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_-12px_rgba(11,92,255,.25)]">
+    <div class="rounded-2xl p-5 mb-6" style="background:linear-gradient(135deg,#eaf1ff,#dfe9ff); border:1px solid #d6e2ff;">
+      <div class="flex items-start gap-3">
+        <div class="text-2xl">📝</div>
+        <div>
+          <h4 class="text-primary font-bold mb-1">Instructions for Candidates</h4>
+          <ul class="text-sm space-y-1 text-slate-700 list-disc ml-4">
+            <li>Total Objective Questions: <b>100</b> (Answer any 50) | <b>Time: 3 Hours 15 Mins</b></li>
+            <li>Section-B: Short Answer Questions (Q1–30, 2 marks, Answer any 15)</li>
+            <li>Section-C: Long Answer Questions (Q31–38, 5 marks, Answer any 4)</li>
+            <li>No negative marking for wrong answers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <label class="block text-sm font-bold text-ink mb-2">Your Full Name</label>
+    <input type="text" id="username"
+      class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white"
+      placeholder="Enter your name to begin">
+
+    <button class="btn-3d w-full text-lg" onclick="startQuiz()">
+      <span class="text-xl">▶</span> Start Test
+    </button>
+    <p class="text-center text-xs text-slate-500 mt-4">Click <b>Studycare</b> title 4× for admin panel</p>
+  </div>
+</div>
+
+<!-- ========== QUIZ SCREEN ========== -->
 <div id="quiz-screen" class="hidden">
-  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
-    <h3 class="text-sm md:text-lg font-semibold">Mathematics BP-4 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
-    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">195:00</div>
+  <!-- Sticky top bar -->
+  <div class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 flex items-center justify-center text-white font-black shadow-md">M4</div>
+        <div class="min-w-0">
+          <div class="text-xs text-slate-500 font-semibold">Mathematics BP-4 <span id="progress" class="text-primary font-black"></span></div>
+          <div class="text-sm font-extrabold text-ink truncate">Brilliant Model Paper 4</div>
+        </div>
+      </div>
+      <div id="timer-display" class="timer-pill">195:00</div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-2">
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+    </div>
+    <!-- Tabs -->
+    <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+      <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn active">Section A • Objective</button>
+      <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn">Section B • Short</button>
+      <button onclick="switchTab('long')" id="tab-long" class="tab-btn">Section C • Long</button>
+    </div>
   </div>
-  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
-    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
-    <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Short Ans)</button>
-    <button onclick="switchTab('long')" id="tab-long" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-C (Long Ans)</button>
-  </div>
-  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
-  <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+
+  <!-- Questions -->
+  <div class="max-w-5xl mx-auto px-3 md:px-4 mt-4" id="all-questions-container"></div>
+
+  <div id="subjective-container" class="hidden max-w-5xl mx-auto px-3 md:px-4 mt-4">
     <div id="desc-ans-container" class="space-y-4"></div>
   </div>
-  <div id="long-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+  <div id="long-container" class="hidden max-w-5xl mx-auto px-3 md:px-4 mt-4">
     <div id="long-ans-container" class="space-y-4"></div>
   </div>
 
-  <div class="text-center mt-8 mb-4">
-    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
+  <div class="text-center mt-10 mb-6 px-4">
+    <button id="submit-btn" class="btn-3d btn-3d-green w-full md:w-auto text-lg md:px-16" onclick="promptSubmit()">
+      <span class="text-xl">✅</span> Submit Test
+    </button>
   </div>
 
-  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-8">
-    <div class="bg-white rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center animate-[popIn_.3s_ease-out]">
-      <h3 class="text-lg font-bold text-gray-800 mb-2">📊 Your Result</h3>
-      <div class="flex justify-center flex-wrap gap-6 items-center">
-        <div><div class="text-4xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-gray-500 font-semibold">Score / 100</div></div>
-        <div class="w-px h-12 bg-gray-300 hidden md:block"></div>
-        <div><div class="text-4xl font-black text-green-600" id="inline-percentage">0%</div><div class="text-xs text-gray-500 font-semibold">Percentage</div></div>
+  <!-- Result -->
+  <div id="inline-score-display" class="hidden max-w-5xl mx-auto px-3 md:px-4 mb-10">
+    <div class="card p-6 text-center animate-[popIn_.35s_ease-out]">
+      <div class="pill-heading mb-3">📊 Your Result</div>
+      <div class="flex justify-center flex-wrap gap-8 items-center mt-2">
+        <div>
+          <div class="text-5xl font-black text-primary" id="inline-score">0</div>
+          <div class="text-xs text-slate-500 font-bold mt-1">SCORE / 100</div>
+        </div>
+        <div class="w-px h-14 bg-slate-200 hidden md:block"></div>
+        <div>
+          <div class="text-5xl font-black text-emerald-600" id="inline-percentage">0%</div>
+          <div class="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div>
+        </div>
       </div>
-      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
-        <span class="text-correct bg-green-50 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
-        <span class="text-wrong bg-red-50 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
-        <span class="text-unattempted bg-gray-100 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+      <div class="flex justify-center flex-wrap gap-3 mt-5 text-sm font-bold">
+        <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl" id="inline-correct">✅ 0 Correct</span>
+        <span class="text-red-700 bg-red-50 border border-red-200 px-4 py-2 rounded-xl" id="inline-wrong">❌ 0 Wrong</span>
+        <span class="text-slate-600 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl" id="inline-left">⚪ 0 Skipped</span>
       </div>
     </div>
   </div>
 </div>
 
-<div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
-  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel (Forensic Mode)</h2>
-  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
-    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name, IP, Device..." class="px-3 py-2 border rounded-lg outline-none text-sm w-64">
-    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">Refresh</button>
-    <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="exportToCSV()">Export CSV</button>
-    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="location.reload()">Exit</button>
-  </div>
-  <div class="overflow-x-auto rounded-xl shadow-inner bg-white">
-    <table class="w-full text-sm text-left whitespace-nowrap">
-      <thead class="bg-primary text-white"><tr>
-        <th class="p-3">Date & Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th>
-        <th class="p-3">Right</th><th class="p-3">Wrong</th><th class="p-3">Clicks</th><th class="p-3">Tab Switches</th><th class="p-3">Device Model</th>
-      </tr></thead>
-      <tbody id="admin-table-body" class="divide-y divide-gray-200"></tbody>
-    </table>
-  </div>
-</div>
-
-<div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
-    <div class="flex justify-between items-center p-4 border-b bg-gray-50">
-      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Forensics</h2>
-      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
+<!-- ========== ADMIN SCREEN ========== -->
+<div class="hidden max-w-7xl mx-auto my-6 p-4 md:p-6" id="admin-screen">
+  <div class="card p-5 md:p-6 shadow-xl">
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+      <div>
+        <div class="pill-heading mb-1">🔒 Forensic Admin</div>
+        <h2 class="text-xl md:text-2xl font-extrabold text-ink">Session Analytics</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search name, IP, device..." class="px-3 py-2 rounded-xl border border-slate-200 outline-none text-sm w-56 focus:border-primary">
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="loadAdminData()">🔄 Refresh</button>
+        <button class="btn-3d btn-3d-green text-sm py-2 px-4" onclick="exportToCSV()">⬇ CSV</button>
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="location.reload()">Exit</button>
+      </div>
     </div>
-    <div id="modal-body" class="p-4 md:p-6 overflow-y-auto space-y-6 text-sm md:text-base"></div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-sm text-left whitespace-nowrap">
+        <thead class="bg-gradient-to-b from-blue-500 to-blue-700 text-white text-xs uppercase tracking-wider">
+          <tr>
+            <th class="p-3">Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th>
+            <th class="p-3">✅</th><th class="p-3">❌</th><th class="p-3">Clicks</th><th class="p-3">Tabs</th><th class="p-3">Device</th>
+          </tr>
+        </thead>
+        <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
   </div>
 </div>
 
+<!-- ========== MODAL ========== -->
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-3">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-slate-50">
+      <h2 id="modal-title" class="text-lg font-extrabold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-red-500 hover:border-red-300 text-2xl leading-none flex items-center justify-center">&times;</button>
+    </div>
+    <div id="modal-body" class="modal-scroll p-4 md:p-6 overflow-y-auto space-y-5 text-sm"></div>
+  </div>
+</div>
+
+<!-- ========== MAIN SCRIPT ========== -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
@@ -169,7 +406,7 @@ async function sendTelegramNotification(message) {
 
 const LETTERS = ['A','B','C','D'];
 
-// ================== BRILLIANT MODEL PAPER 4 — 100 MCQs (verified) ==================
+// ================== QUESTIONS (100 MCQs) ==================
 const D=`If f(x) = lim (x→2) (x³-2)/(x-1), then f(x) = |3x²/2|(x²-2)/2|3x²|0|A
 The probability of getting a total of 9 in a single throw of two dice is|1/9|1/12|4/9|5/36|A
 If the odds against an event A are 5:3, then P(A) =|5/8|3/8|5/3|3/5|B
@@ -272,7 +509,7 @@ If P(A|B) = 0.3, where P(B) ≠ 0, then P(A'|B) =|0.3|0.7|0.1|0|B
 The mean of the probability distribution x: 1, 2, 3, 4; P(X): 0.1, 0.2, 0.3, 0.4 is|2.5|1|10|3|D`;
 const questions = D.split('\n').map(r=>{const a=r.split('|');return {q:a[0],o:[a[1],a[2],a[3],a[4]],a:a[5].trim()};});
 
-// ================== SECTION-B: SHORT ANSWER QUESTIONS ==================
+// ================== SECTION-B ==================
 const shortAnswerData = [
   ["Q.1. Show that the function f: R → R defined by f(x) = |x| is not one-one.", "Ans. f(1) = 1 and f(-1) = 1. Since distinct elements have same image, not one-one."],
   ["Q.2. Show that the function f: R → R defined by f(x) = 2x - 5 is onto.", "Ans. For any y ∈ R, x = (y+5)/2 ∈ R, f(x) = y. Hence onto."],
@@ -307,7 +544,7 @@ const shortAnswerData = [
 ];
 const descriptiveQuestions = shortAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
 
-// ================== SECTION-C: LONG ANSWER QUESTIONS ==================
+// ================== SECTION-C ==================
 const longAnswerData = [
   ["Q.31. Prove that sin⁻¹(4/5) + sin⁻¹(5/13) + sin⁻¹(16/65) = π/2.", "Ans. Let A = sin⁻¹(4/5), B = sin⁻¹(5/13). sin(A+B) = 4/5 * 12/13 + 3/5 * 5/13 = 48/65 + 15/65 = 63/65. Let C = sin⁻¹(16/65). cos(A+B) = 16/65. sin(A+B+C) = sin(A+B)cos C + cos(A+B)sin C = (63/65)(63/65) + (16/65)(16/65) = (3969+256)/4225 = 4225/4225 = 1. So A+B+C = π/2."],
   ["Q.32. Solve by matrix method: x + y + z = 6, x - y + z = 2, 2x + y - z = 1.", "Ans. AX = B. A = [1 1 1; 1 -1 1; 2 1 -1]. |A| = 6. A⁻¹ = (1/6)[0 2 2; 3 -3 0; 3 1 -2]. X = A⁻¹B = (1/6)[0+4+2; 18-6+0; 18+2-2] = [1; 2; 3]. x=1, y=2, z=3."],
@@ -329,7 +566,7 @@ let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasN
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-/* ================= MATH FORMATTER (professional-grade) ================= */
+/* ============= MATH FORMATTER ============= */
 const SUPF='⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣᵉᵗ',SUPT='0123456789+−nxet',SUBF='₀₁₂₃₄₅₆₇₈₉₋',SUBT='0123456789−';
 const FN='(?:sin|cos|tan|cot|sec|cosec|log) ',AT='(?:\\u0001\\d+\\u0002|[A-Za-z0-9π.′])+';
 function fmt(s){
@@ -373,25 +610,25 @@ function fmtQuestion(text){
   return s.replace(/\n/g,'<br>');
 }
 function fmtOpt(text){ return fmt(text); }
-/* ================= END MATH FORMATTER ================= */
 
+/* ============= QUESTION RENDER ============= */
 document.addEventListener("DOMContentLoaded",()=>{
   const c=document.getElementById('desc-ans-container');
-  c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
-    <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
-      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line mathq">${fmtQuestion(dq.q)}<span class="marks-badge">2 Marks</span></p>
-      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto mathq"><b>Ans:</b> ${fmt(dq.a)}</div>
-    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
+  c.innerHTML = descriptiveQuestions.map(dq=>`
+    <div class="card p-5 border-l-4 border-l-primary">
+      <p class="font-bold text-ink mb-3 mathq text-[15px]">${fmtQuestion(dq.q)}<span class="badge-mark">2 Marks</span></p>
+      <div class="text-sm text-ink bg-blue-50 p-4 rounded-xl overflow-x-auto mathq border border-blue-100"><b class="text-primary">Answer:</b> ${fmt(dq.a)}</div>
+    </div>`).join('');
 
   const lc=document.getElementById('long-ans-container');
-  lc.innerHTML = longAnswerQuestions.length ? longAnswerQuestions.map(dq=>`
-    <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
-      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line mathq">${fmtQuestion(dq.q)}<span class="marks-badge">5 Marks</span></p>
-      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto mathq"><b>Ans:</b> ${fmt(dq.a)}</div>
-    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No long answer questions.</p>';
+  lc.innerHTML = longAnswerQuestions.map(dq=>`
+    <div class="card p-5 border-l-4 border-l-primary">
+      <p class="font-bold text-ink mb-3 mathq text-[15px]">${fmtQuestion(dq.q)}<span class="badge-mark">5 Marks</span></p>
+      <div class="text-sm text-ink bg-blue-50 p-4 rounded-xl overflow-x-auto mathq border border-blue-100"><b class="text-primary">Answer:</b> ${fmt(dq.a)}</div>
+    </div>`).join('');
 });
 
-// Forensics
+/* ============= FORENSICS ============= */
 function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
 async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
 async function getHardwareDetails(){
@@ -455,32 +692,33 @@ window.renderAllQuestions=function(){
   const container=document.getElementById('all-questions-container'); let html='';
   questions.forEach((q,index)=>{
     let optionsHTML=q.o.map((opt,i)=>`
-      <label class="block relative mb-2 cursor-pointer group">
+      <label class="block relative">
         <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
-        <div class="option-label flex items-start p-3 rounded-xl border border-gray-200 bg-white shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30">
-          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3 mt-0.5 transition-colors">${LETTERS[i]}</span>
-          <span class="text-sm md:text-base text-gray-700 leading-snug opt-math flex-1 min-w-0">${fmtOpt(opt)}</span>
+        <div class="option-label">
+          <span class="letter-box">${LETTERS[i]}</span>
+          <span class="text-[15px] text-ink leading-relaxed opt-math flex-1 min-w-0">${fmtOpt(opt)}</span>
         </div>
       </label>`).join('');
     html+=`
-      <div class="bg-white/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 border-l-4 border-l-primary question-card" data-qindex="${index}">
-        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed mathq"><span class="qnum">${index+1}</span>${fmtQuestion(q.q)}</div>
-        <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
+      <div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7" data-qindex="${index}">
+        <div class="flex items-start mb-4">
+          <span class="qnum-badge">${index+1}</span>
+          <div class="qtext mathq flex-1 min-w-0">${fmtQuestion(q.q)}</div>
+        </div>
+        <div class="flex flex-col gap-2.5">${optionsHTML}</div>
       </div>`;
   });
   container.innerHTML=html;
 };
 
 window.switchTab=function(tab){
-  document.querySelectorAll('.tab-btn').forEach(btn=>{ btn.classList.remove('bg-primary','text-white'); btn.classList.add('bg-gray-200','text-gray-800'); });
-  document.getElementById('tab-'+tab).classList.remove('bg-gray-200','text-gray-800');
-  document.getElementById('tab-'+tab).classList.add('bg-primary','text-white');
-  document.getElementById('all-questions-container').classList.add('hidden');
-  document.getElementById('subjective-container').classList.add('hidden');
-  document.getElementById('long-container').classList.add('hidden');
-  if(tab==='obj') document.getElementById('all-questions-container').classList.remove('hidden');
-  else if(tab==='desc') document.getElementById('subjective-container').classList.remove('hidden');
-  else document.getElementById('long-container').classList.remove('hidden');
+  ['obj','desc','long'].forEach(t=>{
+    const el=document.getElementById('tab-'+t);
+    if(el) el.classList.toggle('active', t===tab);
+  });
+  document.getElementById('all-questions-container').classList.toggle('hidden', tab!=='obj');
+  document.getElementById('subjective-container').classList.toggle('hidden', tab!=='desc');
+  document.getElementById('long-container').classList.toggle('hidden', tab!=='long');
 };
 
 window.selectOption=function(qi,letter){
@@ -494,7 +732,12 @@ window.selectOption=function(qi,letter){
   if(attempted===50 && !hasNotified50){ hasNotified50=true; alert("⚠️ NOTICE: Bihar Board me sirf 50 MCQ hi attempt karne hain! Aapne abhi tak 50 attempt kar liye hain."); }
 };
 
-window.updateProgress=function(){ document.getElementById('progress').innerText=`(${userAnswers.filter(a=>a!==null).length}/${TOTAL})`; };
+window.updateProgress=function(){
+  const done=userAnswers.filter(a=>a!==null).length;
+  document.getElementById('progress').innerText=`(${done}/${TOTAL})`;
+  const bar=document.getElementById('progress-bar');
+  if(bar) bar.style.width = ((done/TOTAL)*100).toFixed(1)+'%';
+};
 
 window.startTimer=function(){
   const display=document.getElementById('timer-display'); clearInterval(timerInterval);
@@ -502,6 +745,7 @@ window.startTimer=function(){
     if(timeLeft<=0){ clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true,"Timeout"); return; }
     timeLeft--; const m=Math.floor(timeLeft/60), s=timeLeft%60;
     display.innerText=`${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+    if(timeLeft<=300) display.classList.add('timer-warn'); else display.classList.remove('timer-warn');
   },1000);
 };
 
@@ -523,23 +767,22 @@ window.submitQuiz=function(force,reason="Manual"){
   scoreDisp.classList.remove('hidden');
   document.getElementById('inline-score').innerText=score;
   document.getElementById('inline-percentage').innerText=percentage+'%';
-  document.getElementById('inline-correct').innerText=`✅ ${correct}`;
-  document.getElementById('inline-wrong').innerText=`❌ ${wrong}`;
-  document.getElementById('inline-left').innerText=`⚪ ${skipped}`;
+  document.getElementById('inline-correct').innerText=`✅ ${correct} Correct`;
+  document.getElementById('inline-wrong').innerText=`❌ ${wrong} Wrong`;
+  document.getElementById('inline-left').innerText=`⚪ ${skipped} Skipped`;
 
   questions.forEach((q,index)=>{
     const card=document.querySelector(`.question-card[data-qindex="${index}"]`); if(!card) return;
     const labels=card.querySelectorAll('.option-label'); const ua=userAnswers[index];
     labels.forEach((label,optIdx)=>{
       const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
-      label.classList.remove('group-hover:border-primary/50','group-hover:bg-blue-50/30');
-      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full mt-1'; b.textContent='✓ Correct'; label.appendChild(b); } }
-      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full mt-1'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
     });
   });
 
   const btn=document.getElementById('submit-btn');
-  if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; btn.classList.add('opacity-60','cursor-not-allowed'); }
+  if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; }
   setTimeout(()=>{ scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
 
   const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
@@ -565,11 +808,11 @@ function renderAdminTable(data){
   const tb=document.getElementById('admin-table-body'); let html='';
   data.forEach(d=>{
     const originalIndex=globalAdminData.indexOf(d);
-    const eventBadge=d.event==='Website Visit'?'<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const eventBadge=d.event==='Website Visit'?'<span class="bg-slate-200 text-slate-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-emerald-100 text-emerald-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
     const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
     const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
     const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
-    html+=`<tr class="cursor-pointer hover:bg-blue-50 transition-colors border-b border-gray-100" onclick="openUserModal(${originalIndex})">
+    html+=`<tr class="admin-row border-b border-slate-100" onclick="openUserModal(${originalIndex})">
       <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
       <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
       <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
@@ -660,7 +903,7 @@ function renderModalQuestions(allData){
     let clickTraceStr='—', timeSpentStr='', isHigh=false;
     if(ch.length){ isHigh=ch.length>=4; const firstTime=ch[0].time, lastTime=ch[ch.length-1].time; timeSpentStr=`<span class="text-[10px] bg-gray-200 px-1.5 py-0.5 rounded text-gray-600">⏱️ ${lastTime-firstTime}s spent</span>`; clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
     html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
-      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug mathq"><span class="qnum">${qNum}</span>${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug mathq"><span class="qnum-badge">${qNum}</span>${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1 opt-math">
         <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${fmtOpt(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
         <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${fmtOpt(q.o[LETTERS.indexOf(q.a)])}</span></div>
@@ -685,4 +928,4 @@ window.exportToCSV=function(){
 };
 </script>
 </body>
-</html>
+  </html>
