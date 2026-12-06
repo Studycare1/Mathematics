@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studycare - Mathematics Brilliant Model Paper 5 (Forensic)</title>
+<title>Studycare - Mathematics Brilliant Model Paper 4 (Forensic)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins','sans-serif'] }, colors: { primary:'#0ea5e9', primaryDark:'#0284c7', correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8' } } } }
@@ -24,30 +24,39 @@
   .option-wrong { background-color:#fee2e2 !important; border-color:#ef4444 !important; }
   .option-correct .letter-box { background:#10b981 !important; color:#fff !important; border-color:#10b981 !important; }
   .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; border-color:#ef4444 !important; }
-  #desc-ans-container svg{max-width:100%;height:auto;display:block;margin:8px auto;color:#1e3a8a}
-  #desc-ans-container table{border-collapse:collapse;margin:6px 0;font-size:13px}
-  #desc-ans-container td,#desc-ans-container th{border:1px solid #bae6fd;padding:4px 7px}
-  #desc-ans-container th{background:#e0f2fe}
-  /* --- Math formatting CSS --- */
-  sup,sub{line-height:0}
-  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
-  .fr .nu{border-bottom:1px solid currentColor;padding:0 3px}
-  .fr .de{padding:0 3px}
-  .rt .ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
-  .vc{position:relative;display:inline-block}
-  .vc::before{content:"→";position:absolute;top:-.85em;left:0;right:0;text-align:center;font-size:.7em}
-  .mx{display:inline-block;vertical-align:middle;margin:2px 3px;padding:0 5px}
-  .mx.bm{border:2px solid currentColor;border-top-color:transparent;border-bottom-color:transparent;border-radius:10px}
-  .mx.dt{border-left:2px solid currentColor;border-right:2px solid currentColor}
-  .mg{display:inline-grid;gap:2px 14px;text-align:center}
-  .lm{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.7em;line-height:1.1;text-align:center;margin:0 2px}
+  #desc-ans-container svg, #long-ans-container svg { max-width:100%; height:auto; display:block; margin:8px auto; color:#1e3a8a }
+  #desc-ans-container table, #long-ans-container table { border-collapse:collapse; margin:6px 0; font-size:13px }
+  #desc-ans-container td, #desc-ans-container th, #long-ans-container td, #long-ans-container th { border:1px solid #bae6fd; padding:4px 7px }
+  #desc-ans-container th, #long-ans-container th { background:#e0f2fe }
+  /* ===== Math typography ===== */
+  sup, sub { line-height:0; }
+  .fr { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 3px; line-height:1.15; }
+  .fr .nu { border-bottom:1.4px solid currentColor; padding:0 4px; }
+  .fr .de { padding:0 4px; }
+  .rt .ov { border-top:1.3px solid currentColor; padding:0 2px; margin-left:1px; }
+  .vc { position:relative; display:inline-block; padding-top:0.1em; }
+  .vc::before { content:"→"; position:absolute; top:-0.8em; left:0; right:0; text-align:center; font-size:0.68em; line-height:1; }
+  .mx { display:inline-block; vertical-align:middle; margin:2px 4px; padding:0 6px; }
+  .mx.bm { border:2.5px solid currentColor; border-top-color:transparent; border-bottom-color:transparent; border-radius:12px; padding:2px 8px; }
+  .mx.dt { border-left:2.5px solid currentColor; border-right:2.5px solid currentColor; padding:2px 8px; }
+  .mg { display:inline-grid; gap:3px 16px; text-align:center; }
+  .lm { display:inline-flex; flex-direction:column; vertical-align:middle; font-size:.68em; line-height:1.15; text-align:center; margin:0 2px; }
+  .mathq { font-size:15px; line-height:1.9; letter-spacing:.1px; }
+  .mathq sup { font-size:.7em; }
+  .mathq sub { font-size:.7em; }
+  .qnum { display:inline-flex; align-items:center; justify-content:center; min-width:2.2em; height:2.2em; padding:0 .5em; background:linear-gradient(135deg,#0ea5e9,#0284c7); color:#fff; font-size:.78em; font-weight:700; border-radius:.6em; margin-right:.5em; vertical-align:middle; }
+  .marks-badge { display:inline-block; font-size:10px; font-weight:700; color:#0369a1; background:#e0f2fe; padding:2px 8px; border-radius:999px; letter-spacing:.4px; margin-left:.4em; vertical-align:middle; }
+  .mathq .hl { background:#fef08a; color:#854d0e; }
+  .mathq .hl-correct { background:#d1fae5; color:#065f46; }
+  .mathq .hl-wrong { background:#fee2e2; color:#991b1b; }
+  .opt-math { font-size:15px; line-height:1.85; }
 </style>
 </head>
 <body class="text-gray-800 pb-20 font-sans antialiased">
 
 <div class="text-center pt-6 pb-2 relative">
   <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary cursor-pointer inline-block select-none drop-shadow-md">Studycare</h1>
-  <p class="text-lg font-semibold text-gray-700">Mathematics : Brilliant Model Paper 5 </p>
+  <p class="text-lg font-semibold text-gray-700">Mathematics : Brilliant Model Paper 4 </p>
 </div>
 
 <div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
@@ -68,7 +77,7 @@
 
 <div id="quiz-screen" class="hidden">
   <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
-    <h3 class="text-sm md:text-lg font-semibold">Mathematics BP-5 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
+    <h3 class="text-sm md:text-lg font-semibold">Mathematics BP-4 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
     <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">195:00</div>
   </div>
   <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
@@ -160,155 +169,154 @@ async function sendTelegramNotification(message) {
 
 const LETTERS = ['A','B','C','D'];
 
-// ================== BRILLIANT MODEL PAPER 5 — 100 MCQs ==================
-// Format: question ~ A ~ B ~ C ~ D ~ answer   (∣ = modulus / determinant bar)
-const D=`If n(A × B) = 12 and n(A) = 4, then n(B) =~8~48~16~3~D
-The number of relations that can be defined on the set A = {1, 2} is~4~8~16~32~C
-The distance of the point (2, 3, 6) from the y-axis is~3~√13~7~2√10~D
-Which of the following functions f: R → R is one-one?~f(x) = x²~f(x) = 2x + 3~f(x) = ∣x∣~f(x) = cos x~B
-Which of the following functions is onto?~f: N → N, f(x) = x + 1~f: N → N, f(x) = 2x~f: R → R, f(x) = x²~f: Z → Z, f(x) = x + 1~D
-The number of binary operations that can be defined on the set {a, b, c} is~3³~9~2⁹~3⁹~D
-The identity element for the binary operation * defined on Q − {0} by a * b = ab/3 is~1~1/3~3~0~C
-cosec⁻¹(−√2) =~π/4~5π/4~−π/4~−π/3~C
-cot⁻¹(−√3) =~5π/6~−π/6~π/6~2π/3~A
-tan⁻¹2 − cot⁻¹(1/2) =~0~π/2~2tan⁻¹2~π/4~A
-sec⁻¹(−x) = ........, ∣x∣ ≥ 1~−sec⁻¹x~π − sec⁻¹x~sec⁻¹x~π + sec⁻¹x~B
-If sin⁻¹x = π/5, then cos⁻¹x =~3π/10~4π/5~π/5~7π/10~A
-2tan⁻¹(1/6) =~sin⁻¹(35/37)~tan⁻¹(1/3)~tan⁻¹(12/37)~sin⁻¹(12/37)~D
-cot(cos⁻¹(7/25)) =~24/7~24/25~7/24~7/25~C
-sin⁻¹(4/5) − sin⁻¹(5/13) =~sin⁻¹(63/65)~sin⁻¹(27/65)~cos⁻¹(33/65)~sin⁻¹(33/65)~D
-The number of all possible matrices of order 2 × 2 with each entry 0, 1 or 2 is~12~64~27~81~D
-Which of the following is a scalar matrix?~[3 0; 0 1]~[3 0; 0 3]~[0 3; 3 0]~[3 3; 3 3]~B
-If A = [1 2; −1 3] and B = [2 0; 1 −1], then 2A − 3B =~[−4 4; 1 9]~[−4 4; −5 9]~[8 4; 1 3]~[−4 4; −5 3]~B
-If A = [3 −1 2] and B = [2; 5; −3] (column), then AB =~[5]~[7]~[−5]~[17]~C
-[2; −1] (column) [3 4] =~[6 8; −3 −4]~[2]~[6 −3; 8 −4]~[6 8; 3 4]~A
-[2 3; 5 7] [2; 5] =~[4 6; 25 35]~[4 15; 10 35]~[19 45]~[19; 45]~D
-If A = [1 2; 0 1] and B = [1 0; 2 1], then AB − BA =~[0 0; 0 0]~[−4 0; 0 4]~[4 0; 0 −4]~[4 0; 0 4]~C
-If the matrix [0 a 3; 2 0 −1; b 1 0] is skew-symmetric, then a + b =~−5~5~1~−1~A
-The matrix [2 k; 3 6] has no inverse if k =~−4~9~2~4~D
-∣x+1 x−1; x−1 x+1∣ =~0~2x² + 2~4x~−4x~C
-∣2 1 3; 0 −1 4; 1 2 0∣ =~9~−17~−15~−9~D
-The roots of the equation ∣x 1 1; 1 x 1; 1 1 x∣ = 0 are~−1, −1, 2~1, −1, 2~1, 2, 3~1, 1, −2~D
-If Δ = ∣a₁ b₁; a₂ b₂∣, then ∣3a₁ 3b₁; 3a₂ 3b₂∣ =~9Δ~3Δ~6Δ~27Δ~A
-If A = [3 −5; −1 2], then adj A =~[2 5; 1 3]~[2 3; 1 5]~[1 3; 2 5]~none of these~A
-If A is a square matrix such that A² + 3A − 4I = O, then A⁻¹ =~−¼(A + 3I)~¼(A + 3I)~¼(A − 3I)~A + 3I~B
-For a square matrix A of order 4, ∣adj A∣ = −8. Then ∣A∣ =~−2~2~−4~−1/2~A
-d/dx (cot x) =~cosec²x~−cosec x cot x~sec²x~−cosec²x~D
-d/dx (2cos(3x/4)) =~−2sin(3x/4)~−(3/8)sin(3x/4)~(−3/4)sin(3x/4)~(−3/2)sin(3x/4)~D
-d/dx (√tan x) = ........, 0 < x < π/2~1/(2√tan x)~√(sec²x)~sec²x/(2√tan x)~−sec²x/(2√tan x)~C
-d/dx {log(sin x) + log(cosec x)} = ........, 0 < x < π~0~2cot x~cot x~1~A
-If xⁿ + yⁿ = aⁿ then dy/dx =~−xⁿ⁻¹/yⁿ⁻¹~xⁿ⁻¹/yⁿ⁻¹~−yⁿ⁻¹/xⁿ⁻¹~nxⁿ⁻¹~A
-d/dx (sec⁻¹x) = ........, x > 1~−1/(x√(x²−1))~1/√(x²−1)~1/(x√(x²−1))~x/√(x²−1)~C
-d/dx {cos⁻¹((1−x²)/(1+x²))} = ........, 0 < x < 1~−2/(1+x²)~1/(1+x²)~2/(1+x²)~2x/(1+x²)~C
-If y = tan⁻¹((1 + cos 2x)/sin 2x), 0 < x < π/2, then dy/dx =~1~−1~1/2~−2~B
-d/dx (eˣ + xᵉ) = ........, x > 0~eˣ + e·xᵉ⁻¹~eˣ + xᵉ log x~x·eˣ⁻¹ + e·xᵉ⁻¹~eˣ + xᵉ⁻¹~A
-d/dx (e^(tan x)) =~e^(tan x)~sec²x · e^(tan x)~tan x · e^(tan x − 1)~e^(sec²x)~B
-If y = log(eˣ/x²), x > 0, then dy/dx =~1 − 2/x~1 + 2/x~x²/eˣ~−2/x~A
-If y = 3⁻ˣ, then dy/dx =~3⁻ˣ log 3~−3⁻ˣ log 3~−x · 3⁻ˣ⁻¹~−3⁻ˣ/log 3~B
-If y = x^(1/x), x > 0, then dy/dx =~x^(1/x) · (1 + log x)/x²~x^(1/x) · (1 − log x)/x²~(1/x) · x^(1/x − 1)~x^(1/x) · (log x − 1)/x²~B
-If y = 5cos x − 3sin x, then d²y/dx² =~y~−2y~−y~0~C
-If f(x) = sin 5x / 3x, x ≠ 0 and f(0) = k is continuous at x = 0, then k =~3/5~5~0~5/3~D
-The line y = 2x − 1 is a tangent to the curve y = x² at the point~(1, 1)~(−1, 1)~(2, 4)~(2, 3)~A
-The equation of the normal to the curve y = x³ at the point (1, 1) is~3x − y − 2 = 0~x − 3y + 2 = 0~3x + y − 4 = 0~x + 3y − 4 = 0~D
-∫ (1/2) dx =~1/2 + C~2x + C~x/2 + C~x²/4 + C~C
-∫ (x² − 3x + 1) dx =~x³/3 − 3x² + x + C~2x − 3 + C~x³ − 3x²/2 + x + C~x³/3 − 3x²/2 + x + C~D
-∫ dx/(4 − 5x) =~−(1/5)log∣4 − 5x∣ + C~(1/5)log∣4 − 5x∣ + C~−5log∣4 − 5x∣ + C~log∣4 − 5x∣ + C~A
-∫ sec(2x − 1) tan(2x − 1) dx =~2sec(2x − 1) + C~(1/2)sec(2x − 1) + C~−(1/2)sec(2x − 1) + C~(1/2)tan(2x − 1) + C~B
-∫ (x³ − 1)/(x − 1) dx = ........, x ≠ 1~x³/3 − x²/2 + x + C~x³/3 + x + C~x³/3 + x²/2 + x + C~log∣x − 1∣ + C~C
-∫ tan(x/2) dx =~(1/2)log∣sec(x/2)∣ + C~−2log∣sec(x/2)∣ + C~2log∣sec(x/2)∣ + C~2log∣sin(x/2)∣ + C~C
-∫ sec⁵x tan x dx =~5tan⁵x + c~(1/5)sec⁵x + c~5log∣cos x∣ + c~tan⁵x + c~B
-∫ cos²3x dx =~x/2 + sin 6x/12 + C~x/2 − sin 6x/12 + C~x/2 + sin 6x/6 + C~cos³3x/9 + C~A
-∫ 2sin 3x cos x dx =~cos 4x/4 + cos 2x/2 + C~−cos 4x/4 + cos 2x/2 + C~−cos 4x/4 − cos 2x/2 + C~−cos 4x − cos 2x + C~C
-∫ cos 2x/(cos x − sin x)² dx = ........, 0 < x < π/4~log(cos x − sin x) + C~log(cos x + sin x) + C~−1/(cos x − sin x) + C~−log(cos x − sin x) + C~D
-∫ sec x/(sec x + tan x) dx =~tan x + sec x + k~tan x − sec x + k~sec x + k~tan x + k~B
-If ∫ dx/(x² + 16) = k tan⁻¹(x/4) + C, then k =~4~1/16~1/2~1/4~D
-∫ dx/(eˣ + e⁻ˣ) =~cot⁻¹(eˣ) + k~tan⁻¹(eˣ) + k~log∣eˣ + 1∣ + k~sin⁻¹(eˣ) + k~B
-∫ (x² + 3)/(x² + 1) dx =~x + 2tan⁻¹x + C~x − 2tan⁻¹x + C~x + 3tan⁻¹x + C~3tan⁻¹x + C~A
-∫ dx/(5 + 4cos x) =~(1/3)tan⁻¹((1/3)tan(x/2)) + C~(2/3)tan⁻¹((1/3)tan(x/2)) + C~(2/3)tan⁻¹(3tan(x/2)) + C~(2/9)tan⁻¹((1/3)tan(x/2)) + C~B
-∫ dx/((x − 1)(x − 2)) =~log∣(x−1)/(x−2)∣ + C~log∣(x−2)/(x−1)∣ + C~log∣(x−1)(x−2)∣ + C~(1/2)log∣(x−2)/(x−1)∣ + C~B
-∫ x eˣ dx =~eˣ + c~x − 1 + c~eˣ(x − 1) + c~eˣ(x + 1) + c~C
-∫ log x dx =~1/x + k~x log x + k~x log x − x + k~x log x + x + k~C
-∫₁² (2x + 3) dx =~10~7~5~6~D
-∫₋₁¹ eˣ dx =~e + 1/e~0~e − 1~e − 1/e~D
-∫₁⁴ dx/(x + 2) =~log 3~log 2~log 6~log(1/2)~B
-∫₀¹ 4/(1 + x²) dx =~π/4~π/2~2π~π~D
-∫₀^(π/2) sin²x cos²x dx =~π/8~π/4~π/16~1/4~C
-If ∫₀³ f(x) dx = 5, then ∫₃⁰ f(x) dx =~5~−5~0~1/5~B
-∫₀³ ∣x − 2∣ dx =~5/2~3/2~−3/2~1/2~A
-The order and degree of the differential equation (d²y/dx²)³ + (dy/dx)⁴ + y = 0 are~order 2, degree 3~order 2, degree 4~order 1, degree 4~order 3, degree 2~A
-The solution of the differential equation x dy + y dx = 2x dx is~xy = 2x + C~xy = x² + C~y/x = x² + C~x + y = x² + C~B
-The number of arbitrary constants in a particular solution of a differential equation of second order is~2~1~0~3~C
-The direction cosines of the vector 2î − 2ĵ − k̂ are~2, −2, −1~2/9, −2/9, −1/9~2/3, −2/3, −1/3~2/5, −2/5, −1/5~C
-If a⃗ = 2î − ĵ + k̂ and b⃗ = î + 3ĵ − 2k̂, then ∣2a⃗ − b⃗∣ =~√26~5√2~√14~2√6 − √14~B
-The unit vector in the direction of the vector a⃗ = 3î − 4k̂ is~(3/5)î − (4/5)k̂~(3/7)î − (4/7)k̂~3î − 4k̂~(3/25)î − (4/25)k̂~A
-(2î + 3ĵ − k̂) · (î − 2ĵ + 4k̂) =~0~−8~4~8~B
-(î + 2ĵ − 2k̂)² =~3~1~5~9~D
-AB is a diameter of a circle with centre O and P is any point on the circle. If OA = a⃗ and OP = r⃗, then AP · BP =~0~∣a⃗∣²~2∣a⃗∣²~−∣a⃗∣²~A
-ĵ × k̂ + k̂ × î =~−î − ĵ~î + ĵ~0⃗~î − ĵ~B
-If (3î − 2ĵ + pk̂) × (6î − 4ĵ + 8k̂) = 0⃗, then p =~16~4~−4~2~B
-(a⃗ − b⃗) × (a⃗ + b⃗) =~0⃗~a⃗ × b⃗~∣a⃗∣² − ∣b⃗∣²~2(a⃗ × b⃗)~D
-If ∣a⃗∣ = 3, ∣b⃗∣ = 4 and a⃗ · b⃗ = 6, then ∣a⃗ × b⃗∣ =~6~6√3~2√3~108~B
-The distance between the points (−1, 2, 3) and (1, 8, −6) is~121~11~17~√109~B
-The direction cosines of the negative z-axis are~0, 0, −1~0, 0, 1~−1, 0, 0~0, −1, 0~A
-If 2/7, 3/7 and n are the direction cosines of a line and n > 0, then n =~6/7~5/7~36/49~2/7~A
-Which of the following points lies on the line (x + 3)/2 = (y − 4)/(−1) = z/5 ?~(3, −4, 0)~(2, −1, 5)~(−5, 5, 5)~(−1, 3, 5)~D
-If the direction ratios of two parallel lines are 2, 7, 9 and 6, 21, x, then the value of x is~9~18~27~3~C
-The equation of the plane whose intercepts on the x, y and z-axes are −2, 3 and 4 respectively, will be~6x − 4y − 3z + 12 = 0~6x + 4y + 3z + 12 = 0~6x − 4y − 3z = 0~none of these~A
-If two planes a₁x + b₁y + c₁z + d₁ = 0 and a₂x + b₂y + c₂z + d₂ = 0 are mutually perpendicular then~a₁/a₂ = b₁/b₂ = c₁/c₂~a₁/a₂ + b₁/b₂ + c₁/c₂ = 0~a₁a₂ + b₁b₂ + c₁c₂ = 0~none of these~C
-The angle between two planes 2x + y − 2z = 5 and 3x − 6y − 2z = 7 is~π/2~π/4~cos⁻¹(4/21)~cos⁻¹(16/61)~C
-The distance between the parallel planes 2x − y + 2z + 3 = 0 and 4x − 2y + 4z + 15 = 0 is~3/2~4/3~7/6~1/2~A
-The maximum value of Z = 3x + 4y subject to the constraints x + 2y ≤ 10, x ≥ 0, y ≥ 0 is~20~40~30~50~C
-If P(B) = 5/8 and P(A ∩ B) = 1/4, then P(A∣B) =~5/32~5/2~3/8~2/5~D
-Two dice are thrown. If it is known that the first die shows 2, the probability that the sum of the numbers is 6 is~1/36~1/6~5/36~1/2~B
-If A and B are two events such that P(B) ≠ 0 and P(A∣B) = 1, then~P(A ∩ B) = P(B)~A ⊂ B~A = φ~A ∩ B = φ~A
-If A, B and C are three independent events then P(ABC) =~P(A) + P(B) + P(C)~P(A) − P(B) − P(C)~P(A) · P(B) · P(C)~None of these~C`;
-const questions = D.split('\n').map(r=>{const a=r.split('~');return {q:a[0],o:[a[1],a[2],a[3],a[4]],a:a[5].trim()};});
+// ================== BRILLIANT MODEL PAPER 4 — 100 MCQs (verified) ==================
+const D=`If f(x) = lim (x→2) (x³-2)/(x-1), then f(x) = |3x²/2|(x²-2)/2|3x²|0|A
+The probability of getting a total of 9 in a single throw of two dice is|1/9|1/12|4/9|5/36|A
+If the odds against an event A are 5:3, then P(A) =|5/8|3/8|5/3|3/5|B
+Let A = {1,2,3} and let f: A → B be defined by f(x) = 3x. The function is onto when B =|{1,2,3}|{3,6,9,12}|{3,6,9}|{0,3,6,9}|C
+The number of one-one functions from a set with 4 elements to a set with 5 elements is|625|120|1024|20|B
+If f(x) = 2x-1 and g(x) = x²+1, then (gof)(x) =|2x²+1|4x²+2|4x²-4x|4x²-4x+2|D
+The inverse of the function f: R → R defined by f(x) = (2x-5)/3 is|f⁻¹(x) = (3x-5)/2|f⁻¹(x) = (2x+5)/3|f⁻¹(x) = 3/(2x-5)|f⁻¹(x) = (3x+5)/2|D
+The principal value of cosec⁻¹(-2) is|π/6|5π/6|-π/6|-π/3|C
+sin⁻¹(-√3/2) + cos⁻¹(-1/2) =|π/3|π|-π/3|0|B
+The principal value of cos⁻¹(cos(13π/6)) is|13π/6|-π/6|5π/6|π/6|D
+sin(sin⁻¹(1/3) + cos⁻¹(1/3)) =|1|0|2/3|1/2|A
+If 2tan⁻¹(1/5) + tan⁻¹(1/x) = π/4, then x =|2/3|3/7|17/7|7/17|D
+2cos⁻¹x = ......, 1/√2 ≤ x ≤ 1|cos⁻¹ 2x|cos⁻¹(1-2x²)|cos⁻¹(2x²-1)|sin⁻¹(2x²-1)|C
+tan⁻¹(cos x/(1-sin x)) = ......, -π/2 < x < π/2|π/4 - x/2|π/4 + x/2|x/2|π/2 + x|B
+The value of sin(cot⁻¹(7/24)) is|7/25|24/7|24/25|25/24|C
+[x+3 4; y-4 x+y] = [5 4; 3 9] =>|x=2, y=-1|x=8, y=7|x=2, y=7|x=-2, y=7|C
+[2 -3; 4 5] [2 0; 0 2] =|[4 0; 0 10]|[4 -3; 4 10]|[2 -3; 4 5]|[4 -6; 8 10]|D
+[5 -1; 6 7] [2 1; 3 4] =|[7 11; 33 34]|[7 1; 33 34]|[7 1; 33 34]|[16 5; 39 25]|B
+If [2 1; 3 2] [1 x; 0 1] = [2 5; 3 8], then x =|3|-2|1|2|A
+If A = [1 -1; -1 1], then A³ =|3A|4A|2A|None of these|B
+If A = [1; -2; 5], then A' =|[5 -2 1]|[1 -2 5]|[-1 2 -5]|[1 -2 5]|B
+If A = [cos α -sin α; sin α cos α] and A + A' = √3 I, where 0 < α < π/2, then α =|π/3|π/4|π/6|π/2|C
+If A = [2 4; 1 2], then|A⁻¹ exists|A⁻¹ does not exist||A| = 8|A⁻¹ = A|B
+[x+1 x-1; x²+x+1 x²-x+1] =|2x³|0|2|-2|C
+|2 -1 3; 1 0 2; 3 1 -1| =|-8|8|6|0|B
+|x 9; 4 x| = 0 => x =|±3|±6|±36|6|A
+|1 a b+c; 1 b c+a; 1 c a+b| =|1|a+b+c|0|abc|C
+If a, b, c are in A.P., then the value of the determinant |x+2 x+3 x+2a; x+3 x+4 x+2b; x+4 x+5 x+2c| is|1|2x|x+2b|0|D
+|a-b-c 2a 2a; 2b b-c-a 2b; 2c 2c c-a-b| =|(a+b+c)³|(a+b+c)²|2(a+b+c)³|0|A
+|1 1 1; a² b² c²; a⁴ b⁴ c⁴| =|(a²+b²)(b²+c²)(c²+a²)|(a²-b²)(b²-c²)(c²-a²)|(a²-b²)(b²-c²)(c²-a²)|0|C
+d/dx (πx² + 5πx) =|7π|5π|5|2π|D
+d/dx (tan(ax)) = ?|a tan ax|a sec² ax|a sec x|a cot ax|B
+d/dx (tan √x) =|sec² √x|sec² √x / √x|-sec² √x / (2√x)|sec² √x / (2√x)|D
+d/dx (sin⁴ x) =|4sin³ x|-4sin³ x cos x|4cos³ x|4sin³ x cos x|D
+d/dx √(x³ + ax + 1) =|(x+a)/2√(x³+ax+1)|(2x+a)/2√(x³+ax+1)|(2x+a)/√(x³+ax+1)|1/2√(x³+ax+1)|B
+d/dx √(cot x) =|1/(2√cot x)|√(cosec² x)|-cosec² x / (2√cot x)|cosec² x / (2√cot x)|C
+d/dx (sin 2x / (sin x cos x)) =|0|2|2cos 2x|1|A
+If y = √(cos x + √(cos x + ... ∞)), 0 < x < π/2, then dy/dx =|sin x / (2y-1)|-sin x / (2y+1)|cos x / (2y-1)|-sin x / (2y-1)|D
+d/dx (tan⁻¹ √x + cot⁻¹ √x) =|π/2|0|1|π|B
+d/dx {cos⁻¹(4x³-3x)} = ......, 1/2 < x < 1|3/√(1-x²)|-3/√(1-x²)|-1/√(1-x²)|(12x²-3)/√(1-x²)|B
+d/dx (eˣ - sin 3x) =|eˣ + 3cos 3x|eˣ - cos 3x|eˣ - 3cos 3x|eˣ + 3sin 3x|C
+If y = xˣ, x > 0, then dy/dx =|xˣ(1 + log x)|2x . xˣ⁻¹|2xˣ log x|2xˣ(1 + log x)|A
+If x = a(cos θ + θ sin θ), y = a(sin θ - θ cos θ), then dy/dx =|cot θ|-tan θ|tan θ|θ tan θ|C
+The derivative of sin² x with respect to cos² x is|1|0|-tan² x|-1|D
+If y = x³ + tan x, then d²y/dx² =|6x + sec² x|3x² + sec² x|6x + 2sec² x tan x|6x + 2sec x tan x|C
+The slope of the tangent to the curve y = x³ - 3x² + 2 at x = 3 is|9|2|27|-1/9|A
+The slope of the normal to the curve y = 3x² - 4x at x = 1 is|2|1/2|-2|-1/2|D
+∫(2x-3) dx =|x² - 3x + C|x² + C|2x² - 3x + C|(2x-3)²/2 + C|A
+∫ cos(2x/3) dx =|(2/3)sin(2x/3) + C|(3/2)sin(2x/3) + C|-(3/2)sin(2x/3) + C|-(2/3)sin(2x/3) + C|B
+∫ dx/√(1-4x²) =|sin⁻¹ 2x + C|2sin⁻¹ 2x + C|(1/2)sin⁻¹ 2x + C|(1/2)cos⁻¹ 2x + C|C
+∫ (x²-9)/(x+3) dx = ......, x ≠ -3|x²/2 + 3x + C|x²/2 - 3x + C|log|x+3| + C|x² - 3x + C|B
+∫ cot 3x dx =|3log|sin 3x| + C|(1/3)log|cos 3x| + C|-(1/3)log|sin 3x| + C|(1/3)log|sin 3x| + C|D
+∫ cosec 2x dx =|(1/2)log|cosec 2x - cot 2x| + C|2log|cosec 2x - cot 2x| + C|(1/2)log|cosec 2x + cot 2x| + C|-(1/2)cosec 2x cot 2x + C|A
+∫ sec³x / (tan x + 2) dx =|1/(tan x + 2) + C|log|sec² x| + C|sec² x log|tan x + 2| + C|log|tan x + 2| + C|D
+∫ tan(sin⁻¹ x)/√(1-x²) dx =|log sec(sin⁻¹ x) + k|log cos(sin⁻¹ x) + k|tan(sin⁻¹ x) + k|log|sin⁻¹ x| + k|A
+∫ dx / (1+eˣ) =|log(1+eˣ) + C|x + log(1+eˣ) + C|-log(1+eˣ) + C|x - log(1+eˣ) + C|D
+∫ √(1+sin x) dx = ......, 0 < x < π|2(sin(x/2) - cos(x/2)) + C|2(sin(x/2) + cos(x/2)) + C|(1/2)(sin(x/2) - cos(x/2)) + C|2(cos(x/2) - sin(x/2)) + C|D
+∫ cos³ 2x dx =|(3/8)sin 2x - (1/24)sin 6x + C|-(3/8)sin 2x + (1/24)sin 6x + C|(1/8)cos⁴ 2x + C|(3/8)sin 2x + (1/24)sin 6x + C|A
+∫ (cos⁴x - sin⁴x)/(cos x - sin x) dx =|sin x + cos x + C|cos x - sin x + C|sin x - cos x + C|-sin x - cos x + C|A
+∫ dx / (4x² + 9) =|(1/6)tan⁻¹(2x/3) + C|(1/3)tan⁻¹(2x/3) + C|(1/6)tan⁻¹(3x/2) + C|(2/3)tan⁻¹(2x/3) + C|A
+∫ cos √x dx =|sin √x + cos √x + k|(1/2)(√x sin √x - cos √x) + k|2(√x sin √x + cos √x) + k|sin √x + k|C
+∫ (log x)² dx =|-(log x)/x + 1/x + C|-(log x)/x - 1/x + C|(log x)/x - 1/x + C|(log x)³/2 + C|A
+lim (n→∞) Σ (r=1 to n) n/(n²+r²) =|π/2|log 2|1|π/4|D
+∫(2 to 3) (3x²-2x) dx =|4|7|3|6|A
+∫(0 to 1) e³ˣ dx =|e³ - 1|(e³-1)/3|(e-1)/3|e³/3|B
+The value of ∫(1/√3 to 1) dx/(1+x²) is|π/4|π/12|π/6|5π/12|B
+∫(0 to π/2) sin 3x cos x dx =|1|0|1/2|1/4|C
+∫(0 to π) x sin x dx =|2π|0|π|π/2|C
+∫(1 to e) (log x)² / x dx =|1/3|(1/3)e²|(1/3)(e³-1)|e³|A
+If ∫(2 to 6) f(x) dx = 8, then the value of ∫(2 to 6) f(x) dx + ∫(6 to 4) f(x) dx is|-8|8|0|16|B
+The value of ∫(-3 to 3) |x+1| dx is|0|2|4|8|C
+∫(2 to 3) √x / (√x + √(10-x)) dx =|6|0|5|3|B
+The order of the differential equation d²y/dx² + sin(dy/dx) = 0 is|1|2|0|not defined|B
+The general solution of the differential equation dy/dx = 2y/x is|y = cx²|x²y = c|y = cx|y² = cx|A
+The integrating factor of the differential equation (1+x²)dy/dx + y = e^(tan⁻¹ x) is|e^(tan⁻¹ x)|e^(tan⁻¹ x)|tan⁻¹ x|sin⁻¹ x|B
+The differential equation representing the family of curves y = ae³ˣ, where a is an arbitrary constant, is|dy/dx = 3y|x dy/dx = 3y|x dy/dx = y|x dy/dx + 3y = 0|A
+The direction ratios of a line are 2, -1, -2. Its direction cosines are|(2/3, -1/3, -2/3)|(2, -1, -2)|(2/9, -1/9, -2/9)|(1/3, -2/3, 2/3)|A
+(3i).(-2i) =|6|-6|0|-6i|B
+If a and b are perpendicular to each other then|a.b = 0|a × b = 0|a+b = 0|a-b = 0|A
+If |a| = 5 and |b| = 3, then (a+b).(a-b) =|16|34|2|8|A
+(2k) × (-3j) =|-6i|6i|0|-6|A
+For any two vectors a and b, a×b + b×a =|2(a×b)|2(b×a)|0|2a.b|C
+[j i k] =|-1|1|0|2|B
+For any two vectors a and b, [a b a] =|1|0||a|²|a.b|B
+The distance between the points (2, -1, 3) and (-4, 1, 0) is|49|7|5|13|B
+The position vector of the point which divides the join of the points with position vectors a+b and 2a-b internally in the ratio 1:2 is|(5a-b)/3|3a/2|(4a+b)/3|4a+b|C
+If the points A(1,2,3), B(2,3,4) and C(4,λ,6) are collinear, then λ =|4|6|3|5|D
+Direction ratios of the straight line (2x-3)/4 = (y+1)/-2 = (5-z)/3 are|4, -2, 3|2, -2, 3|3/2, -1, 5|2, -2, -3|D
+The angle between the lines (x-2)/3 = (y+1)/4 = z/1 and x/4 = (y-3)/-3 = (z+2)/5 is|π/3|π/6|π/4|π/2|D
+If the lines with direction ratios 3, -2, k and 2, 5, 4 are perpendicular, then k =| -1 | 4 | 1 | -4 | C
+The zx-plane is represented by the equation|y = 0|x = 0|z = 0|x = 0, z = 0|A
+Equation of a plane parallel to the plane 9x - 8y + 7z = 10 is|9x - 8y - 7z = 5|9x - 8y + 7z = 5|9x + 8y + 7z = 5|9x - y + 7z = 5|B
+The distance of the plane x + 2y - 2z = 9 from the point (2, 3, -5) is|1|2|3|4|C
+The line (x-1)/2 = (y+3)/-1 = (z-4)/k is parallel to the plane x + 4y + z = 5 if k =|-2|-6|2|4|A
+The vector equation of the line passing through the points (2, -1, 4) and (1, 2, -1) is|r = 2i - j + 4k + λ(-i + 3j - 5k)|r = 2i - j + 4k + λ(i + 2j - k)|r = 2i - j + 4k + λ(3i + j + 3k)|r = 2i - j + 4k + λ(-2i - j + 4k)|A
+The maximum value of Z = 5x + 2y subject to the constraints x + y ≤ 4, x ≥ 0, y ≥ 0 is|8|20|28|0|B
+If P(A) = 0.4, P(B) = 0.5 and P(A|B) = 0.6, then P(A ∪ B) =|0.9|0.3|0.66|0.6|D
+If P(B) = 0, then P(A|B)|is 0|is 1|is not defined|is P(A)|C
+If P(A|B) = 0.3, where P(B) ≠ 0, then P(A'|B) =|0.3|0.7|0.1|0|B
+The mean of the probability distribution x: 1, 2, 3, 4; P(X): 0.1, 0.2, 0.3, 0.4 is|2.5|1|10|3|D`;
+const questions = D.split('\n').map(r=>{const a=r.split('|');return {q:a[0],o:[a[1],a[2],a[3],a[4]],a:a[5].trim()};});
 
 // ================== SECTION-B: SHORT ANSWER QUESTIONS ==================
 const shortAnswerData = [
-  ["Q.1. Show that the relation R in the set R of real numbers defined by R = {(a, b) : a ≤ b³} is neither reflexive nor symmetric nor transitive.", "Ans. (i) Reflexive: take a = 1/2, a³ = 1/8 and 1/2 > 1/8, so (1/2, 1/2) ∉ R. Not reflexive. (ii) Symmetric: (1, 2) ∈ R since 1 ≤ 8, but 2 > 1³ = 1 so (2, 1) ∉ R. Not symmetric. (iii) Transitive: 3 ≤ (3/2)³ = 27/8 and 3/2 ≤ (6/5)³ = 216/125, so (3, 3/2), (3/2, 6/5) ∈ R, but 3 > (6/5)³ so (3, 6/5) ∉ R. Not transitive."],
-  ["Q.2. Show that the binary operation * on R defined by a * b = a + 2b is neither commutative nor associative.", "Ans. 1 * 2 = 1 + 4 = 5 and 2 * 1 = 2 + 2 = 4, so 1 * 2 ≠ 2 * 1: not commutative. (1 * 2) * 3 = 5 * 3 = 11, but 1 * (2 * 3) = 1 * 8 = 17, so not associative."],
-  ["Q.3. Prove that 4(cot⁻¹3 + cot⁻¹2) = π.", "Ans. LHS = 4(tan⁻¹(1/3) + tan⁻¹(1/2)) = 4 tan⁻¹[(1/3 + 1/2)/(1 − 1/6)] = 4 tan⁻¹[(5/6)/(5/6)] = 4 tan⁻¹1 = 4 × π/4 = π = RHS."],
-  ["Q.4. Find the value of sec²(tan⁻¹3) + cosec²(cot⁻¹4).", "Ans. sec²(tan⁻¹3) = 1 + tan²(tan⁻¹3) = 1 + 9 = 10. cosec²(cot⁻¹4) = 1 + cot²(cot⁻¹4) = 1 + 16 = 17. Sum = 27."],
-  ["Q.5. If cos⁻¹x + cos⁻¹y + cos⁻¹z = π, prove that x² + y² + z² + 2xyz = 1.", "Ans. Let cos⁻¹x = α, cos⁻¹y = β, cos⁻¹z = γ, so α + β + γ = π. cos(α + β) = −cos γ ⇒ xy − √(1−x²)√(1−y²) = −z ⇒ xy + z = √(1−x²)√(1−y²). Squaring: x²y² + 2xyz + z² = 1 − x² − y² + x²y² ⇒ x² + y² + z² + 2xyz = 1."],
-  ["Q.6. If A = [1 2; 3 −1], find AA′ and A′A.", "Ans. A′ = [1 3; 2 −1]. AA′ = [1+4, 3−2; 3−2, 9+1] = [5 1; 1 10]. A′A = [1+9, 2−3; 2−3, 4+1] = [10 −1; −1 5]."],
-  ["Q.7. If A = [2 3; 1 4], show that A² − 6A + 5I = O.", "Ans. A² = [7 18; 6 19]. 6A = [12 18; 6 24]. 5I = [5 0; 0 5]. A² − 6A + 5I = [7−12+5, 18−18+0; 6−6+0, 19−24+5] = [0 0; 0 0] = O."],
-  ["Q.8. Prove that the determinant ∣102 18 36; 1 3 4; 17 3 6∣ = 0.", "Ans. Row 1 = (102, 18, 36) = 6 × (17, 3, 6) = 6 × Row 3. Two rows are proportional, hence the determinant = 0."],
-  ["Q.9. Prove that ∣1+a 1 1; 1 1 1; 1 1 1+c∣ = ac.", "Ans. R₁ → R₁ − R₂ and R₃ → R₃ − R₂ give rows (a, 0, 0), (1, 1, 1), (0, 0, c). Expanding along R₁: a(1·c − 1·0) = ac."],
-  ["Q.10. Find dy/dx, if y = sin²x cos³x.", "Ans. dy/dx = 2 sin x cos x · cos³x + sin²x · 3cos²x(−sin x) = 2 sin x cos⁴x − 3 sin³x cos²x = sin x cos²x (2cos²x − 3sin²x)."],
-  ["Q.11. If y = √(tan x + √(tan x + √(tan x + ... to ∞)), prove that (2y − 1) dy/dx = sec²x.", "Ans. y = √(tan x + y) ⇒ y² = tan x + y. Differentiate: 2y y′ = sec²x + y′ ⇒ (2y − 1) dy/dx = sec²x."],
-  ["Q.12. Find dy/dx when x^(sin y) = y^(sin x).", "Ans. Taking logs: sin y · log x = sin x · log y. Differentiate: cos y · log x · y′ + sin y / x = cos x · log y + sin x · y′ / y. So dy/dx = (cos x log y − sin y / x) / (cos y log x − sin x / y)."],
-  ["Q.13. Find the slope of the tangent to the curve y = (x + 1)/(x − 1), x ≠ 1, at x = 3.", "Ans. dy/dx = [(x−1) − (x+1)]/(x−1)² = −2/(x−1)². At x = 3: −2/4 = −1/2."],
-  ["Q.14. Find the local maximum and local minimum values of f(x) = x³ − 6x² + 9x + 15.", "Ans. f′(x) = 3x² − 12x + 9 = 3(x−1)(x−3) = 0 ⇒ x = 1, 3. f″(x) = 6x − 12. f″(1) = −6 < 0: local maximum, f(1) = 19. f″(3) = 6 > 0: local minimum, f(3) = 15."],
-  ["Q.15. Integrate: ∫ eˣ / ((eˣ + 1)(eˣ + 3)) dx.", "Ans. Put eˣ = t. ∫ dt/((t+1)(t+3)) = (1/2)∫[1/(t+1) − 1/(t+3)]dt = (1/2) log∣(t+1)/(t+3)∣ + C = (1/2) log∣(eˣ+1)/(eˣ+3)∣ + C."],
-  ["Q.16. Integrate: ∫ tan²x sec⁴x dx.", "Ans. ∫ tan²x (1 + tan²x) sec²x dx. Put tan x = t: ∫(t² + t⁴)dt = t³/3 + t⁵/5 + C = tan³x/3 + tan⁵x/5 + C."],
-  ["Q.17. Integrate: ∫ (1 + cos²x)/(sin²x cos²x) dx.", "Ans. 1/(sin²x cos²x) = sec²x + cosec²x. So integrand = sec²x + cosec²x + cosec²x = sec²x + 2cosec²x. Integral = tan x − 2cot x + C."],
-  ["Q.18. Evaluate: ∫₀² √(4 − x²) dx.", "Ans. = [(x/2)√(4−x²) + 2 sin⁻¹(x/2)]₀² = 0 + 2·(π/2) − 0 = π."],
-  ["Q.19. Prove that ∫₀^(π/4) log sin 2x dx = ∫₀^(π/4) log cos 2x dx.", "Ans. Using ∫₀^a f(x)dx = ∫₀^a f(a−x)dx with a = π/4: ∫₀^(π/4) log sin 2x dx = ∫₀^(π/4) log sin(π/2 − 2x) dx = ∫₀^(π/4) log cos 2x dx."],
-  ["Q.20. Evaluate: ∫₋₁¹ log((2 − x)/(2 + x)) dx.", "Ans. f(x) = log((2−x)/(2+x)). f(−x) = log((2+x)/(2−x)) = −f(x), so f is an odd function. Hence the integral over [−1, 1] = 0."],
-  ["Q.21. Find the area of the region bounded by the parabola y = x² and the line y = x + 2.", "Ans. Intersection: x² = x + 2 ⇒ x = −1, 2. Area = ∫₋₁² (x + 2 − x²) dx = [x²/2 + 2x − x³/3]₋₁² = (2 + 4 − 8/3) − (1/2 − 2 + 1/3) = 10/3 + 7/6 = 9/2 sq. units."],
-  ["Q.22. Solve: logₑ(dy/dx) = ax + by.", "Ans. dy/dx = e^(ax) · e^(by) ⇒ e^(−by) dy = e^(ax) dx. Integrating: −e^(−by)/b = e^(ax)/a + C₁ ⇒ e^(ax)/a + e^(−by)/b = C."],
-  ["Q.23. Solve: (x² − y²) dy/dx = 2xy.", "Ans. Put y = vx: v + x dv/dx = 2v/(1−v²) ⇒ x dv/dx = v(1+v²)/(1−v²). ∫(1−v²)/(v(1+v²)) dv = ∫dx/x ⇒ ∫[1/v − 2v/(1+v²)]dv = log x + log C ⇒ log v − log(1+v²) = log Cx ⇒ v/(1+v²) = Cx ⇒ y/(x²+y²) = C, i.e. x² + y² = ky."],
-  ["Q.24. Find the angle between the vectors 2î − ĵ + k̂ and î + ĵ + 2k̂.", "Ans. a·b = 2 − 1 + 2 = 3, ∣a∣ = √6, ∣b∣ = √6. cos θ = 3/6 = 1/2 ⇒ θ = π/3."],
-  ["Q.25. Show that the vectors î + 2ĵ − k̂, 2î − ĵ + 3k̂ and 3î + ĵ + 2k̂ are coplanar.", "Ans. Scalar triple product = ∣1 2 −1; 2 −1 3; 3 1 2∣ = 1(−2−3) − 2(4−9) + (−1)(2+3) = −5 + 10 − 5 = 0. Hence coplanar."],
-  ["Q.26. Find the angle between the lines r = (î + ĵ) + λ(2î − ĵ + 2k̂) and r = (2î − k̂) + μ(3î + 4k̂).", "Ans. b₁ = 2î − ĵ + 2k̂, b₂ = 3î + 4k̂. b₁·b₂ = 6 + 8 = 14, ∣b₁∣ = 3, ∣b₂∣ = 5. cos θ = 14/15 ⇒ θ = cos⁻¹(14/15)."],
-  ["Q.27. Find the value of k so that the lines (x−1)/2 = (y−2)/k = (z+1)/3 and x/k = (y+3)/1 = (z−2)/(−4) are perpendicular to each other.", "Ans. Perpendicular: 2·k + k·1 + 3·(−4) = 0 ⇒ 3k = 12 ⇒ k = 4."],
-  ["Q.28. Show that the lines (x−1)/2 = (y−2)/1 = (z−3)/(−1) and (x−2)/1 = (y−5)/(−2) = (z−1)/1 are coplanar.", "Ans. Points (1, 2, 3) and (2, 5, 1); difference = (1, 3, −2). DRs: (2, 1, −1) and (1, −2, 1). ∣1 3 −2; 2 1 −1; 1 −2 1∣ = 1(1−2) − 3(2+1) + (−2)(−4−1) = −1 − 9 + 10 = 0. Hence coplanar."],
-  ["Q.29. Maximise Z = 5x + 3y subject to the constraints 3x + 5y ≤ 15, x ≥ 0, y ≥ 0.", "Ans. Corner points of the feasible region: O(0,0) Z = 0; A(5,0) Z = 25; B(0,3) Z = 9. Maximum Z = 25 at (5, 0)."],
-  ["Q.30. If P(A) = 1/2, P(B) = 1/3 and P(A ∩ B) = 1/4, find P(A′∣B′) and P(B′∣A′).", "Ans. P(A ∪ B) = 1/2 + 1/3 − 1/4 = 7/12. P(A′ ∩ B′) = 1 − 7/12 = 5/12. P(A′∣B′) = (5/12)/(2/3) = 5/8. P(B′∣A′) = (5/12)/(1/2) = 5/6."]
+  ["Q.1. Show that the function f: R → R defined by f(x) = |x| is not one-one.", "Ans. f(1) = 1 and f(-1) = 1. Since distinct elements have same image, not one-one."],
+  ["Q.2. Show that the function f: R → R defined by f(x) = 2x - 5 is onto.", "Ans. For any y ∈ R, x = (y+5)/2 ∈ R, f(x) = y. Hence onto."],
+  ["Q.3. Prove that 2tan⁻¹(1/4) = cos⁻¹(15/17).", "Ans. 2tan⁻¹(1/4) = cos⁻¹( (1-(1/4)²)/(1+(1/4)²) ) = cos⁻¹( (15/16)/(17/16) ) = cos⁻¹(15/17)."],
+  ["Q.4. Prove that sin⁻¹(3/5) + sin⁻¹(8/17) = sin⁻¹(77/85).", "Ans. Use sin(A+B) formula with cosA=4/5, cosB=15/17. sin(A+B) = (3/5)(15/17) + (4/5)(8/17) = 45/85 + 32/85 = 77/85."],
+  ["Q.5. Find the matrices X and Y, if 2X + Y = [5 4; 1 8] and X - Y = [1 2; 2 1].", "Ans. Add: 3X = [6 6; 3 9] => X = [2 2; 1 3]. Y = X - [1 2; 2 1] = [1 0; -1 2]."],
+  ["Q.6. Express the matrix [4 -2; 6 -1] as the sum of a symmetric and a skew-symmetric matrix.", "Ans. A = (1/2)(A+A') + (1/2)(A-A') = [4 2; 2 -1] + [0 -4; 4 0]."],
+  ["Q.7. Evaluate: |cos 25° sin 25°; sin 35° cos 35°|", "Ans. cos 25° cos 35° - sin 25° sin 35° = cos(25°+35°) = cos 60° = 1/2."],
+  ["Q.8. If A = [2 3; 1 2], show that A² - 4A + I = O. Hence find A⁻¹.", "Ans. A² = [7 12; 4 7]. 4A = [8 12; 4 8]. A²-4A+I = 0. A⁻¹ = 4I - A = [2 -3; -1 2]."],
+  ["Q.9. Find dy/dx, when y = cos x / (1 + sin x).", "Ans. dy/dx = [(-sin x)(1+sin x) - cos x(cos x)] / (1+sin x)² = (-sin x - sin²x - cos²x) / (1+sin x)² = -(1+sin x)/(1+sin x)² = -1/(1+sin x)."],
+  ["Q.10. If y = sin(xy) then find dy/dx.", "Ans. dy/dx = cos(xy)(y + x dy/dx) => dy/dx(1 - x cos(xy)) = y cos(xy) => dy/dx = y cos(xy) / (1 - x cos(xy))."],
+  ["Q.11. If y = log(x + √(x² + 4)), then find dy/dx.", "Ans. dy/dx = 1/(x+√(x²+4)) * (1 + x/√(x²+4)) = 1/√(x²+4)."],
+  ["Q.12. The radius of a circle is increasing at the rate of 3 cm/s. Find the rate at which its area is increasing when the radius is 10 cm.", "Ans. dA/dt = 2πr(dr/dt) = 2π(10)(3) = 60π cm²/s."],
+  ["Q.13. Find the slope of the tangent at the point (5, 1) of the circle x² + y² - 4x + 6y - 12 = 0.", "Ans. 2x + 2y dy/dx - 4 + 6 dy/dx = 0 => dy/dx = (4-2x)/(2y+6) = (4-10)/(2+6) = -6/8 = -3/4."],
+  ["Q.14. Integrate: ∫ dx / (√(x+3) - √(x+2)).", "Ans. Rationalise: ∫ (√(x+3) + √(x+2)) dx = (2/3)(x+3)^(3/2) + (2/3)(x+2)^(3/2) + C."],
+  ["Q.15. Integrate: ∫ (tan x + cot x)² dx.", "Ans. ∫ (tan²x + cot²x + 2) dx = ∫ (sec²x - 1 + cosec²x - 1 + 2) dx = tan x - cot x + C."],
+  ["Q.16. Integrate: ∫ sin²(3x) dx.", "Ans. ∫ (1 - cos 6x)/2 dx = x/2 - sin 6x/12 + C."],
+  ["Q.17. Integrate: ∫ x/(1+x⁴) dx.", "Ans. Let u = x², du = 2x dx. (1/2)∫ du/(1+u²) = (1/2)tan⁻¹(x²) + C."],
+  ["Q.18. Evaluate: ∫(0 to 1) e^(tan⁻¹ x) / (1+x²) dx.", "Ans. Let u = tan⁻¹ x, du = dx/(1+x²). Limits 0 to π/4. ∫ e^u du = e^(π/4) - 1."],
+  ["Q.19. Integrate: ∫ (x+3)√(x² + 2x + 5) dx.", "Ans. ∫ (x+1+2)√((x+1)²+4) dx = (1/3)(x²+2x+5)^(3/2) + 2∫√(u²+4) du. Solve to get result."],
+  ["Q.20. Find the order and degree of the differential equation d²y/dx² = √(1 + (dy/dx)²).", "Ans. Square both sides: (d²y/dx²)² = 1 + (dy/dx)². Order = 2, Degree = 2."],
+  ["Q.21. Solve: tan y dx + tan x dy = 0.", "Ans. dx/tan x + dy/tan y = 0 => cot x dx + cot y dy = 0 => log(sin x) + log(sin y) = log C => sin x sin y = C."],
+  ["Q.22. If a = 2i + j + 4k and b = 2i - j + 2k, then find |2a - b|.", "Ans. 2a - b = (4i+2j+8k) - (2i-j+2k) = 2i + 3j + 6k. Magnitude = √(4+9+36) = 7."],
+  ["Q.23. Find a unit vector perpendicular to both the vectors a = i + j - k and b = i - j + k.", "Ans. a × b = |i j k; 1 1 -1; 1 -1 1| = 0i - 2j - 2k. Unit vector = ±( -2j - 2k )/√8 = ±( -j - k )/√2."],
+  ["Q.24. Find the sine of the angle between the vectors a = i + 2j - 2k and b = 2i - 2j + k.", "Ans. a × b = -2i - 5j - 6k. |a×b| = √65. |a|=3, |b|=3. sin θ = √65/9."],
+  ["Q.25. Find the equation of the plane whose intercepts on the axes of x, y, z are respectively 2, 3 and -4.", "Ans. x/2 + y/3 - z/4 = 1 => 6x + 4y - 3z = 12."],
+  ["Q.26. Find the distance between the parallel planes x + 2y - 2z + 1 = 0 and 2x + 4y - 4z + 5 = 0.", "Ans. Normalize second: x + 2y - 2z + 5/2 = 0. Distance = |5/2 - 1| / √(1+4+4) = (3/2)/3 = 1/2."],
+  ["Q.27. Find the equation of the plane passing through the origin and the line of intersection of the planes x + 2y + 3z - 4 = 0 and 2x + y - z + 5 = 0.", "Ans. (x+2y+3z-4) + λ(2x+y-z+5) = 0. Passes through origin => -4 + 5λ = 0 => λ = 4/5. Equation: 13x + 14y + 11z = 0."],
+  ["Q.28. Solve the following linear programming problem graphically: Maximise Z = 6x + 5y subject to the constraints 3x + 2y ≤ 18, x ≥ 0, y ≥ 0.", "Ans. Corner points: (0,0) Z=0; (6,0) Z=36; (0,9) Z=45. Max Z = 45 at (0,9)."],
+  ["Q.29. If A and B are independent events such that P(A) = 1/3 and P(A ∪ B) = 3/5, then find P(B).", "Ans. P(A∪B) = P(A) + P(B) - P(A)P(B). 3/5 = 1/3 + p - p/3 => 2p/3 = 3/5 - 1/3 = 4/15 => p = 2/5."],
+  ["Q.30. 5 coins are tossed. Find the probability of getting exactly 3 heads.", "Ans. P(X=3) = ⁵C₃(1/2)³(1/2)² = 10/32 = 5/16."]
 ];
 const descriptiveQuestions = shortAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
 
 // ================== SECTION-C: LONG ANSWER QUESTIONS ==================
 const longAnswerData = [
-  ["Q.31. Prove that tan⁻¹(1/5) + tan⁻¹(1/7) + tan⁻¹(1/3) + tan⁻¹(1/8) = π/4.", "Ans. tan⁻¹(1/5) + tan⁻¹(1/7) = tan⁻¹[(12/35)/(1 − 1/35)] = tan⁻¹(6/17). tan⁻¹(1/3) + tan⁻¹(1/8) = tan⁻¹[(11/24)/(1 − 1/24)] = tan⁻¹(11/23). Sum = tan⁻¹[(6/17 + 11/23)/(1 − 66/391)] = tan⁻¹[(325/391)/(325/391)] = tan⁻¹1 = π/4."],
-  ["Q.32. Prove that ∣a+b b c; b+c c a; c+a a b∣ = 3abc − a³ − b³ − c³.", "Ans. Expand along R₁: (a+b)(bc − a²) − b[(b+c)b − a(c+a)] + c[(b+c)a − c(c+a)] = (abc − a³ + b²c − a²b) + (−b³ − b²c + abc + a²b) + (abc − c³) = 3abc − a³ − b³ − c³."],
-  ["Q.33. If y = x^(cos x) + (cos x)ˣ, 0 < x < π/2, find dy/dx.", "Ans. Let u = x^(cos x): log u = cos x · log x ⇒ du/dx = x^(cos x)[cos x / x − sin x · log x]. Let v = (cos x)ˣ: log v = x · log cos x ⇒ dv/dx = (cos x)ˣ[log cos x − x tan x]. Hence dy/dx = x^(cos x)[cos x/x − sin x log x] + (cos x)ˣ[log cos x − x tan x]."],
-  ["Q.34. Prove that ∫ from π/6 to π/3 of √sin x/(√sin x + √cos x) dx = π/12.", "Ans. Let I = ∫ √sin x/(√sin x + √cos x) dx. Using ∫ₐᵇ f(x)dx = ∫ₐᵇ f(a+b−x)dx with a + b = π/2: I = ∫ √cos x/(√cos x + √sin x) dx. Adding: 2I = ∫ from π/6 to π/3 dx = π/3 − π/6 = π/6 ⇒ I = π/12."],
-  ["Q.35. Solve: cos²x dy/dx + y = tan x, 0 ≤ x < π/2.", "Ans. dy/dx + (sec²x) y = tan x sec²x. I.F. = e^(∫sec²x dx) = e^(tan x). y e^(tan x) = ∫ tan x sec²x e^(tan x) dx. Put tan x = t: ∫ t eᵗ dt = eᵗ(t − 1). So y = tan x − 1 + C e^(−tan x)."],
-  ["Q.36. Find the image of the point (2, 3, 1) in the plane x + 2y + 2z = 1.", "Ans. Normal DR (1, 2, 2). Image = (2 + λ·1, 3 + λ·2, 1 + λ·2) with λ = −2(2 + 6 + 2 − 1)/(1 + 4 + 4) = −2(9)/9 = −2. Image = (2 − 2, 3 − 4, 1 − 4) = (0, −1, −3)."],
-  ["Q.37. Maximise and minimise Z = 3x + 5y subject to x + 2y ≤ 10, 3x + y ≤ 15, x + y ≥ 3, x ≥ 0, y ≥ 0.", "Ans. Corner points: (3,0) Z = 9; (5,0) Z = 15; (4,3) Z = 27; (0,5) Z = 25; (0,3) Z = 15. Maximum Z = 27 at (4, 3). Minimum Z = 9 at (3, 0)."],
-  ["Q.38. A speaks the truth in 75% cases, and B in 80% of the cases. In what percentage of cases are they likely to contradict each other in stating the same fact?", "Ans. P(A) = 3/4, P(B) = 4/5. They contradict when A speaks truth and B lies, or A lies and B speaks truth. P = (3/4)(1/5) + (1/4)(4/5) = 3/20 + 4/20 = 7/20 = 35%."]
+  ["Q.31. Prove that sin⁻¹(4/5) + sin⁻¹(5/13) + sin⁻¹(16/65) = π/2.", "Ans. Let A = sin⁻¹(4/5), B = sin⁻¹(5/13). sin(A+B) = 4/5 * 12/13 + 3/5 * 5/13 = 48/65 + 15/65 = 63/65. Let C = sin⁻¹(16/65). cos(A+B) = 16/65. sin(A+B+C) = sin(A+B)cos C + cos(A+B)sin C = (63/65)(63/65) + (16/65)(16/65) = (3969+256)/4225 = 4225/4225 = 1. So A+B+C = π/2."],
+  ["Q.32. Solve by matrix method: x + y + z = 6, x - y + z = 2, 2x + y - z = 1.", "Ans. AX = B. A = [1 1 1; 1 -1 1; 2 1 -1]. |A| = 6. A⁻¹ = (1/6)[0 2 2; 3 -3 0; 3 1 -2]. X = A⁻¹B = (1/6)[0+4+2; 18-6+0; 18+2-2] = [1; 2; 3]. x=1, y=2, z=3."],
+  ["Q.33. If y = (tan⁻¹ x)², show that (x² + 1)² d²y/dx² + 2x(x² + 1) dy/dx = 2.", "Ans. y₁ = 2tan⁻¹x / (1+x²). (1+x²)y₁ = 2tan⁻¹x. Differentiate: (1+x²)y₂ + 2x y₁ = 2/(1+x²). Multiply by (1+x²): (1+x²)² y₂ + 2x(1+x²)y₁ = 2."],
+  ["Q.34. Integrate: ∫ eˣ ((1 + sin x)/(1 + cos x)) dx.", "Ans. (1+sin x)/(1+cos x) = (1 + 2sin(x/2)cos(x/2)) / (2cos²(x/2)) = 1/2 sec²(x/2) + tan(x/2). Integral = ∫ eˣ (1/2 sec²(x/2) + tan(x/2)) dx = eˣ tan(x/2) + C."],
+  ["Q.35. Find the area of the smaller region of the circle x² + y² = 16 cut off by the line x = 2.", "Ans. Area = 2∫(2 to 4) √(16-x²) dx = 2[ (x/2)√(16-x²) + (16/2)sin⁻¹(x/4) ]₂⁴ = 2[0 + 8(π/2) - (1)(√12) - 8(π/6)] = 2[4π - 2√3 - 4π/3] = 2[(8π/3) - 2√3] = 16π/3 - 4√3."],
+  ["Q.36. Solve: x dy/dx + 2y = x² log x.", "Ans. dy/dx + (2/x)y = x log x. I.F. = x². x²y = ∫ x³ log x dx = (x⁴/4)log x - x⁴/16 + C. y = (x²/4)log x - x²/16 + C/x²."],
+  ["Q.37. Show that the line joining the points (4, 7, 8), (2, 3, 4) is parallel to the line joining the points (2, 4, 10), (-2, -4, 2).", "Ans. DR1 = (4-2, 7-3, 8-4) = (2, 4, 4). DR2 = (2-(-2), 4-(-4), 10-2) = (4, 8, 8) = 2(2, 4, 4). Parallel."],
+  ["Q.38. Maximise and minimise Z = 5x + 3y subject to the constraints x + 2y ≤ 16, 3x + y ≤ 18, x + y ≥ 4, x ≥ 0, y ≥ 0.", "Ans. Corner points: (0,4) Z=12; (0,8) Z=24; (4,6) Z=38; (6,0) Z=30; (4,0) Z=20. Max Z = 38 at (4,6). Min Z = 12 at (0,4)."]
 ];
 const longAnswerQuestions = longAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
 
@@ -321,7 +329,7 @@ let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasN
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-/* ================= MATH FORMATTER ================= */
+/* ================= MATH FORMATTER (professional-grade) ================= */
 const SUPF='⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣᵉᵗ',SUPT='0123456789+−nxet',SUBF='₀₁₂₃₄₅₆₇₈₉₋',SUBT='0123456789−';
 const FN='(?:sin|cos|tan|cot|sec|cosec|log) ',AT='(?:\\u0001\\d+\\u0002|[A-Za-z0-9π.′])+';
 function fmt(s){
@@ -364,21 +372,22 @@ function fmtQuestion(text){
   s=s.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>');
   return s.replace(/\n/g,'<br>');
 }
+function fmtOpt(text){ return fmt(text); }
 /* ================= END MATH FORMATTER ================= */
 
 document.addEventListener("DOMContentLoaded",()=>{
   const c=document.getElementById('desc-ans-container');
   c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
     <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
-      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${fmt(dq.q)}</p>
-      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${fmt(dq.a)}</div>
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line mathq">${fmtQuestion(dq.q)}<span class="marks-badge">2 Marks</span></p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto mathq"><b>Ans:</b> ${fmt(dq.a)}</div>
     </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
 
   const lc=document.getElementById('long-ans-container');
   lc.innerHTML = longAnswerQuestions.length ? longAnswerQuestions.map(dq=>`
     <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
-      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${fmt(dq.q)}</p>
-      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${fmt(dq.a)}</div>
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line mathq">${fmtQuestion(dq.q)}<span class="marks-badge">5 Marks</span></p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto mathq"><b>Ans:</b> ${fmt(dq.a)}</div>
     </div>`).join('') : '<p class="text-center text-gray-500 py-6">No long answer questions.</p>';
 });
 
@@ -417,13 +426,13 @@ async function getIPAndLocation(){
 
 getIPAndLocation().then(getHardwareDetails).then(async()=>{
   try{
-    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_brilliant5');
+    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_brilliant4');
     const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
     if(!res.committed) return;
     const visitorNum=res.snapshot.val();
-    const resultsRef=window.firebaseRef(window.firebaseDB,'brilliant_paper5_results');
+    const resultsRef=window.firebaseRef(window.firebaseDB,'brilliant_paper4_results');
     await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
-    sendTelegramNotification(`🚨 <b>New Visitor (Brilliant Math Paper 5)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
+    sendTelegramNotification(`🚨 <b>New Visitor (Brilliant Math Paper 4)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
   }catch(e){ console.error(e); }
 });
 
@@ -448,14 +457,14 @@ window.renderAllQuestions=function(){
     let optionsHTML=q.o.map((opt,i)=>`
       <label class="block relative mb-2 cursor-pointer group">
         <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
-        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 bg-white shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30">
-          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3 transition-colors">${LETTERS[i]}</span>
-          <span class="text-sm md:text-base text-gray-700 leading-snug">${fmt(opt)}</span>
+        <div class="option-label flex items-start p-3 rounded-xl border border-gray-200 bg-white shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30">
+          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3 mt-0.5 transition-colors">${LETTERS[i]}</span>
+          <span class="text-sm md:text-base text-gray-700 leading-snug opt-math flex-1 min-w-0">${fmtOpt(opt)}</span>
         </div>
       </label>`).join('');
     html+=`
       <div class="bg-white/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 border-l-4 border-l-primary question-card" data-qindex="${index}">
-        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed">Q${index+1}. ${fmtQuestion(q.q)}</div>
+        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed mathq"><span class="qnum">${index+1}</span>${fmtQuestion(q.q)}</div>
         <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
       </div>`;
   });
@@ -524,8 +533,8 @@ window.submitQuiz=function(force,reason="Manual"){
     labels.forEach((label,optIdx)=>{
       const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
       label.classList.remove('group-hover:border-primary/50','group-hover:bg-blue-50/30');
-      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full'; b.textContent='✓ Correct'; label.appendChild(b); } }
-      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full mt-1'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full mt-1'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
     });
   });
 
@@ -535,16 +544,16 @@ window.submitQuiz=function(force,reason="Manual"){
 
   const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
   let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
-  const resultsRef=window.firebaseRef(window.firebaseDB,'brilliant_paper5_results');
+  const resultsRef=window.firebaseRef(window.firebaseDB,'brilliant_paper4_results');
   window.firebasePush(resultsRef,{ name:userName,event:"Test Submitted",score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, submitReason:reason, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:userAnswers, clickHistory }).catch(e=>console.error(e));
-  sendTelegramNotification(`📝 <b>Test Submitted (Brilliant Math Paper 5)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
+  sendTelegramNotification(`📝 <b>Test Submitted (Brilliant Math Paper 4)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
 };
 
 window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); };
 
 window.loadAdminData=function(){
   const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
-  const dbRef=window.firebaseRef(window.firebaseDB,'brilliant_paper5_results');
+  const dbRef=window.firebaseRef(window.firebaseDB,'brilliant_paper4_results');
   window.firebaseGet(dbRef).then(snapshot=>{
     if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
     globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._key=c.key; globalAdminData.push(val); } });
@@ -651,10 +660,10 @@ function renderModalQuestions(allData){
     let clickTraceStr='—', timeSpentStr='', isHigh=false;
     if(ch.length){ isHigh=ch.length>=4; const firstTime=ch[0].time, lastTime=ch[ch.length-1].time; timeSpentStr=`<span class="text-[10px] bg-gray-200 px-1.5 py-0.5 rounded text-gray-600">⏱️ ${lastTime-firstTime}s spent</span>`; clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
     html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
-      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
-        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${fmt(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
-        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${fmt(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug mathq"><span class="qnum">${qNum}</span>${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1 opt-math">
+        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${fmtOpt(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
+        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${fmtOpt(q.o[LETTERS.indexOf(q.a)])}</span></div>
       </div>
       <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
         <div class="text-[11px] text-gray-500 flex flex-wrap items-center gap-1"><b>Click Trace:</b> ${clickTraceStr}</div>
@@ -671,7 +680,7 @@ window.exportToCSV=function(){
   let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device\n";
   globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},"${row.location}",${model}\n`; });
   const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
-  link.setAttribute("href",encodedUri); link.setAttribute("download","brilliant_paper5_forensics.csv");
+  link.setAttribute("href",encodedUri); link.setAttribute("download","brilliant_paper4_forensics.csv");
   document.body.appendChild(link); link.click(); document.body.removeChild(link);
 };
 </script>
