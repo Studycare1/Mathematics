@@ -28,6 +28,19 @@
   #desc-ans-container table{border-collapse:collapse;margin:6px 0;font-size:13px}
   #desc-ans-container td,#desc-ans-container th{border:1px solid #bae6fd;padding:4px 7px}
   #desc-ans-container th{background:#e0f2fe}
+  /* --- Math formatting CSS --- */
+  sup,sub{line-height:0}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+  .fr .nu{border-bottom:1px solid currentColor;padding:0 3px}
+  .fr .de{padding:0 3px}
+  .rt .ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
+  .vc{position:relative;display:inline-block}
+  .vc::before{content:"→";position:absolute;top:-.85em;left:0;right:0;text-align:center;font-size:.7em}
+  .mx{display:inline-block;vertical-align:middle;margin:2px 3px;padding:0 5px}
+  .mx.bm{border:2px solid currentColor;border-top-color:transparent;border-bottom-color:transparent;border-radius:10px}
+  .mx.dt{border-left:2px solid currentColor;border-right:2px solid currentColor}
+  .mg{display:inline-grid;gap:2px 14px;text-align:center}
+  .lm{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.7em;line-height:1.1;text-align:center;margin:0 2px}
 </style>
 </head>
 <body class="text-gray-800 pb-20 font-sans antialiased">
@@ -307,21 +320,65 @@ let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0
 let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasNotified50=false;
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+/* ================= MATH FORMATTER ================= */
+const SUPF='⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣᵉᵗ',SUPT='0123456789+−nxet',SUBF='₀₁₂₃₄₅₆₇₈₉₋',SUBT='0123456789−';
+const FN='(?:sin|cos|tan|cot|sec|cosec|log) ',AT='(?:\\u0001\\d+\\u0002|[A-Za-z0-9π.′])+';
+function fmt(s){
+  const st=[];const put=h=>'\u0001'+(st.push(h)-1)+'\u0002';
+  const un=t=>{let p;do{p=t;t=t.replace(/\u0001(\d+)\u0002/g,(m,i)=>st[i]);}while(t!==p);return t;};
+  const chr=(r,a,b)=>r.split('').map(c=>{const i=a.indexOf(c);return i<0?c:b[i]}).join('');
+  const frac=(n,d)=>put('<span class="fr"><span class="nu">'+n+'</span><span class="de">'+d+'</span></span>');
+  const lim=(l,u)=>put('<span class="lm"><span>'+u+'</span><span>'+l+'</span></span>');
+  const sp=x=>x[0]==='('&&x.slice(-1)===')'?x.slice(1,-1):x;
+  const NG='(\\((?:[^()]|\\([^()]*\\))*\\)(?:\\u0001\\d+\\u0002)?|(?:'+FN+')?'+AT+')';
+  function core(t){
+    t=t.replace(/∫ from (\S+) to (\S+) of/g,(m,a,b)=>'∫'+lim(core(a),core(b)));
+    t=t.replace(/(∫|\])([₀-₉₋]+)(\^\(([^()]*)\)|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)/g,(m,p,l,u,g)=>p+lim(chr(l,SUBF,SUBT),g!==undefined?core(g):chr(u,SUPF,SUPT)));
+    t=t.replace(/\^\(([^()]*)\)/g,(m,a)=>put('<sup>'+core(a)+'</sup>'));
+    t=t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣᵉᵗ]+/g,m=>put('<sup>'+chr(m,SUPF,SUPT)+'</sup>'));
+    t=t.replace(/[₀₁₂₃₄₅₆₇₈₉₋]+/g,m=>put('<sub>'+chr(m,SUBF,SUBT)+'</sub>'));
+    t=t.replace(/([A-Za-z])\u20D7/g,(m,a)=>put('<span class="vc">'+a+'</span>'))
+       .replace(/î|ĵ|([ijk])\u0302/g,(m,a)=>put('<span class="vc">'+(a||(m==='î'?'i':'j'))+'</span>'));
+    for(let k=0;k<4;k++)t=t.replace(/√\(([^()]*)\)/g,(m,a)=>put('<span class="rt">√<span class="ov">'+a+'</span></span>'));
+    t=t.replace(/√((?:sin|cos|tan|cot|sec|cosec|log) ?[a-z]|\d+|[A-Za-z]|\u0001\d+\u0002)/g,(m,a)=>put('<span class="rt">√<span class="ov">'+a+'</span></span>'));
+    t=t.replace(new RegExp('('+FN+'?'+AT+')\\s+/\\s+('+FN+'?'+AT+')','g'),(m,a,b)=>frac(a,b));
+    for(let k=0;k<3;k++)t=t.replace(new RegExp('('+AT+')/('+AT+')','g'),(m,a,b)=>frac(a,b));
+    for(let k=0;k<3;k++)t=t.replace(new RegExp(NG+'\\s*/\\s*'+NG,'g'),(m,a,b)=>frac(sp(a),sp(b)));
+    t=t.replace(/\((\u0001(\d+)\u0002)\)/g,(m,tk,i)=>st[i].startsWith('<span class="fr"')?tk:m);
+    return t.replace(/∣/g,'|');
+  }
+  s=String(s??'').replace('to ∞)), prove','to ∞))), prove');
+  const cell=e=>'<span>'+core(esc(e))+'</span>';
+  const grid=(rows,cls)=>{
+    const R=rows.split(';').map(r=>r.trim().split(/[\s,]+/).filter(Boolean)).filter(r=>r.length);
+    const c=Math.max(...R.map(r=>r.length));
+    return put('<span class="mx '+cls+'"><span class="mg" style="grid-template-columns:repeat('+c+',auto)">'+R.map(r=>r.map(cell).join('')).join('')+'</span></span>');
+  };
+  s=s.replace(/∣([^∣;]+(?:;[^∣;]+)+)∣/g,(m,a)=>grid(a,'dt'));
+  s=s.replace(/\[([^\[\];]*(?:;[^\[\];]*)*)\]/g,(m,a)=>/[\/(√]|\s[+−·]\s/.test(a)?m:grid(a,'bm'));
+  return un(core(esc(s)));
+}
+function fmtQuestion(text){
+  let s=fmt(text);
+  s=s.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>');
+  return s.replace(/\n/g,'<br>');
+}
+/* ================= END MATH FORMATTER ================= */
 
 document.addEventListener("DOMContentLoaded",()=>{
   const c=document.getElementById('desc-ans-container');
   c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
     <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
-      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${dq.q}</p>
-      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${fmt(dq.q)}</p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${fmt(dq.a)}</div>
     </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
 
   const lc=document.getElementById('long-ans-container');
   lc.innerHTML = longAnswerQuestions.length ? longAnswerQuestions.map(dq=>`
     <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
-      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${dq.q}</p>
-      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${fmt(dq.q)}</p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${fmt(dq.a)}</div>
     </div>`).join('') : '<p class="text-center text-gray-500 py-6">No long answer questions.</p>';
 });
 
@@ -393,7 +450,7 @@ window.renderAllQuestions=function(){
         <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
         <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 bg-white shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30">
           <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3 transition-colors">${LETTERS[i]}</span>
-          <span class="text-sm md:text-base text-gray-700 leading-snug">${esc(opt)}</span>
+          <span class="text-sm md:text-base text-gray-700 leading-snug">${fmt(opt)}</span>
         </div>
       </label>`).join('');
     html+=`
@@ -596,8 +653,8 @@ function renderModalQuestions(allData){
     html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
       <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
-        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
-        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${fmt(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
+        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${fmt(q.o[LETTERS.indexOf(q.a)])}</span></div>
       </div>
       <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
         <div class="text-[11px] text-gray-500 flex flex-wrap items-center gap-1"><b>Click Trace:</b> ${clickTraceStr}</div>
