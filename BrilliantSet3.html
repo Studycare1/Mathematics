@@ -24,10 +24,37 @@
   .option-wrong { background-color:#fee2e2 !important; border-color:#ef4444 !important; }
   .option-correct .letter-box { background:#10b981 !important; color:#fff !important; border-color:#10b981 !important; }
   .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; border-color:#ef4444 !important; }
-  #desc-ans-container svg{max-width:100%;height:auto;display:block;margin:8px auto;color:#1e3a8a}
-  #desc-ans-container table{border-collapse:collapse;margin:6px 0;font-size:13px}
-  #desc-ans-container td,#desc-ans-container th{border:1px solid #bae6fd;padding:4px 7px}
-  #desc-ans-container th{background:#e0f2fe}
+  #desc-ans-container svg, #long-ans-container svg { max-width:100%; height:auto; display:block; margin:8px auto; color:#1e3a8a }
+  #desc-ans-container table, #long-ans-container table { border-collapse:collapse; margin:6px 0; font-size:13px }
+  #desc-ans-container td, #desc-ans-container th, #long-ans-container td, #long-ans-container th { border:1px solid #bae6fd; padding:4px 7px }
+  #desc-ans-container th, #long-ans-container th { background:#e0f2fe }
+  /* ===== Math typography ===== */
+  sup, sub { line-height:0; }
+  .fr { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 3px; line-height:1.15; }
+  .fr .nu { border-bottom:1.4px solid currentColor; padding:0 4px; }
+  .fr .de { padding:0 4px; }
+  .rt .ov { border-top:1.3px solid currentColor; padding:0 2px; margin-left:1px; }
+  .vc { position:relative; display:inline-block; padding-top:0.1em; }
+  .vc::before { content:"→"; position:absolute; top:-0.8em; left:0; right:0; text-align:center; font-size:0.68em; line-height:1; }
+  .mx { display:inline-block; vertical-align:middle; margin:2px 4px; padding:0 6px; }
+  .mx.bm { border:2.5px solid currentColor; border-top-color:transparent; border-bottom-color:transparent; border-radius:12px; padding:2px 8px; }
+  .mx.dt { border-left:2.5px solid currentColor; border-right:2.5px solid currentColor; padding:2px 8px; }
+  .mg { display:inline-grid; gap:3px 16px; text-align:center; }
+  .lm { display:inline-flex; flex-direction:column; vertical-align:middle; font-size:.68em; line-height:1.15; text-align:center; margin:0 2px; }
+  .opcol { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 2px; }
+  .opcol > span:first-child { border-bottom:1.3px solid currentColor; padding:0 3px; }
+  .opcol > span:last-child { padding:0 3px; }
+  .opcol.kind-a > span:first-child { border-bottom:none; padding-bottom:0; }
+  .opcol.kind-a > span:last-child { border-top:1.3px solid currentColor; }
+  .mathq { font-size:15px; line-height:1.9; letter-spacing:.1px; }
+  .mathq sup { font-size:.7em; }
+  .mathq sub { font-size:.7em; }
+  .qnum { display:inline-flex; align-items:center; justify-content:center; min-width:2.2em; height:2.2em; padding:0 .5em; background:linear-gradient(135deg,#0ea5e9,#0284c7); color:#fff; font-size:.78em; font-weight:700; border-radius:.6em; margin-right:.5em; vertical-align:middle; }
+  .marks-badge { display:inline-block; font-size:10px; font-weight:700; color:#0369a1; background:#e0f2fe; padding:2px 8px; border-radius:999px; letter-spacing:.4px; margin-left:.4em; vertical-align:middle; }
+  .mathq .hl { background:#fef08a; color:#854d0e; }
+  .mathq .hl-correct { background:#d1fae5; color:#065f46; }
+  .mathq .hl-wrong { background:#fee2e2; color:#991b1b; }
+  .opt-math { font-size:15px; line-height:1.85; }
 </style>
 </head>
 <body class="text-gray-800 pb-20 font-sans antialiased">
@@ -147,7 +174,7 @@ async function sendTelegramNotification(message) {
 
 const LETTERS = ['A','B','C','D'];
 
-// ================== BRILLIANT MODEL PAPER 3 — 100 MCQs ==================
+// ================== BRILLIANT MODEL PAPER 3 — 100 MCQs (verified answers) ==================
 const D=`A card is drawn at random from a well-shuffled pack of 52 playing cards. The probability that it is a king is|1/52|4/13|1/4|1/13|D
 If P(A) = 0.5, P(B) = 0.4 and P(A∪B) = 0.8, then P(A ∩ B) =|0.1|0.9|0.3|0.2|A
 For any two events A and B, P(A' ∪ B') =|1 - P(A ∪ B)|1 - P(A ∩ B)|P(A') + P(B')|1 - P(A) - P(B)|B
@@ -214,7 +241,7 @@ The equation of the tangent to the curve y = x³ - 2x at the point (1, -1) is|x 
 ∫(0 to π) sin(x/2) dx =|1|-2|1/2|2|D
 ∫(0 to π/3) tan² x dx =|√3 + π/3|√3 - π/3|π/3 - √3|√3|B
 ∫(0 to 4) √(16 - x²) dx =|8π|2π|4π|16π|C
-∫(0 to 1) x²(1+x)³ dx =|7/9|7/3|8/9|4|A
+∫(0 to 1) x²(1+x)³ dx =|37/20|7/3|8/9|4|A
 ∫(0 to log 2) eˣ/(1+eˣ) dx =|log 3|log(3/2)|log 2|log 6|B
 ∫(-1 to 1) (x²+1) dx + ∫(1 to 2) (x²+1) dx =|0|12|-12|6|B
 ∫(0 to π/2) sin x / (sin x + cos x) dx =|π|π/2|0|π/4|D
@@ -256,7 +283,7 @@ const shortAnswerData = [
   ["Q.2. A binary operation * on Z is defined by a * b = a² + b². Find (1*2)*3 and 1*(2*3). Is * associative?", "Ans. (1*2)*3 = (1+4)*3 = 5*3 = 25+9 = 34. 1*(2*3) = 1*(4+9) = 1*13 = 1+169 = 170. Not associative."],
   ["Q.3. Find the principal value of cosec⁻¹ 2.", "Ans. cosec⁻¹ 2 = π/6."],
   ["Q.4. Prove that 3cos⁻¹ x = cos⁻¹(4x³ - 3x), 1/2 ≤ x ≤ 1.", "Ans. Let cos⁻¹ x = θ => x = cos θ. cos 3θ = 4cos³θ - 3cos θ = 4x³ - 3x. So 3θ = cos⁻¹(4x³ - 3x)."],
-  ["Q.5. If A = [1 -2 3; 2 0 -1] and B = [2 1; 0 3; -1 4], find AB.", "Ans. AB = [1(2)+(-2)(0)+3(-1), 1(1)+(-2)(3)+3(4); 2(2)+0(-1)+(-1)(1), 2(1)+0(3)+(-1)(4)] = [-1 7; 3 -2]."],
+  ["Q.5. If A = [1 -2 3; 2 0 -1] and B = [2 1; 0 3; -1 4], find AB.", "Ans. AB = [-1 7; 5 -2]."],
   ["Q.6. If A = [2 -2 -4; -1 3 4; 1 -2 -3], show that A² = A.", "Ans. Compute A² = A by matrix multiplication."],
   ["Q.7. Find the value of x, when |2x 8; 4 x| = 0.", "Ans. 2x² - 32 = 0 => x² = 16 => x = ±4."],
   ["Q.8. Find adj A for A = [2 3; 1 4].", "Ans. adj A = [4 -3; -1 2]."],
@@ -291,7 +318,7 @@ const longAnswerData = [
   ["Q.32. If A⁻¹ = [2 0 1; 1 1 0; 0 1 3] and B = [1 1 1; 0 1 1; 1 0 1], find (AB)⁻¹.", "Ans. (AB)⁻¹ = B⁻¹A⁻¹. Find B⁻¹ and multiply."],
   ["Q.33. Integrate: ∫ (3x+1)/((x+1)²(x+3)) dx.", "Ans. Use partial fractions: (3x+1)/((x+1)²(x+3)) = A/(x+1) + B/(x+1)² + C/(x+3). Solve to get A=2, B=-1, C=-2. Integral = 2log|x+1| + 1/(x+1) - 2log|x+3| + C."],
   ["Q.34. Solve: x dy/dx + y = x³y², x > 0.", "Ans. Bernoulli D.E. Divide by y²: x y⁻² dy/dx + y⁻¹ = x³. Let v = 1/y. dv/dx - v/x = -x². I.F. = 1/x. v(1/x) = ∫ -x dx = -x²/2 + C. y = -2x/(x³ - 2Cx)."],
-  ["Q.35. Evaluate: (i - 3j + 4k) . [(2i - j) × (j + k)].", "Ans. (2i-j)×(j+k) = -2k + 2j + i = i + 2j - 2k. Dot = 1 - 6 - 8 = -13."],
+  ["Q.35. Evaluate: (i - 3j + 4k) . [(2i - j) × (j + k)].", "Ans. (2i-j)×(j+k) = -i - 2j + 2k. Dot = -1 + 6 + 8 = 13."],
   ["Q.36. Find the shortest distance between the lines r = (i - j + 2k) + λ(2i + j - k) and r = (3i + j + k) + μ(i - 2j + 2k).", "Ans. a1-a2 = -2i - 2j + k. b1×b2 = (2,1,-1)×(1,-2,2) = i(2-2) - j(4+1) + k(-4-1) = -5j - 5k. Distance = |(a2-a1).(b1×b2)| / |b1×b2| = |(-2i-2j+k).(-5j-5k)| / √50 = |10 - 5| / 5√2 = 1/√2 = √2/2."],
   ["Q.37. Minimise Z = 2x + y, subject to 5x + 10y ≤ 50, x + y ≥ 1, y ≤ 4, x ≥ 0, y ≥ 0.", "Ans. Corner points: (0,1) Z=1; (0,4) Z=4; (2,4) Z=8; (10,0) Z=20; (1,0) Z=2. Min Z = 1 at (0,1)."],
   ["Q.38. Find the binomial distribution whose mean is 4 and variance is 3. Also find P(X ≥ 1).", "Ans. np=4, npq=3 => q=3/4, p=1/4, n=16. P(X≥1) = 1 - P(X=0) = 1 - (3/4)¹⁶."]
@@ -306,21 +333,66 @@ let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0
 let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasNotified50=false;
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+/* ================= MATH FORMATTER (professional-grade) ================= */
+const SUPF='⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣᵉᵗ',SUPT='0123456789+−nxet',SUBF='₀₁₂₃₄₅₆₇₈₉₋',SUBT='0123456789−';
+const FN='(?:sin|cos|tan|cot|sec|cosec|log) ',AT='(?:\\u0001\\d+\\u0002|[A-Za-z0-9π.′])+';
+function fmt(s){
+  const st=[];const put=h=>'\u0001'+(st.push(h)-1)+'\u0002';
+  const un=t=>{let p;do{p=t;t=t.replace(/\u0001(\d+)\u0002/g,(m,i)=>st[i]);}while(t!==p);return t;};
+  const chr=(r,a,b)=>r.split('').map(c=>{const i=a.indexOf(c);return i<0?c:b[i]}).join('');
+  const frac=(n,d)=>put('<span class="fr"><span class="nu">'+n+'</span><span class="de">'+d+'</span></span>');
+  const lim=(l,u)=>put('<span class="lm"><span>'+u+'</span><span>'+l+'</span></span>');
+  const sp=x=>x[0]==='('&&x.slice(-1)===')'?x.slice(1,-1):x;
+  const NG='(\\((?:[^()]|\\([^()]*\\))*\\)(?:\\u0001\\d+\\u0002)?|(?:'+FN+')?'+AT+')';
+  function core(t){
+    t=t.replace(/∫ from (\S+) to (\S+) of/g,(m,a,b)=>'∫'+lim(core(a),core(b)));
+    t=t.replace(/(∫|\])([₀-₉₋]+)(\^\(([^()]*)\)|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)/g,(m,p,l,u,g)=>p+lim(chr(l,SUBF,SUBT),g!==undefined?core(g):chr(u,SUPF,SUPT)));
+    t=t.replace(/\^\(([^()]*)\)/g,(m,a)=>put('<sup>'+core(a)+'</sup>'));
+    t=t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣᵉᵗ]+/g,m=>put('<sup>'+chr(m,SUPF,SUPT)+'</sup>'));
+    t=t.replace(/[₀₁₂₃₄₅₆₇₈₉₋]+/g,m=>put('<sub>'+chr(m,SUBF,SUBT)+'</sub>'));
+    t=t.replace(/([A-Za-z])\u20D7/g,(m,a)=>put('<span class="vc">'+a+'</span>'))
+       .replace(/î|ĵ|([ijk])\u0302/g,(m,a)=>put('<span class="vc">'+(a||(m==='î'?'i':'j'))+'</span>'));
+    for(let k=0;k<4;k++)t=t.replace(/√\(([^()]*)\)/g,(m,a)=>put('<span class="rt">√<span class="ov">'+a+'</span></span>'));
+    t=t.replace(/√((?:sin|cos|tan|cot|sec|cosec|log) ?[a-z]|\d+|[A-Za-z]|\u0001\d+\u0002)/g,(m,a)=>put('<span class="rt">√<span class="ov">'+a+'</span></span>'));
+    t=t.replace(new RegExp('('+FN+'?'+AT+')\\s+/\\s+('+FN+'?'+AT+')','g'),(m,a,b)=>frac(a,b));
+    for(let k=0;k<3;k++)t=t.replace(new RegExp('('+AT+')/('+AT+')','g'),(m,a,b)=>frac(a,b));
+    for(let k=0;k<3;k++)t=t.replace(new RegExp(NG+'\\s*/\\s*'+NG,'g'),(m,a,b)=>frac(sp(a),sp(b)));
+    t=t.replace(/\((\u0001(\d+)\u0002)\)/g,(m,tk,i)=>st[i].startsWith('<span class="fr"')?tk:m);
+    return t.replace(/∣/g,'|');
+  }
+  s=String(s??'').replace('to ∞)), prove','to ∞))), prove');
+  const cell=e=>'<span>'+core(esc(e))+'</span>';
+  const grid=(rows,cls)=>{
+    const R=rows.split(';').map(r=>r.trim().split(/[\s,]+/).filter(Boolean)).filter(r=>r.length);
+    const c=Math.max(...R.map(r=>r.length));
+    return put('<span class="mx '+cls+'"><span class="mg" style="grid-template-columns:repeat('+c+',auto)">'+R.map(r=>r.map(cell).join('')).join('')+'</span></span>');
+  };
+  s=s.replace(/∣([^∣;]+(?:;[^∣;]+)+)∣/g,(m,a)=>grid(a,'dt'));
+  s=s.replace(/\[([^\[\];]*(?:;[^\[\];]*)*)\]/g,(m,a)=>/[\/(√]|\s[+−·]\s/.test(a)?m:grid(a,'bm'));
+  return un(core(esc(s)));
+}
+function fmtQuestion(text){
+  let s=fmt(text);
+  s=s.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>');
+  return s.replace(/\n/g,'<br>');
+}
+function fmtOpt(text){ return fmt(text); }
+/* ================= END MATH FORMATTER ================= */
 
 document.addEventListener("DOMContentLoaded",()=>{
   const c=document.getElementById('desc-ans-container');
   c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
     <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
-      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${dq.q}</p>
-      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line mathq">${fmtQuestion(dq.q)}<span class="marks-badge">2 Marks</span></p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto mathq"><b>Ans:</b> ${fmt(dq.a)}</div>
     </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
 
   const lc=document.getElementById('long-ans-container');
   lc.innerHTML = longAnswerQuestions.length ? longAnswerQuestions.map(dq=>`
     <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
-      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${dq.q}</p>
-      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line mathq">${fmtQuestion(dq.q)}<span class="marks-badge">5 Marks</span></p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto mathq"><b>Ans:</b> ${fmt(dq.a)}</div>
     </div>`).join('') : '<p class="text-center text-gray-500 py-6">No long answer questions.</p>';
 });
 
@@ -390,14 +462,14 @@ window.renderAllQuestions=function(){
     let optionsHTML=q.o.map((opt,i)=>`
       <label class="block relative mb-2 cursor-pointer group">
         <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
-        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 bg-white shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30">
-          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3 transition-colors">${LETTERS[i]}</span>
-          <span class="text-sm md:text-base text-gray-700 leading-snug">${esc(opt)}</span>
+        <div class="option-label flex items-start p-3 rounded-xl border border-gray-200 bg-white shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30">
+          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3 mt-0.5 transition-colors">${LETTERS[i]}</span>
+          <span class="text-sm md:text-base text-gray-700 leading-snug opt-math flex-1 min-w-0">${fmtOpt(opt)}</span>
         </div>
       </label>`).join('');
     html+=`
       <div class="bg-white/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 border-l-4 border-l-primary question-card" data-qindex="${index}">
-        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed">Q${index+1}. ${fmtQuestion(q.q)}</div>
+        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed mathq"><span class="qnum">${index+1}</span>${fmtQuestion(q.q)}</div>
         <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
       </div>`;
   });
@@ -466,8 +538,8 @@ window.submitQuiz=function(force,reason="Manual"){
     labels.forEach((label,optIdx)=>{
       const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
       label.classList.remove('group-hover:border-primary/50','group-hover:bg-blue-50/30');
-      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full'; b.textContent='✓ Correct'; label.appendChild(b); } }
-      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full mt-1'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full mt-1'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
     });
   });
 
@@ -593,10 +665,10 @@ function renderModalQuestions(allData){
     let clickTraceStr='—', timeSpentStr='', isHigh=false;
     if(ch.length){ isHigh=ch.length>=4; const firstTime=ch[0].time, lastTime=ch[ch.length-1].time; timeSpentStr=`<span class="text-[10px] bg-gray-200 px-1.5 py-0.5 rounded text-gray-600">⏱️ ${lastTime-firstTime}s spent</span>`; clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
     html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
-      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
-        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
-        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug mathq"><span class="qnum">${qNum}</span>${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1 opt-math">
+        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${fmtOpt(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
+        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${fmtOpt(q.o[LETTERS.indexOf(q.a)])}</span></div>
       </div>
       <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
         <div class="text-[11px] text-gray-500 flex flex-wrap items-center gap-1"><b>Click Trace:</b> ${clickTraceStr}</div>
