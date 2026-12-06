@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - Mathematics Brilliant Model Paper 5 (Forensic)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins','sans-serif'] }, colors: { primary:'#0ea5e9', primaryDark:'#0284c7', correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8' } } } }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { background: radial-gradient(circle at 15% 20%, rgba(14,165,233,.15), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56,189,248,.15), transparent 40%), linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%); min-height:100vh; }
+  .glass { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border:1px solid rgba(255,255,255,.8); }
+  .option-radio { display:none; }
+  .option-radio:checked + .option-label { background:#e0f2fe; border-color:#0ea5e9; font-weight:600; transform:scale(.99); }
+  .option-radio:checked + .option-label .letter-box { background:#0ea5e9; color:#fff; border-color:#0ea5e9; }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+  .hl { background:#fef08a; color:#854d0e; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-correct { background:#d1fae5; color:#065f46; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-wrong { background:#fee2e2; color:#991b1b; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .fingerprint-hash { font-family:monospace; font-size:10px; background:#e2e8f0; padding:2px 4px; border-radius:4px; word-break:break-all; }
+  .option-correct { background-color:#d1fae5 !important; border-color:#10b981 !important; }
+  .option-wrong { background-color:#fee2e2 !important; border-color:#ef4444 !important; }
+  .option-correct .letter-box { background:#10b981 !important; color:#fff !important; border-color:#10b981 !important; }
+  .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; border-color:#ef4444 !important; }
+  #desc-ans-container svg{max-width:100%;height:auto;display:block;margin:8px auto;color:#1e3a8a}
+  #desc-ans-container table{border-collapse:collapse;margin:6px 0;font-size:13px}
+  #desc-ans-container td,#desc-ans-container th{border:1px solid #bae6fd;padding:4px 7px}
+  #desc-ans-container th{background:#e0f2fe}
+</style>
+</head>
+<body class="text-gray-800 pb-20 font-sans antialiased">
+
+<div class="text-center pt-6 pb-2 relative">
+  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary cursor-pointer inline-block select-none drop-shadow-md">Studycare</h1>
+  <p class="text-lg font-semibold text-gray-700">Mathematics : Brilliant Model Paper 5 </p>
+</div>
+
+<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
+  <div class="bg-blue-50 p-4 rounded-xl mb-6 border border-blue-200">
+    <h4 class="text-blue-700 font-bold mb-2">📝 Instructions for Candidates:</h4>
+    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
+      <li>Total Objective Questions: 100 (Answer any 50) | <b>Time: 3 Hours 15 Mins</b></li>
+      <li>Section-B: Short Answer Questions (Q1–30, 2 marks each, Answer any 15)</li>
+      <li>Section-C: Long Answer Questions (Q31–38, 5 marks each, Answer any 4)</li>
+      <li>No negative marking for wrong answers.</li>
+    </ul>
+  </div>
+  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 transition-all text-lg" placeholder="Enter Your Name">
+  <div class="text-center">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all active:scale-95 text-lg" onclick="startQuiz()">Start Test</button>
+  </div>
+</div>
+
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
+    <h3 class="text-sm md:text-lg font-semibold">Mathematics BP-5 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
+    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">195:00</div>
+  </div>
+  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
+    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
+    <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Short Ans)</button>
+    <button onclick="switchTab('long')" id="tab-long" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-C (Long Ans)</button>
+  </div>
+  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="desc-ans-container" class="space-y-4"></div>
+  </div>
+  <div id="long-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="long-ans-container" class="space-y-4"></div>
+  </div>
+
+  <div class="text-center mt-8 mb-4">
+    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
+  </div>
+
+  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-8">
+    <div class="bg-white rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center animate-[popIn_.3s_ease-out]">
+      <h3 class="text-lg font-bold text-gray-800 mb-2">📊 Your Result</h3>
+      <div class="flex justify-center flex-wrap gap-6 items-center">
+        <div><div class="text-4xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-gray-500 font-semibold">Score / 100</div></div>
+        <div class="w-px h-12 bg-gray-300 hidden md:block"></div>
+        <div><div class="text-4xl font-black text-green-600" id="inline-percentage">0%</div><div class="text-xs text-gray-500 font-semibold">Percentage</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
+        <span class="text-correct bg-green-50 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
+        <span class="text-wrong bg-red-50 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
+        <span class="text-unattempted bg-gray-100 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel (Forensic Mode)</h2>
+  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
+    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name, IP, Device..." class="px-3 py-2 border rounded-lg outline-none text-sm w-64">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">Refresh</button>
+    <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="exportToCSV()">Export CSV</button>
+    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="location.reload()">Exit</button>
+  </div>
+  <div class="overflow-x-auto rounded-xl shadow-inner bg-white">
+    <table class="w-full text-sm text-left whitespace-nowrap">
+      <thead class="bg-primary text-white"><tr>
+        <th class="p-3">Date & Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th>
+        <th class="p-3">Right</th><th class="p-3">Wrong</th><th class="p-3">Clicks</th><th class="p-3">Tab Switches</th><th class="p-3">Device Model</th>
+      </tr></thead>
+      <tbody id="admin-table-body" class="divide-y divide-gray-200"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-gray-50">
+      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
+    </div>
+    <div id="modal-body" class="p-4 md:p-6 overflow-y-auto space-y-6 text-sm md:text-base"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
+
+const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
+const TG_CHAT_ID = 'YOUR_CHAT_ID_HERE';
+async function sendTelegramNotification(message) {
+  if (TG_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TG_CHAT_ID === 'YOUR_CHAT_ID_HERE') return;
+  try { await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({chat_id:TG_CHAT_ID,text:message,parse_mode:'HTML'}) }); } catch(e){}
+}
+
+const LETTERS = ['A','B','C','D'];
+
+// ================== BRILLIANT MODEL PAPER 5 — 100 MCQs ==================
+// Format: question ~ A ~ B ~ C ~ D ~ answer   (∣ = modulus / determinant bar)
+const D=`If n(A × B) = 12 and n(A) = 4, then n(B) =~8~48~16~3~D
+The number of relations that can be defined on the set A = {1, 2} is~4~8~16~32~C
+The distance of the point (2, 3, 6) from the y-axis is~3~√13~7~2√10~D
+Which of the following functions f: R → R is one-one?~f(x) = x²~f(x) = 2x + 3~f(x) = ∣x∣~f(x) = cos x~B
+Which of the following functions is onto?~f: N → N, f(x) = x + 1~f: N → N, f(x) = 2x~f: R → R, f(x) = x²~f: Z → Z, f(x) = x + 1~D
+The number of binary operations that can be defined on the set {a, b, c} is~3³~9~2⁹~3⁹~D
+The identity element for the binary operation * defined on Q − {0} by a * b = ab/3 is~1~1/3~3~0~C
+cosec⁻¹(−√2) =~π/4~5π/4~−π/4~−π/3~C
+cot⁻¹(−√3) =~5π/6~−π/6~π/6~2π/3~A
+tan⁻¹2 − cot⁻¹(1/2) =~0~π/2~2tan⁻¹2~π/4~A
+sec⁻¹(−x) = ........, ∣x∣ ≥ 1~−sec⁻¹x~π − sec⁻¹x~sec⁻¹x~π + sec⁻¹x~B
+If sin⁻¹x = π/5, then cos⁻¹x =~3π/10~4π/5~π/5~7π/10~A
+2tan⁻¹(1/6) =~sin⁻¹(35/37)~tan⁻¹(1/3)~tan⁻¹(12/37)~sin⁻¹(12/37)~D
+cot(cos⁻¹(7/25)) =~24/7~24/25~7/24~7/25~C
+sin⁻¹(4/5) − sin⁻¹(5/13) =~sin⁻¹(63/65)~sin⁻¹(27/65)~cos⁻¹(33/65)~sin⁻¹(33/65)~D
+The number of all possible matrices of order 2 × 2 with each entry 0, 1 or 2 is~12~64~27~81~D
+Which of the following is a scalar matrix?~[3 0; 0 1]~[3 0; 0 3]~[0 3; 3 0]~[3 3; 3 3]~B
+If A = [1 2; −1 3] and B = [2 0; 1 −1], then 2A − 3B =~[−4 4; 1 9]~[−4 4; −5 9]~[8 4; 1 3]~[−4 4; −5 3]~B
+If A = [3 −1 2] and B = [2; 5; −3] (column), then AB =~[5]~[7]~[−5]~[17]~C
+[2; −1] (column) [3 4] =~[6 8; −3 −4]~[2]~[6 −3; 8 −4]~[6 8; 3 4]~A
+[2 3; 5 7] [2; 5] =~[4 6; 25 35]~[4 15; 10 35]~[19 45]~[19; 45]~D
+If A = [1 2; 0 1] and B = [1 0; 2 1], then AB − BA =~[0 0; 0 0]~[−4 0; 0 4]~[4 0; 0 −4]~[4 0; 0 4]~C
+If the matrix [0 a 3; 2 0 −1; b 1 0] is skew-symmetric, then a + b =~−5~5~1~−1~A
+The matrix [2 k; 3 6] has no inverse if k =~−4~9~2~4~D
+∣x+1 x−1; x−1 x+1∣ =~0~2x² + 2~4x~−4x~C
+∣2 1 3; 0 −1 4; 1 2 0∣ =~9~−17~−15~−9~D
+The roots of the equation ∣x 1 1; 1 x 1; 1 1 x∣ = 0 are~−1, −1, 2~1, −1, 2~1, 2, 3~1, 1, −2~D
+If Δ = ∣a₁ b₁; a₂ b₂∣, then ∣3a₁ 3b₁; 3a₂ 3b₂∣ =~9Δ~3Δ~6Δ~27Δ~A
+If A = [3 −5; −1 2], then adj A =~[2 5; 1 3]~[2 3; 1 5]~[1 3; 2 5]~none of these~A
+If A is a square matrix such that A² + 3A − 4I = O, then A⁻¹ =~−¼(A + 3I)~¼(A + 3I)~¼(A − 3I)~A + 3I~B
+For a square matrix A of order 4, ∣adj A∣ = −8. Then ∣A∣ =~−2~2~−4~−1/2~A
+d/dx (cot x) =~cosec²x~−cosec x cot x~sec²x~−cosec²x~D
+d/dx (2cos(3x/4)) =~−2sin(3x/4)~−(3/8)sin(3x/4)~(−3/4)sin(3x/4)~(−3/2)sin(3x/4)~D
+d/dx (√tan x) = ........, 0 < x < π/2~1/(2√tan x)~√(sec²x)~sec²x/(2√tan x)~−sec²x/(2√tan x)~C
+d/dx {log(sin x) + log(cosec x)} = ........, 0 < x < π~0~2cot x~cot x~1~A
+If xⁿ + yⁿ = aⁿ then dy/dx =~−xⁿ⁻¹/yⁿ⁻¹~xⁿ⁻¹/yⁿ⁻¹~−yⁿ⁻¹/xⁿ⁻¹~nxⁿ⁻¹~A
+d/dx (sec⁻¹x) = ........, x > 1~−1/(x√(x²−1))~1/√(x²−1)~1/(x√(x²−1))~x/√(x²−1)~C
+d/dx {cos⁻¹((1−x²)/(1+x²))} = ........, 0 < x < 1~−2/(1+x²)~1/(1+x²)~2/(1+x²)~2x/(1+x²)~C
+If y = tan⁻¹((1 + cos 2x)/sin 2x), 0 < x < π/2, then dy/dx =~1~−1~1/2~−2~B
+d/dx (eˣ + xᵉ) = ........, x > 0~eˣ + e·xᵉ⁻¹~eˣ + xᵉ log x~x·eˣ⁻¹ + e·xᵉ⁻¹~eˣ + xᵉ⁻¹~A
+d/dx (e^(tan x)) =~e^(tan x)~sec²x · e^(tan x)~tan x · e^(tan x − 1)~e^(sec²x)~B
+If y = log(eˣ/x²), x > 0, then dy/dx =~1 − 2/x~1 + 2/x~x²/eˣ~−2/x~A
+If y = 3⁻ˣ, then dy/dx =~3⁻ˣ log 3~−3⁻ˣ log 3~−x · 3⁻ˣ⁻¹~−3⁻ˣ/log 3~B
+If y = x^(1/x), x > 0, then dy/dx =~x^(1/x) · (1 + log x)/x²~x^(1/x) · (1 − log x)/x²~(1/x) · x^(1/x − 1)~x^(1/x) · (log x − 1)/x²~B
+If y = 5cos x − 3sin x, then d²y/dx² =~y~−2y~−y~0~C
+If f(x) = sin 5x / 3x, x ≠ 0 and f(0) = k is continuous at x = 0, then k =~3/5~5~0~5/3~D
+The line y = 2x − 1 is a tangent to the curve y = x² at the point~(1, 1)~(−1, 1)~(2, 4)~(2, 3)~A
+The equation of the normal to the curve y = x³ at the point (1, 1) is~3x − y − 2 = 0~x − 3y + 2 = 0~3x + y − 4 = 0~x + 3y − 4 = 0~D
+∫ (1/2) dx =~1/2 + C~2x + C~x/2 + C~x²/4 + C~C
+∫ (x² − 3x + 1) dx =~x³/3 − 3x² + x + C~2x − 3 + C~x³ − 3x²/2 + x + C~x³/3 − 3x²/2 + x + C~D
+∫ dx/(4 − 5x) =~−(1/5)log∣4 − 5x∣ + C~(1/5)log∣4 − 5x∣ + C~−5log∣4 − 5x∣ + C~log∣4 − 5x∣ + C~A
+∫ sec(2x − 1) tan(2x − 1) dx =~2sec(2x − 1) + C~(1/2)sec(2x − 1) + C~−(1/2)sec(2x − 1) + C~(1/2)tan(2x − 1) + C~B
+∫ (x³ − 1)/(x − 1) dx = ........, x ≠ 1~x³/3 − x²/2 + x + C~x³/3 + x + C~x³/3 + x²/2 + x + C~log∣x − 1∣ + C~C
+∫ tan(x/2) dx =~(1/2)log∣sec(x/2)∣ + C~−2log∣sec(x/2)∣ + C~2log∣sec(x/2)∣ + C~2log∣sin(x/2)∣ + C~C
+∫ sec⁵x tan x dx =~5tan⁵x + c~(1/5)sec⁵x + c~5log∣cos x∣ + c~tan⁵x + c~B
+∫ cos²3x dx =~x/2 + sin 6x/12 + C~x/2 − sin 6x/12 + C~x/2 + sin 6x/6 + C~cos³3x/9 + C~A
+∫ 2sin 3x cos x dx =~cos 4x/4 + cos 2x/2 + C~−cos 4x/4 + cos 2x/2 + C~−cos 4x/4 − cos 2x/2 + C~−cos 4x − cos 2x + C~C
+∫ cos 2x/(cos x − sin x)² dx = ........, 0 < x < π/4~log(cos x − sin x) + C~log(cos x + sin x) + C~−1/(cos x − sin x) + C~−log(cos x − sin x) + C~D
+∫ sec x/(sec x + tan x) dx =~tan x + sec x + k~tan x − sec x + k~sec x + k~tan x + k~B
+If ∫ dx/(x² + 16) = k tan⁻¹(x/4) + C, then k =~4~1/16~1/2~1/4~D
+∫ dx/(eˣ + e⁻ˣ) =~cot⁻¹(eˣ) + k~tan⁻¹(eˣ) + k~log∣eˣ + 1∣ + k~sin⁻¹(eˣ) + k~B
+∫ (x² + 3)/(x² + 1) dx =~x + 2tan⁻¹x + C~x − 2tan⁻¹x + C~x + 3tan⁻¹x + C~3tan⁻¹x + C~A
+∫ dx/(5 + 4cos x) =~(1/3)tan⁻¹((1/3)tan(x/2)) + C~(2/3)tan⁻¹((1/3)tan(x/2)) + C~(2/3)tan⁻¹(3tan(x/2)) + C~(2/9)tan⁻¹((1/3)tan(x/2)) + C~B
+∫ dx/((x − 1)(x − 2)) =~log∣(x−1)/(x−2)∣ + C~log∣(x−2)/(x−1)∣ + C~log∣(x−1)(x−2)∣ + C~(1/2)log∣(x−2)/(x−1)∣ + C~B
+∫ x eˣ dx =~eˣ + c~x − 1 + c~eˣ(x − 1) + c~eˣ(x + 1) + c~C
+∫ log x dx =~1/x + k~x log x + k~x log x − x + k~x log x + x + k~C
+∫₁² (2x + 3) dx =~10~7~5~6~D
+∫₋₁¹ eˣ dx =~e + 1/e~0~e − 1~e − 1/e~D
+∫₁⁴ dx/(x + 2) =~log 3~log 2~log 6~log(1/2)~B
+∫₀¹ 4/(1 + x²) dx =~π/4~π/2~2π~π~D
+∫₀^(π/2) sin²x cos²x dx =~π/8~π/4~π/16~1/4~C
+If ∫₀³ f(x) dx = 5, then ∫₃⁰ f(x) dx =~5~−5~0~1/5~B
+∫₀³ ∣x − 2∣ dx =~5/2~3/2~−3/2~1/2~A
+The order and degree of the differential equation (d²y/dx²)³ + (dy/dx)⁴ + y = 0 are~order 2, degree 3~order 2, degree 4~order 1, degree 4~order 3, degree 2~A
+The solution of the differential equation x dy + y dx = 2x dx is~xy = 2x + C~xy = x² + C~y/x = x² + C~x + y = x² + C~B
+The number of arbitrary constants in a particular solution of a differential equation of second order is~2~1~0~3~C
+The direction cosines of the vector 2î − 2ĵ − k̂ are~2, −2, −1~2/9, −2/9, −1/9~2/3, −2/3, −1/3~2/5, −2/5, −1/5~C
+If a⃗ = 2î − ĵ + k̂ and b⃗ = î + 3ĵ − 2k̂, then ∣2a⃗ − b⃗∣ =~√26~5√2~√14~2√6 − √14~B
+The unit vector in the direction of the vector a⃗ = 3î − 4k̂ is~(3/5)î − (4/5)k̂~(3/7)î − (4/7)k̂~3î − 4k̂~(3/25)î − (4/25)k̂~A
+(2î + 3ĵ − k̂) · (î − 2ĵ + 4k̂) =~0~−8~4~8~B
+(î + 2ĵ − 2k̂)² =~3~1~5~9~D
+AB is a diameter of a circle with centre O and P is any point on the circle. If OA = a⃗ and OP = r⃗, then AP · BP =~0~∣a⃗∣²~2∣a⃗∣²~−∣a⃗∣²~A
+ĵ × k̂ + k̂ × î =~−î − ĵ~î + ĵ~0⃗~î − ĵ~B
+If (3î − 2ĵ + pk̂) × (6î − 4ĵ + 8k̂) = 0⃗, then p =~16~4~−4~2~B
+(a⃗ − b⃗) × (a⃗ + b⃗) =~0⃗~a⃗ × b⃗~∣a⃗∣² − ∣b⃗∣²~2(a⃗ × b⃗)~D
+If ∣a⃗∣ = 3, ∣b⃗∣ = 4 and a⃗ · b⃗ = 6, then ∣a⃗ × b⃗∣ =~6~6√3~2√3~108~B
+The distance between the points (−1, 2, 3) and (1, 8, −6) is~121~11~17~√109~B
+The direction cosines of the negative z-axis are~0, 0, −1~0, 0, 1~−1, 0, 0~0, −1, 0~A
+If 2/7, 3/7 and n are the direction cosines of a line and n > 0, then n =~6/7~5/7~36/49~2/7~A
+Which of the following points lies on the line (x + 3)/2 = (y − 4)/(−1) = z/5 ?~(3, −4, 0)~(2, −1, 5)~(−5, 5, 5)~(−1, 3, 5)~D
+If the direction ratios of two parallel lines are 2, 7, 9 and 6, 21, x, then the value of x is~9~18~27~3~C
+The equation of the plane whose intercepts on the x, y and z-axes are −2, 3 and 4 respectively, will be~6x − 4y − 3z + 12 = 0~6x + 4y + 3z + 12 = 0~6x − 4y − 3z = 0~none of these~A
+If two planes a₁x + b₁y + c₁z + d₁ = 0 and a₂x + b₂y + c₂z + d₂ = 0 are mutually perpendicular then~a₁/a₂ = b₁/b₂ = c₁/c₂~a₁/a₂ + b₁/b₂ + c₁/c₂ = 0~a₁a₂ + b₁b₂ + c₁c₂ = 0~none of these~C
+The angle between two planes 2x + y − 2z = 5 and 3x − 6y − 2z = 7 is~π/2~π/4~cos⁻¹(4/21)~cos⁻¹(16/61)~C
+The distance between the parallel planes 2x − y + 2z + 3 = 0 and 4x − 2y + 4z + 15 = 0 is~3/2~4/3~7/6~1/2~A
+The maximum value of Z = 3x + 4y subject to the constraints x + 2y ≤ 10, x ≥ 0, y ≥ 0 is~20~40~30~50~C
+If P(B) = 5/8 and P(A ∩ B) = 1/4, then P(A∣B) =~5/32~5/2~3/8~2/5~D
+Two dice are thrown. If it is known that the first die shows 2, the probability that the sum of the numbers is 6 is~1/36~1/6~5/36~1/2~B
+If A and B are two events such that P(B) ≠ 0 and P(A∣B) = 1, then~P(A ∩ B) = P(B)~A ⊂ B~A = φ~A ∩ B = φ~A
+If A, B and C are three independent events then P(ABC) =~P(A) + P(B) + P(C)~P(A) − P(B) − P(C)~P(A) · P(B) · P(C)~None of these~C`;
+const questions = D.split('\n').map(r=>{const a=r.split('~');return {q:a[0],o:[a[1],a[2],a[3],a[4]],a:a[5].trim()};});
+
+// ================== SECTION-B: SHORT ANSWER QUESTIONS ==================
+const shortAnswerData = [
+  ["Q.1. Show that the relation R in the set R of real numbers defined by R = {(a, b) : a ≤ b³} is neither reflexive nor symmetric nor transitive.", "Ans. (i) Reflexive: take a = 1/2, a³ = 1/8 and 1/2 > 1/8, so (1/2, 1/2) ∉ R. Not reflexive. (ii) Symmetric: (1, 2) ∈ R since 1 ≤ 8, but 2 > 1³ = 1 so (2, 1) ∉ R. Not symmetric. (iii) Transitive: 3 ≤ (3/2)³ = 27/8 and 3/2 ≤ (6/5)³ = 216/125, so (3, 3/2), (3/2, 6/5) ∈ R, but 3 > (6/5)³ so (3, 6/5) ∉ R. Not transitive."],
+  ["Q.2. Show that the binary operation * on R defined by a * b = a + 2b is neither commutative nor associative.", "Ans. 1 * 2 = 1 + 4 = 5 and 2 * 1 = 2 + 2 = 4, so 1 * 2 ≠ 2 * 1: not commutative. (1 * 2) * 3 = 5 * 3 = 11, but 1 * (2 * 3) = 1 * 8 = 17, so not associative."],
+  ["Q.3. Prove that 4(cot⁻¹3 + cot⁻¹2) = π.", "Ans. LHS = 4(tan⁻¹(1/3) + tan⁻¹(1/2)) = 4 tan⁻¹[(1/3 + 1/2)/(1 − 1/6)] = 4 tan⁻¹[(5/6)/(5/6)] = 4 tan⁻¹1 = 4 × π/4 = π = RHS."],
+  ["Q.4. Find the value of sec²(tan⁻¹3) + cosec²(cot⁻¹4).", "Ans. sec²(tan⁻¹3) = 1 + tan²(tan⁻¹3) = 1 + 9 = 10. cosec²(cot⁻¹4) = 1 + cot²(cot⁻¹4) = 1 + 16 = 17. Sum = 27."],
+  ["Q.5. If cos⁻¹x + cos⁻¹y + cos⁻¹z = π, prove that x² + y² + z² + 2xyz = 1.", "Ans. Let cos⁻¹x = α, cos⁻¹y = β, cos⁻¹z = γ, so α + β + γ = π. cos(α + β) = −cos γ ⇒ xy − √(1−x²)√(1−y²) = −z ⇒ xy + z = √(1−x²)√(1−y²). Squaring: x²y² + 2xyz + z² = 1 − x² − y² + x²y² ⇒ x² + y² + z² + 2xyz = 1."],
+  ["Q.6. If A = [1 2; 3 −1], find AA′ and A′A.", "Ans. A′ = [1 3; 2 −1]. AA′ = [1+4, 3−2; 3−2, 9+1] = [5 1; 1 10]. A′A = [1+9, 2−3; 2−3, 4+1] = [10 −1; −1 5]."],
+  ["Q.7. If A = [2 3; 1 4], show that A² − 6A + 5I = O.", "Ans. A² = [7 18; 6 19]. 6A = [12 18; 6 24]. 5I = [5 0; 0 5]. A² − 6A + 5I = [7−12+5, 18−18+0; 6−6+0, 19−24+5] = [0 0; 0 0] = O."],
+  ["Q.8. Prove that the determinant ∣102 18 36; 1 3 4; 17 3 6∣ = 0.", "Ans. Row 1 = (102, 18, 36) = 6 × (17, 3, 6) = 6 × Row 3. Two rows are proportional, hence the determinant = 0."],
+  ["Q.9. Prove that ∣1+a 1 1; 1 1 1; 1 1 1+c∣ = ac.", "Ans. R₁ → R₁ − R₂ and R₃ → R₃ − R₂ give rows (a, 0, 0), (1, 1, 1), (0, 0, c). Expanding along R₁: a(1·c − 1·0) = ac."],
+  ["Q.10. Find dy/dx, if y = sin²x cos³x.", "Ans. dy/dx = 2 sin x cos x · cos³x + sin²x · 3cos²x(−sin x) = 2 sin x cos⁴x − 3 sin³x cos²x = sin x cos²x (2cos²x − 3sin²x)."],
+  ["Q.11. If y = √(tan x + √(tan x + √(tan x + ... to ∞)), prove that (2y − 1) dy/dx = sec²x.", "Ans. y = √(tan x + y) ⇒ y² = tan x + y. Differentiate: 2y y′ = sec²x + y′ ⇒ (2y − 1) dy/dx = sec²x."],
+  ["Q.12. Find dy/dx when x^(sin y) = y^(sin x).", "Ans. Taking logs: sin y · log x = sin x · log y. Differentiate: cos y · log x · y′ + sin y / x = cos x · log y + sin x · y′ / y. So dy/dx = (cos x log y − sin y / x) / (cos y log x − sin x / y)."],
+  ["Q.13. Find the slope of the tangent to the curve y = (x + 1)/(x − 1), x ≠ 1, at x = 3.", "Ans. dy/dx = [(x−1) − (x+1)]/(x−1)² = −2/(x−1)². At x = 3: −2/4 = −1/2."],
+  ["Q.14. Find the local maximum and local minimum values of f(x) = x³ − 6x² + 9x + 15.", "Ans. f′(x) = 3x² − 12x + 9 = 3(x−1)(x−3) = 0 ⇒ x = 1, 3. f″(x) = 6x − 12. f″(1) = −6 < 0: local maximum, f(1) = 19. f″(3) = 6 > 0: local minimum, f(3) = 15."],
+  ["Q.15. Integrate: ∫ eˣ / ((eˣ + 1)(eˣ + 3)) dx.", "Ans. Put eˣ = t. ∫ dt/((t+1)(t+3)) = (1/2)∫[1/(t+1) − 1/(t+3)]dt = (1/2) log∣(t+1)/(t+3)∣ + C = (1/2) log∣(eˣ+1)/(eˣ+3)∣ + C."],
+  ["Q.16. Integrate: ∫ tan²x sec⁴x dx.", "Ans. ∫ tan²x (1 + tan²x) sec²x dx. Put tan x = t: ∫(t² + t⁴)dt = t³/3 + t⁵/5 + C = tan³x/3 + tan⁵x/5 + C."],
+  ["Q.17. Integrate: ∫ (1 + cos²x)/(sin²x cos²x) dx.", "Ans. 1/(sin²x cos²x) = sec²x + cosec²x. So integrand = sec²x + cosec²x + cosec²x = sec²x + 2cosec²x. Integral = tan x − 2cot x + C."],
+  ["Q.18. Evaluate: ∫₀² √(4 − x²) dx.", "Ans. = [(x/2)√(4−x²) + 2 sin⁻¹(x/2)]₀² = 0 + 2·(π/2) − 0 = π."],
+  ["Q.19. Prove that ∫₀^(π/4) log sin 2x dx = ∫₀^(π/4) log cos 2x dx.", "Ans. Using ∫₀^a f(x)dx = ∫₀^a f(a−x)dx with a = π/4: ∫₀^(π/4) log sin 2x dx = ∫₀^(π/4) log sin(π/2 − 2x) dx = ∫₀^(π/4) log cos 2x dx."],
+  ["Q.20. Evaluate: ∫₋₁¹ log((2 − x)/(2 + x)) dx.", "Ans. f(x) = log((2−x)/(2+x)). f(−x) = log((2+x)/(2−x)) = −f(x), so f is an odd function. Hence the integral over [−1, 1] = 0."],
+  ["Q.21. Find the area of the region bounded by the parabola y = x² and the line y = x + 2.", "Ans. Intersection: x² = x + 2 ⇒ x = −1, 2. Area = ∫₋₁² (x + 2 − x²) dx = [x²/2 + 2x − x³/3]₋₁² = (2 + 4 − 8/3) − (1/2 − 2 + 1/3) = 10/3 + 7/6 = 9/2 sq. units."],
+  ["Q.22. Solve: logₑ(dy/dx) = ax + by.", "Ans. dy/dx = e^(ax) · e^(by) ⇒ e^(−by) dy = e^(ax) dx. Integrating: −e^(−by)/b = e^(ax)/a + C₁ ⇒ e^(ax)/a + e^(−by)/b = C."],
+  ["Q.23. Solve: (x² − y²) dy/dx = 2xy.", "Ans. Put y = vx: v + x dv/dx = 2v/(1−v²) ⇒ x dv/dx = v(1+v²)/(1−v²). ∫(1−v²)/(v(1+v²)) dv = ∫dx/x ⇒ ∫[1/v − 2v/(1+v²)]dv = log x + log C ⇒ log v − log(1+v²) = log Cx ⇒ v/(1+v²) = Cx ⇒ y/(x²+y²) = C, i.e. x² + y² = ky."],
+  ["Q.24. Find the angle between the vectors 2î − ĵ + k̂ and î + ĵ + 2k̂.", "Ans. a·b = 2 − 1 + 2 = 3, ∣a∣ = √6, ∣b∣ = √6. cos θ = 3/6 = 1/2 ⇒ θ = π/3."],
+  ["Q.25. Show that the vectors î + 2ĵ − k̂, 2î − ĵ + 3k̂ and 3î + ĵ + 2k̂ are coplanar.", "Ans. Scalar triple product = ∣1 2 −1; 2 −1 3; 3 1 2∣ = 1(−2−3) − 2(4−9) + (−1)(2+3) = −5 + 10 − 5 = 0. Hence coplanar."],
+  ["Q.26. Find the angle between the lines r = (î + ĵ) + λ(2î − ĵ + 2k̂) and r = (2î − k̂) + μ(3î + 4k̂).", "Ans. b₁ = 2î − ĵ + 2k̂, b₂ = 3î + 4k̂. b₁·b₂ = 6 + 8 = 14, ∣b₁∣ = 3, ∣b₂∣ = 5. cos θ = 14/15 ⇒ θ = cos⁻¹(14/15)."],
+  ["Q.27. Find the value of k so that the lines (x−1)/2 = (y−2)/k = (z+1)/3 and x/k = (y+3)/1 = (z−2)/(−4) are perpendicular to each other.", "Ans. Perpendicular: 2·k + k·1 + 3·(−4) = 0 ⇒ 3k = 12 ⇒ k = 4."],
+  ["Q.28. Show that the lines (x−1)/2 = (y−2)/1 = (z−3)/(−1) and (x−2)/1 = (y−5)/(−2) = (z−1)/1 are coplanar.", "Ans. Points (1, 2, 3) and (2, 5, 1); difference = (1, 3, −2). DRs: (2, 1, −1) and (1, −2, 1). ∣1 3 −2; 2 1 −1; 1 −2 1∣ = 1(1−2) − 3(2+1) + (−2)(−4−1) = −1 − 9 + 10 = 0. Hence coplanar."],
+  ["Q.29. Maximise Z = 5x + 3y subject to the constraints 3x + 5y ≤ 15, x ≥ 0, y ≥ 0.", "Ans. Corner points of the feasible region: O(0,0) Z = 0; A(5,0) Z = 25; B(0,3) Z = 9. Maximum Z = 25 at (5, 0)."],
+  ["Q.30. If P(A) = 1/2, P(B) = 1/3 and P(A ∩ B) = 1/4, find P(A′∣B′) and P(B′∣A′).", "Ans. P(A ∪ B) = 1/2 + 1/3 − 1/4 = 7/12. P(A′ ∩ B′) = 1 − 7/12 = 5/12. P(A′∣B′) = (5/12)/(2/3) = 5/8. P(B′∣A′) = (5/12)/(1/2) = 5/6."]
+];
+const descriptiveQuestions = shortAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
+
+// ================== SECTION-C: LONG ANSWER QUESTIONS ==================
+const longAnswerData = [
+  ["Q.31. Prove that tan⁻¹(1/5) + tan⁻¹(1/7) + tan⁻¹(1/3) + tan⁻¹(1/8) = π/4.", "Ans. tan⁻¹(1/5) + tan⁻¹(1/7) = tan⁻¹[(12/35)/(1 − 1/35)] = tan⁻¹(6/17). tan⁻¹(1/3) + tan⁻¹(1/8) = tan⁻¹[(11/24)/(1 − 1/24)] = tan⁻¹(11/23). Sum = tan⁻¹[(6/17 + 11/23)/(1 − 66/391)] = tan⁻¹[(325/391)/(325/391)] = tan⁻¹1 = π/4."],
+  ["Q.32. Prove that ∣a+b b c; b+c c a; c+a a b∣ = 3abc − a³ − b³ − c³.", "Ans. Expand along R₁: (a+b)(bc − a²) − b[(b+c)b − a(c+a)] + c[(b+c)a − c(c+a)] = (abc − a³ + b²c − a²b) + (−b³ − b²c + abc + a²b) + (abc − c³) = 3abc − a³ − b³ − c³."],
+  ["Q.33. If y = x^(cos x) + (cos x)ˣ, 0 < x < π/2, find dy/dx.", "Ans. Let u = x^(cos x): log u = cos x · log x ⇒ du/dx = x^(cos x)[cos x / x − sin x · log x]. Let v = (cos x)ˣ: log v = x · log cos x ⇒ dv/dx = (cos x)ˣ[log cos x − x tan x]. Hence dy/dx = x^(cos x)[cos x/x − sin x log x] + (cos x)ˣ[log cos x − x tan x]."],
+  ["Q.34. Prove that ∫ from π/6 to π/3 of √sin x/(√sin x + √cos x) dx = π/12.", "Ans. Let I = ∫ √sin x/(√sin x + √cos x) dx. Using ∫ₐᵇ f(x)dx = ∫ₐᵇ f(a+b−x)dx with a + b = π/2: I = ∫ √cos x/(√cos x + √sin x) dx. Adding: 2I = ∫ from π/6 to π/3 dx = π/3 − π/6 = π/6 ⇒ I = π/12."],
+  ["Q.35. Solve: cos²x dy/dx + y = tan x, 0 ≤ x < π/2.", "Ans. dy/dx + (sec²x) y = tan x sec²x. I.F. = e^(∫sec²x dx) = e^(tan x). y e^(tan x) = ∫ tan x sec²x e^(tan x) dx. Put tan x = t: ∫ t eᵗ dt = eᵗ(t − 1). So y = tan x − 1 + C e^(−tan x)."],
+  ["Q.36. Find the image of the point (2, 3, 1) in the plane x + 2y + 2z = 1.", "Ans. Normal DR (1, 2, 2). Image = (2 + λ·1, 3 + λ·2, 1 + λ·2) with λ = −2(2 + 6 + 2 − 1)/(1 + 4 + 4) = −2(9)/9 = −2. Image = (2 − 2, 3 − 4, 1 − 4) = (0, −1, −3)."],
+  ["Q.37. Maximise and minimise Z = 3x + 5y subject to x + 2y ≤ 10, 3x + y ≤ 15, x + y ≥ 3, x ≥ 0, y ≥ 0.", "Ans. Corner points: (3,0) Z = 9; (5,0) Z = 15; (4,3) Z = 27; (0,5) Z = 25; (0,3) Z = 15. Maximum Z = 27 at (4, 3). Minimum Z = 9 at (3, 0)."],
+  ["Q.38. A speaks the truth in 75% cases, and B in 80% of the cases. In what percentage of cases are they likely to contradict each other in stating the same fact?", "Ans. P(A) = 3/4, P(B) = 4/5. They contradict when A speaks truth and B lies, or A lies and B speaks truth. P = (3/4)(1/5) + (1/4)(4/5) = 3/20 + 4/20 = 7/20 = 35%."]
+];
+const longAnswerQuestions = longAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
+
+const TOTAL = questions.length;
+let userName="", userAnswers=new Array(TOTAL).fill(null), clickHistory={};
+let timeLeft=195*60, timerInterval=null, startTime=0, submitted=false;
+let userIP="Fetching...", userLocation="Unknown", ipSource="-";
+let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0};
+let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasNotified50=false;
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const c=document.getElementById('desc-ans-container');
+  c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
+    <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${dq.q}</p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
+
+  const lc=document.getElementById('long-ans-container');
+  lc.innerHTML = longAnswerQuestions.length ? longAnswerQuestions.map(dq=>`
+    <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${dq.q}</p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No long answer questions.</p>';
+});
+
+// Forensics
+function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
+async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
+async function getHardwareDetails(){
+  let model=''; let ua=navigator.userAgent;
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){ try{ const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']); if(h.model && h.model.trim()!=="") model=h.model; }catch(e){} }
+  if (!model||model==="K"||model==="Unknown"){
+    if (/iPhone/i.test(ua)) model="Apple iPhone";
+    else if (/iPad/i.test(ua)) model="Apple iPad";
+    else if (/Macintosh/i.test(ua)) model="Apple Mac";
+    else if (/Android/i.test(ua)){ const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/); if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim(); else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); } }
+    else if (/Windows NT/i.test(ua)) model="Windows PC";
+    else if (/Linux/i.test(ua)) model="Linux Device";
+  }
+  if (!model||model==="K") model="Privacy Blocked (Unknown)";
+  let battery="API Blocked"; try{ if(navigator.getBattery){ const b=await navigator.getBattery(); battery=`${Math.round(b.level*100)}% ${b.charging?'(Charging)':''}`; } }catch(e){}
+  let net="Unknown"; try{ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; if(c) net=`${c.effectiveType||''} | ${c.downlink||'?'}Mbps | RTT: ${c.rtt||'?'}ms`; }catch(e){}
+  let gpu="Unknown"; try{ const gl=document.createElement('canvas').getContext('webgl'); const d=gl.getExtension('WEBGL_debug_renderer_info'); if(d) gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }catch(e){}
+  deviceDetails={ ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
+document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
+
+async function getIPAndLocation(){
+  const sources=[
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country_name,org:d.org,src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country,org:d.connection?.isp,src:'ipwho.is'})}
+  ];
+  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ userIP=m.ip; userLocation=`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource=m.src; deviceDetails.ipOrg=m.org||'-'; return; } }catch(e){} }
+  userIP="Blocked"; ipSource="none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async()=>{
+  try{
+    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_brilliant5');
+    const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
+    if(!res.committed) return;
+    const visitorNum=res.snapshot.val();
+    const resultsRef=window.firebaseRef(window.firebaseDB,'brilliant_paper5_results');
+    await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
+    sendTelegramNotification(`🚨 <b>New Visitor (Brilliant Math Paper 5)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
+  }catch(e){ console.error(e); }
+});
+
+window.tc=0; window.tt;
+document.getElementById('main-title').addEventListener('click',()=>{
+  window.tc++;
+  if(window.tc===1) window.tt=setTimeout(()=>window.tc=0,1500);
+  else if(window.tc===4){ clearTimeout(window.tt); window.tc=0; window.openAdminPanel(); }
+});
+
+window.startQuiz=function(){
+  userName=document.getElementById('username').value.trim();
+  if(!userName){ alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions(); window.updateProgress(); startTime=Date.now(); window.startTimer();
+};
+
+window.renderAllQuestions=function(){
+  const container=document.getElementById('all-questions-container'); let html='';
+  questions.forEach((q,index)=>{
+    let optionsHTML=q.o.map((opt,i)=>`
+      <label class="block relative mb-2 cursor-pointer group">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 bg-white shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30">
+          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3 transition-colors">${LETTERS[i]}</span>
+          <span class="text-sm md:text-base text-gray-700 leading-snug">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html+=`
+      <div class="bg-white/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 border-l-4 border-l-primary question-card" data-qindex="${index}">
+        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed">Q${index+1}. ${fmtQuestion(q.q)}</div>
+        <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML=html;
+};
+
+window.switchTab=function(tab){
+  document.querySelectorAll('.tab-btn').forEach(btn=>{ btn.classList.remove('bg-primary','text-white'); btn.classList.add('bg-gray-200','text-gray-800'); });
+  document.getElementById('tab-'+tab).classList.remove('bg-gray-200','text-gray-800');
+  document.getElementById('tab-'+tab).classList.add('bg-primary','text-white');
+  document.getElementById('all-questions-container').classList.add('hidden');
+  document.getElementById('subjective-container').classList.add('hidden');
+  document.getElementById('long-container').classList.add('hidden');
+  if(tab==='obj') document.getElementById('all-questions-container').classList.remove('hidden');
+  else if(tab==='desc') document.getElementById('subjective-container').classList.remove('hidden');
+  else document.getElementById('long-container').classList.remove('hidden');
+};
+
+window.selectOption=function(qi,letter){
+  if(submitted) return;
+  userAnswers[qi]=letter;
+  if(!clickHistory[qi]) clickHistory[qi]=[];
+  const timeSpent=startTime?Math.floor((Date.now()-startTime)/1000):0;
+  clickHistory[qi].push({opt:letter,time:timeSpent});
+  window.updateProgress();
+  const attempted=userAnswers.filter(a=>a!==null).length;
+  if(attempted===50 && !hasNotified50){ hasNotified50=true; alert("⚠️ NOTICE: Bihar Board me sirf 50 MCQ hi attempt karne hain! Aapne abhi tak 50 attempt kar liye hain."); }
+};
+
+window.updateProgress=function(){ document.getElementById('progress').innerText=`(${userAnswers.filter(a=>a!==null).length}/${TOTAL})`; };
+
+window.startTimer=function(){
+  const display=document.getElementById('timer-display'); clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(timeLeft<=0){ clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true,"Timeout"); return; }
+    timeLeft--; const m=Math.floor(timeLeft/60), s=timeLeft%60;
+    display.innerText=`${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+  },1000);
+};
+
+window.promptSubmit=function(){
+  if(submitted) return;
+  const left=userAnswers.filter(a=>a===null).length;
+  let msg="Are you sure you want to submit your test?";
+  if(left>0) msg=`You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) window.submitQuiz(true,"Manual Submit");
+};
+
+window.submitQuiz=function(force,reason="Manual"){
+  if(submitted) return; clearInterval(timerInterval); submitted=true;
+  let score=0,correct=0,wrong=0,skipped=0;
+  questions.forEach((q,i)=>{ const ua=userAnswers[i]; if(ua===null) skipped++; else if(ua===q.a){ score++; correct++; } else wrong++; });
+  const percentage=Math.round((score/TOTAL)*100);
+
+  const scoreDisp=document.getElementById('inline-score-display');
+  scoreDisp.classList.remove('hidden');
+  document.getElementById('inline-score').innerText=score;
+  document.getElementById('inline-percentage').innerText=percentage+'%';
+  document.getElementById('inline-correct').innerText=`✅ ${correct}`;
+  document.getElementById('inline-wrong').innerText=`❌ ${wrong}`;
+  document.getElementById('inline-left').innerText=`⚪ ${skipped}`;
+
+  questions.forEach((q,index)=>{
+    const card=document.querySelector(`.question-card[data-qindex="${index}"]`); if(!card) return;
+    const labels=card.querySelectorAll('.option-label'); const ua=userAnswers[index];
+    labels.forEach((label,optIdx)=>{
+      const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
+      label.classList.remove('group-hover:border-primary/50','group-hover:bg-blue-50/30');
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+    });
+  });
+
+  const btn=document.getElementById('submit-btn');
+  if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; btn.classList.add('opacity-60','cursor-not-allowed'); }
+  setTimeout(()=>{ scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+
+  const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
+  let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
+  const resultsRef=window.firebaseRef(window.firebaseDB,'brilliant_paper5_results');
+  window.firebasePush(resultsRef,{ name:userName,event:"Test Submitted",score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, submitReason:reason, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:userAnswers, clickHistory }).catch(e=>console.error(e));
+  sendTelegramNotification(`📝 <b>Test Submitted (Brilliant Math Paper 5)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
+};
+
+window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); };
+
+window.loadAdminData=function(){
+  const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef=window.firebaseRef(window.firebaseDB,'brilliant_paper5_results');
+  window.firebaseGet(dbRef).then(snapshot=>{
+    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._key=c.key; globalAdminData.push(val); } });
+    globalAdminData.sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdminTable(globalAdminData);
+  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
+};
+
+function renderAdminTable(data){
+  const tb=document.getElementById('admin-table-body'); let html='';
+  data.forEach(d=>{
+    const originalIndex=globalAdminData.indexOf(d);
+    const eventBadge=d.event==='Website Visit'?'<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
+    const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
+    const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
+    html+=`<tr class="cursor-pointer hover:bg-blue-50 transition-colors border-b border-gray-100" onclick="openUserModal(${originalIndex})">
+      <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
+      <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td><td class="p-3 ${tsColor}">${ts}</td>
+      <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td></tr>`;
+  });
+  tb.innerHTML=html;
+}
+
+window.filterAdminData=function(){
+  const q=document.getElementById('admin-search').value.toLowerCase();
+  const f=globalAdminData.filter(d=>(d.name&&d.name.toLowerCase().includes(q))||(d.ip&&d.ip.toLowerCase().includes(q))||(d.deviceModel&&d.deviceModel.toLowerCase().includes(q)));
+  renderAdminTable(f);
+};
+
+window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
+
+window.renderUserModal=function(){
+  const user=globalAdminData[currentModalUserIndex]; if(!user) return;
+  const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
+  title.innerText=`Forensics: ${user.name}`;
+  let answersArr=Array.isArray(user.answers)?user.answers:[], clickHist=user.clickHistory||{};
+  let correctList=[],wrongList=[],highConfusionCount=0;
+  for(const [qi,clicks] of Object.entries(clickHist)){ if(!Array.isArray(clicks)||clicks.length===0) continue; if(clicks.length>=4) highConfusionCount++; }
+  let questionsData=[];
+  if(user.event==='Test Submitted'&&answersArr.length){
+    answersArr.forEach((ans,i)=>{ const q=questions[i]; if(!q) return; const qNum=i+1, ch=clickHist[i]||[]; let status='skipped'; if(ans===q.a){ correctList.push(qNum); status='correct'; } else if(ans){ wrongList.push(qNum); status='wrong'; } questionsData.push({q,ans,qNum,status,ch}); });
+  }
+  const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
+  let html=`
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches}</div></div>
+    <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center"><div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div></div>
+    <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div><div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div></div>
+    <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center"><div class="text-xs text-purple-600 font-bold mb-1">High Confusion</div><div class="text-2xl font-black text-purple-700">${highConfusionCount}</div></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+    <div class="space-y-2 text-sm"><p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p><p><b>Location:</b> ${esc(user.location)}</p><p><b>ISP/Org:</b> ${esc(dd.ipOrg||'-')}</p><p><b>Connection:</b> ${esc(dd.net||'-')}</p></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+      <p><b>Platform:</b> ${esc(dd.platform||'-')}</p><p><b>Screen:</b> ${esc(dd.screen||'-')}</p>
+      <p><b>CPU Cores:</b> ${esc(dd.cores||'-')} | <b>RAM:</b> ${esc(dd.memory||'-')}</p><p><b>Battery:</b> ${esc(dd.battery||'-')}</p>
+      <p><b>Language:</b> ${esc(dd.lang||'-')} | <b>Timezone:</b> ${esc(dd.tz||'-')}</p>
+      <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu||'-')}</span></p>
+    </div>
+    <div class="mt-4 pt-3 border-t border-gray-200"><p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p><div class="fingerprint-hash">${esc(dd.canvasHash||'Not Collected')}</div><p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p><div class="fingerprint-hash">${esc(dd.audioHash||'Not Collected')}</div></div>
+  </div>`;
+
+  if(user.event==='Test Submitted'){
+    html+=`<div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+        <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+        <div class="flex gap-2 w-full md:w-auto">
+          <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='all'?'bg-primary text-white border-primary':'bg-gray-100 text-gray-700 border-transparent'}">All (${questionsData.length})</button>
+          <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='correct'?'bg-green-500 text-white border-green-500':'bg-green-50 text-green-700 border-transparent'}">Correct (${correctList.length})</button>
+          <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='wrong'?'bg-red-500 text-white border-red-500':'bg-red-50 text-red-700 border-transparent'}">Wrong (${wrongList.length})</button>
+        </div>
+      </div>
+      <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div></div>`;
+  } else {
+    html+=`<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+  body.innerHTML=html;
+  if(user.event==='Test Submitted') renderModalQuestions(questionsData);
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+};
+
+window.setModalFilter=function(f){ currentModalFilter=f; window.renderUserModal(); };
+
+function renderModalQuestions(allData){
+  const container=document.getElementById('modal-questions-container'); if(!container) return;
+  let filteredData=allData;
+  if(currentModalFilter==='correct') filteredData=allData.filter(d=>d.status==='correct');
+  else if(currentModalFilter==='wrong') filteredData=allData.filter(d=>d.status==='wrong');
+  filteredData.sort((a,b)=>a.qNum-b.qNum);
+  if(filteredData.length===0){ container.innerHTML='<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
+  let html='';
+  filteredData.forEach(d=>{
+    const {q,ans,qNum,status,ch}=d;
+    let statusBadge,rowBg,borderCol;
+    if(status==='correct'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg='bg-green-50/50'; borderCol='border-green-200'; }
+    else if(status==='wrong'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg='bg-red-50/50'; borderCol='border-red-200'; }
+    else { statusBadge=`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg='bg-gray-50'; borderCol='border-gray-200'; }
+    let clickTraceStr='—', timeSpentStr='', isHigh=false;
+    if(ch.length){ isHigh=ch.length>=4; const firstTime=ch[0].time, lastTime=ch[ch.length-1].time; timeSpentStr=`<span class="text-[10px] bg-gray-200 px-1.5 py-0.5 rounded text-gray-600">⏱️ ${lastTime-firstTime}s spent</span>`; clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
+    html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
+        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+        <div class="text-[11px] text-gray-500 flex flex-wrap items-center gap-1"><b>Click Trace:</b> ${clickTraceStr}</div>
+        ${isHigh?'<span class="px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-[10px] font-bold shadow-sm animate-pulse">⚠️ HIGH GUESS / CONFUSION</span>':''}
+      </div></div>`;
+  });
+  container.innerHTML=html;
+}
+
+window.closeModal=function(){ const m=document.getElementById('userModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+
+window.exportToCSV=function(){
+  if(globalAdminData.length===0) return alert("No data to export!");
+  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device\n";
+  globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},"${row.location}",${model}\n`; });
+  const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
+  link.setAttribute("href",encodedUri); link.setAttribute("download","brilliant_paper5_forensics.csv");
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+};
+</script>
+</body>
+</html>
