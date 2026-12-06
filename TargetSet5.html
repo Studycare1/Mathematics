@@ -4,163 +4,132 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Studycare - Mathematics XII Model Paper 5 (Forensic)</title>
+
+<!-- React & Babel -->
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<!-- Tailwind -->
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-  tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins','sans-serif'] }, colors: { primary:'#0ea5e9', primaryDark:'#0284c7', correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8' } } } }
+tailwind.config = {
+  theme: { extend: {
+    fontFamily: { sans: ['Poppins','system-ui','sans-serif'], math: ['"STIX Two Math"','"Cambria Math"','Georgia','serif'] },
+    colors: { primary:'#1c5bb8', primaryDark:'#0b2a6f', primaryLight:'#e8f0fb', correct:'#0f9d58', wrong:'#d32f2f', unattempted:'#94a3b8', ink:'#14213d', paper:'#eef2f8' }
+  } }
+}
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap" rel="stylesheet">
+
 <style>
-  body { background: radial-gradient(circle at 15% 20%, rgba(14,165,233,.15), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56,189,248,.15), transparent 40%), linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%); min-height:100vh; }
-  .glass { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border:1px solid rgba(255,255,255,.8); }
-  .option-radio { display:none; }
-  .option-radio:checked + .option-label { background:#e0f2fe; border-color:#0ea5e9; font-weight:600; transform:scale(.99); }
-  .option-radio:checked + .option-label .letter-box { background:#0ea5e9; color:#fff; border-color:#0ea5e9; }
-  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
-  .hl { background:#fef08a; color:#854d0e; padding:1px 4px; border-radius:4px; font-weight:600; }
-  .hl-correct { background:#d1fae5; color:#065f46; padding:1px 4px; border-radius:4px; font-weight:600; }
-  .hl-wrong { background:#fee2e2; color:#991b1b; padding:1px 4px; border-radius:4px; font-weight:600; }
-  .fingerprint-hash { font-family:monospace; font-size:10px; background:#e2e8f0; padding:2px 4px; border-radius:4px; word-break:break-all; }
-  .option-correct { background-color:#d1fae5 !important; border-color:#10b981 !important; }
-  .option-wrong { background-color:#fee2e2 !important; border-color:#ef4444 !important; }
-  .option-correct .letter-box { background:#10b981 !important; color:#fff !important; border-color:#10b981 !important; }
-  .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; border-color:#ef4444 !important; }
-  #desc-ans-container svg{max-width:100%;height:auto;display:block;margin:8px auto;color:#1e3a8a}
-  #desc-ans-container table{border-collapse:collapse;margin:6px 0;font-size:13px}
-  #desc-ans-container td,#desc-ans-container th{border:1px solid #bae6fd;padding:4px 7px}
-  #desc-ans-container th{background:#e0f2fe}
-  /* --- Math formatting CSS --- */
-  sup,sub{line-height:0}
-  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
-  .fr .nu{border-bottom:1px solid currentColor;padding:0 3px}
-  .fr .de{padding:0 3px}
-  .rt .ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
-  .vc{position:relative;display:inline-block}
-  .vc::before{content:"→";position:absolute;top:-.85em;left:0;right:0;text-align:center;font-size:.7em}
-  .mx{display:inline-block;vertical-align:middle;margin:2px 3px;padding:0 5px}
-  .mx.bm{border:2px solid currentColor;border-top-color:transparent;border-bottom-color:transparent;border-radius:10px}
-  .mx.dt{border-left:2px solid currentColor;border-right:2px solid currentColor}
-  .mg{display:inline-grid;gap:2px 14px;text-align:center}
-  .lm{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.7em;line-height:1.1;text-align:center;margin:0 2px}
+:root{--navy:#0b2a6f;--blue:#1c5bb8;--sky:#00a3e0;--bg:#eef2f8;--line:#d8e0ee;--ink:#14213d;--green:#0f9d58;--red:#d32f2f;--gold:#f5a623}
+*{-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:contain}
+body{background:var(--bg);color:var(--ink);font-family:'Poppins',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+
+.sbi-top{background:#061a4a;color:#cfe0ff;font-size:11px;font-weight:600;letter-spacing:.4px;display:flex;justify-content:space-between;gap:8px;padding:6px 16px}
+.sbi-head{background:linear-gradient(135deg,var(--navy) 0%,#123f94 60%,var(--blue) 100%);color:#fff;border-bottom:4px solid var(--gold);box-shadow:0 6px 18px rgba(11,42,111,.25)}
+.sbi-head .wrap{max-width:64rem;margin:0 auto;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sbi-logo{width:46px;height:46px;border-radius:50%;background:var(--sky);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(255,255,255,.35);flex-shrink:0;position:relative}
+.sbi-logo::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff}
+.sbi-logo::after{content:"";position:absolute;bottom:9px;width:5px;height:12px;background:#fff;border-radius:0 0 3px 3px}
+.sbi-head h1{color:#fff!important;font-size:1.35rem;font-weight:800;line-height:1.15}
+.sbi-head h1 span{color:#8fd3ff!important}
+.sbi-head .sub{font-size:.78rem;color:#cfe0ff;font-weight:500}
+.sbi-head .eyebrow{font-size:10px;font-weight:800;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+
+.glass{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:10px;box-shadow:0 8px 24px rgba(11,42,111,.08)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px rgba(11,42,111,.05)}
+
+.btn-3d{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;color:#fff;border-radius:8px;padding:.9rem 1.4rem;background:linear-gradient(180deg,#2a6fd6,var(--blue) 55%,var(--navy));border:1px solid var(--navy);box-shadow:0 3px 0 #061a4a,0 8px 16px rgba(11,42,111,.28);transition:transform .08s,box-shadow .08s,filter .15s;user-select:none;cursor:pointer}
+.btn-3d:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-3d:active{transform:translateY(3px);box-shadow:0 0 0 #061a4a,inset 0 2px 4px rgba(0,0,0,.2)}
+.btn-3d:disabled{filter:grayscale(.4);cursor:not-allowed;transform:none}
+.btn-3d-light{color:var(--navy);background:linear-gradient(180deg,#fff,#eaf1fb);border:1px solid var(--line);box-shadow:0 3px 0 #c5d3ea,0 6px 12px rgba(11,42,111,.1)}
+.btn-3d-green{background:linear-gradient(180deg,#2fbf7a,var(--green) 55%,#0b7a45);border-color:#0b7a45;box-shadow:0 3px 0 #075c34,0 8px 16px rgba(15,157,88,.3)}
+.btn-3d-red{background:linear-gradient(180deg,#ef5350,var(--red) 55%,#a31f1f);border-color:#a31f1f;box-shadow:0 3px 0 #7a1515,0 8px 16px rgba(211,47,47,.3)}
+
+#quiz-screen .sticky{background:#fff!important;border-bottom:3px solid var(--blue);box-shadow:0 4px 14px rgba(11,42,111,.12)}
+.tab-btn{padding:.65rem 1.1rem;border-radius:8px 8px 0 0;font-weight:700;font-size:.84rem;white-space:nowrap;border:1px solid var(--line);border-bottom:3px solid transparent;color:#47557a;background:#f4f7fc;transition:all .15s;display:inline-flex;align-items:center;gap:.4rem;cursor:pointer}
+.tab-btn.active{color:#fff;background:var(--navy);border-color:var(--navy);border-bottom-color:var(--gold)}
+.timer-pill{background:var(--navy);color:#fff;font-weight:800;font-size:1rem;padding:.45rem 1rem;border-radius:8px;border:1px solid #061a4a;font-variant-numeric:tabular-nums;min-width:96px;text-align:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.timer-warn{background:var(--red);animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.progress-bar-outer{height:7px;background:#dfe7f5;border-radius:99px;overflow:hidden}
+.progress-bar-inner{height:100%;background:linear-gradient(90deg,var(--sky),var(--blue));border-radius:99px;transition:width .35s}
+
+.question-card{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 6px rgba(11,42,111,.05),0 10px 24px rgba(11,42,111,.06);position:relative;overflow:hidden;animation:cardIn .35s ease both}
+.question-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--sky),var(--blue) 50%,var(--navy))}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.qnum-badge{display:inline-flex;align-items:center;justify-content:center;min-width:2.5em;height:2.5em;padding:0 .6em;background:var(--navy);color:#fff;font-weight:800;font-size:.88rem;border-radius:8px;margin-right:.65rem;flex-shrink:0;border-bottom:3px solid var(--gold)}
+.qtext{font-size:1.05rem;line-height:2;color:var(--ink);font-weight:600}
+@media(min-width:768px){.qtext{font-size:1.12rem}}
+
+.option-label{display:flex;align-items:flex-start;gap:.8rem;padding:.85rem 1rem;border-radius:10px;cursor:pointer;border:1.5px solid var(--line);background:#fff;transition:all .15s}
+.option-label:hover{border-color:var(--blue);background:#f2f7ff;box-shadow:0 4px 12px rgba(28,91,184,.12)}
+.letter-box{flex-shrink:0;width:2.1rem;height:2.1rem;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:800;font-size:.85rem;color:var(--navy);background:#eaf1fb;border:1.5px solid #c5d3ea;transition:all .15s}
+.option-radio{display:none}
+.option-radio:checked+.option-label{border-color:var(--blue);background:#e8f0fb;box-shadow:inset 4px 0 0 var(--blue),0 4px 12px rgba(28,91,184,.15)}
+.option-radio:checked+.option-label .letter-box{background:var(--blue);border-color:var(--navy);color:#fff}
+.option-correct{background:#e7f7ee!important;border-color:var(--green)!important;box-shadow:inset 4px 0 0 var(--green)!important}
+.option-correct .letter-box{background:var(--green)!important;color:#fff!important;border-color:#0b7a45!important}
+.option-wrong{background:#fdecec!important;border-color:var(--red)!important;box-shadow:inset 4px 0 0 var(--red)!important}
+.option-wrong .letter-box{background:var(--red)!important;color:#fff!important;border-color:#a31f1f!important}
+
+.mathq,.opt-math{font-family:'STIX Two Math','Cambria Math',Georgia,serif;letter-spacing:.2px}
+sup,sub{line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.2}
+.fr .nu{border-bottom:1.8px solid currentColor;padding:0 6px 1px}
+.fr .de{padding:1px 6px 0}
+.rt .ov{border-top:1.5px solid currentColor;padding:0 3px;margin-left:1px}
+.vc{position:relative;display:inline-block;padding-top:.12em}
+.vc::before{content:"→";position:absolute;top:-.85em;left:0;right:0;text-align:center;font-size:.68em;line-height:1}
+.mx{display:inline-block;vertical-align:middle;margin:3px 5px;padding:0 8px}
+.mx.bm{border:2.5px solid currentColor;border-top-color:transparent;border-bottom-color:transparent;border-radius:14px;padding:3px 10px}
+.mx.dt{border-left:2.6px solid currentColor;border-right:2.6px solid currentColor;padding:3px 10px}
+.mg{display:inline-grid;gap:4px 18px;text-align:center}
+.lm{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.7em;line-height:1.15;text-align:center;margin:0 3px}
+
+.hl{background:#fff3c4;color:#7a5200;padding:1px 5px;border-radius:4px;font-weight:700}
+.hl-correct{background:#d9f3e4;color:#075c34;padding:1px 5px;border-radius:4px;font-weight:700}
+.hl-wrong{background:#fbdada;color:#8a1818;padding:1px 5px;border-radius:4px;font-weight:700}
+.badge-mark{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;color:var(--navy);background:#fff3d6;padding:3px 9px;border-radius:4px;letter-spacing:.4px;margin-left:.6em;vertical-align:middle;border:1px solid var(--gold)}
+.badge-correct{background:var(--green);color:#fff;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:4px}
+.badge-wrong{background:var(--red);color:#fff;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:4px}
+.pill-heading{display:inline-flex;align-items:center;gap:.4rem;font-size:.76rem;font-weight:800;color:var(--navy);background:#e8f0fb;padding:5px 12px;border-radius:4px;border-left:4px solid var(--gold);letter-spacing:.3px}
+
+#admin-screen thead{background:var(--navy)!important;background-image:none!important}
+.admin-row{transition:background .12s}
+.admin-row:hover{background:#eef4ff;cursor:pointer}
+.fingerprint-hash{font-family:ui-monospace,monospace;font-size:10px;background:#eaf1fb;padding:3px 6px;border-radius:4px;word-break:break-all}
+.modal-scroll::-webkit-scrollbar{width:8px}
+.modal-scroll::-webkit-scrollbar-thumb{background:#b9c9e6;border-radius:8px}
+@keyframes popIn{0%{opacity:0;transform:scale(.95)}100%{opacity:1;transform:scale(1)}}
+
+@media(max-width:640px){
+  .btn-3d{padding:.8rem 1.1rem;font-size:.92rem}
+  .qnum-badge{min-width:2.2em;height:2.2em;font-size:.8rem}
+  .qtext{font-size:.99rem}
+  .option-label{padding:.75rem .8rem}
+  .letter-box{width:1.9rem;height:1.9rem;font-size:.78rem}
+  .sbi-head h1{font-size:1.1rem}
+}
 </style>
 </head>
-<body class="text-gray-800 pb-20 font-sans antialiased">
+<body>
+<div id="root"></div>
 
-<div class="text-center pt-6 pb-2 relative">
-  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary cursor-pointer inline-block select-none drop-shadow-md">Studycare</h1>
-  <p class="text-lg font-semibold text-gray-700">Mathematics : XII Model Paper 5 </p>
-</div>
-
-<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
-  <div class="bg-blue-50 p-4 rounded-xl mb-6 border border-blue-200">
-    <h4 class="text-blue-700 font-bold mb-2">📝 Instructions for Candidates:</h4>
-    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
-      <li>Total Objective Questions: 100 (Answer any 50) | <b>Time: 3 Hours + 15 Mins</b></li>
-      <li>Section-B: Short Answer Questions (Q1–30, 2 marks each, Answer any 15)</li>
-      <li>Section-C: Long Answer Questions (Q31–38, 5 marks each, Answer any 4)</li>
-      <li>No negative marking for wrong answers.</li>
-    </ul>
-  </div>
-  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 transition-all text-lg" placeholder="Enter Your Name">
-  <div class="text-center">
-    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all active:scale-95 text-lg" onclick="startQuiz()">Start Test</button>
-  </div>
-</div>
-
-<div id="quiz-screen" class="hidden">
-  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
-    <h3 class="text-sm md:text-lg font-semibold">Mathematics M-5 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
-    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">195:00</div>
-  </div>
-  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
-    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
-    <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Short Ans)</button>
-    <button onclick="switchTab('long')" id="tab-long" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-C (Long Ans)</button>
-  </div>
-  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
-  <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
-    <div id="desc-ans-container" class="space-y-4"></div>
-  </div>
-  <div id="long-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
-    <div id="long-ans-container" class="space-y-4"></div>
-  </div>
-
-  <div class="text-center mt-8 mb-4">
-    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
-  </div>
-
-  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-8">
-    <div class="bg-white rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center animate-[popIn_.3s_ease-out]">
-      <h3 class="text-lg font-bold text-gray-800 mb-2">📊 Your Result</h3>
-      <div class="flex justify-center flex-wrap gap-6 items-center">
-        <div><div class="text-4xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-gray-500 font-semibold">Score / 100</div></div>
-        <div class="w-px h-12 bg-gray-300 hidden md:block"></div>
-        <div><div class="text-4xl font-black text-green-600" id="inline-percentage">0%</div><div class="text-xs text-gray-500 font-semibold">Percentage</div></div>
-      </div>
-      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
-        <span class="text-correct bg-green-50 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
-        <span class="text-wrong bg-red-50 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
-        <span class="text-unattempted bg-gray-100 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
-  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel (Forensic Mode)</h2>
-  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
-    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name, IP, Device..." class="px-3 py-2 border rounded-lg outline-none text-sm w-64">
-    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">Refresh</button>
-    <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="exportToCSV()">Export CSV</button>
-    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="location.reload()">Exit</button>
-  </div>
-  <div class="overflow-x-auto rounded-xl shadow-inner bg-white">
-    <table class="w-full text-sm text-left whitespace-nowrap">
-      <thead class="bg-primary text-white"><tr>
-        <th class="p-3">Date & Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th>
-        <th class="p-3">Right</th><th class="p-3">Wrong</th><th class="p-3">Clicks</th><th class="p-3">Tab Switches</th><th class="p-3">Device Model</th>
-      </tr></thead>
-      <tbody id="admin-table-body" class="divide-y divide-gray-200"></tbody>
-    </table>
-  </div>
-</div>
-
-<div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
-    <div class="flex justify-between items-center p-4 border-b bg-gray-50">
-      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Forensics</h2>
-      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
-    </div>
-    <div id="modal-body" class="p-4 md:p-6 overflow-y-auto space-y-6 text-sm md:text-base"></div>
-  </div>
-</div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
-  authDomain: "studycare-physics.firebaseapp.com",
-  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "studycare-physics",
-  storageBucket: "studycare-physics.firebasestorage.app",
-  messagingSenderId: "72712119080",
-  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
-};
-const app = initializeApp(firebaseConfig);
-const database = getDatabase(app);
-window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
-
-const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
-const TG_CHAT_ID = 'YOUR_CHAT_ID_HERE';
-async function sendTelegramNotification(message) {
-  if (TG_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TG_CHAT_ID === 'YOUR_CHAT_ID_HERE') return;
-  try { await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({chat_id:TG_CHAT_ID,text:message,parse_mode:'HTML'}) }); } catch(e){}
-}
+<!-- ==================== ALL DATA + UTILS (window scope) ==================== -->
+<script>
+const {useState,useEffect,useRef,useMemo,useCallback} = React;
 
 const LETTERS = ['A','B','C','D'];
 
-// ================== MATHEMATICS MODEL PAPER 5 — 100 MCQs ==================
+/* ============= QUESTIONS ============= */
 const D=`If operation 'o' is defined as (a o b) = a² + b² - ab, then (1 o 2) o 3 = | 18 | 27 | 9 | 12 | C
 tan⁻¹(√3) - cot⁻¹(-√3) = | 0 | -π/2 | π | π/2 | B
 A = [1 2 3] => A' = | [1 2 3] | [3; 2; 1] | [3 2 1] | [1; 2; 3] | D
@@ -263,7 +232,6 @@ i . j = | 1 | 0 | k | -k | B
 ∫ dx/√x = | √x + k | 2√x + k | x + k | (2/3)x^(3/2) + k | B`;
 const questions = D.split('\n').map(r=>{const a=r.split('|');return {q:a[0],o:[a[1],a[2],a[3],a[4]],a:a[5].trim()};});
 
-// ================== SECTION-B: SHORT ANSWER QUESTIONS ==================
 const shortAnswerData = [
   ["Q.1. If y = cos√(cos√x), then find dy/dx.", "Ans. dy/dx = -sin√(cos√x) * (1/(2√(cos√x))) * (-sin√x) * (1/(2√x)) = (sin√x . sin√(cos√x)) / (4√x √(cos√x))."],
   ["Q.2. Find the value of ∫(0 to π/2) cos x / (1 + sin x)² dx", "Ans. Let 1 + sin x = t, cos x dx = dt. Limits: 1 to 2. ∫(1 to 2) dt/t² = [-1/t]₁² = -1/2 - (-1) = 1/2."],
@@ -296,9 +264,8 @@ const shortAnswerData = [
   ["Q.29. Integrate: ∫ tan³ x dx", "Ans. ∫ tan x (sec²x - 1) dx = ∫ tan x sec²x dx - ∫ tan x dx = (1/2)tan²x + log|cos x| + C."],
   ["Q.30. Integrate: ∫ sin² x cos² x dx", "Ans. 1/4 ∫ sin² 2x dx = 1/4 ∫ (1 - cos 4x)/2 dx = x/8 - (sin 4x)/32 + C."]
 ];
-const descriptiveQuestions = shortAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
+const descriptiveQuestions = shortAnswerData.map(r=>({q:r[0], a:r[1]}));
 
-// ================== SECTION-C: LONG ANSWER QUESTIONS ==================
 const longAnswerData = [
   ["Q.31. Evaluate: ∫(0 to π/2) (√tan x + √cot x) dx", "Ans. = ∫ (√(sin x/cos x) + √(cos x/sin x)) dx = ∫ (sin x + cos x)/√(sin x cos x) dx. Let t = sin x - cos x => dt = (sin x + cos x) dx. sin x cos x = (1-t²)/2. Integrate to get √2 π."],
   ["Q.32. If sin y = x sin(a + y), then prove that dy/dx = sin²(a + y) / sin a", "Ans. Differentiate: cos y dy/dx = sin(a+y) + x cos(a+y) dy/dx. Substitute x = sin y / sin(a+y) and simplify."],
@@ -309,18 +276,11 @@ const longAnswerData = [
   ["Q.37. Show that: |b²c² bc b+c; c²a² ca c+a; a²b² ab a+b| = 0", "Ans. Divide R1 by bc, R2 by ca, R3 by ab, then apply column operations C1 → C1 - C2 - C3 to get 0."],
   ["Q.38. Solve the following LPP graphically: Maximize z = 5x + 3y subject to 3x + 5y ≤ 15, 5x + 2y ≤ 10, x, y ≥ 0", "Ans. Corner points: (0,0) Z=0; (2,0) Z=10; (20/19, 45/19) Z=235/19 ≈ 12.36; (0,3) Z=9. Maximum is 235/19 at (20/19, 45/19)."]
 ];
-const longAnswerQuestions = longAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
+const longAnswerQuestions = longAnswerData.map(r=>({q:r[0], a:r[1]}));
 
-const TOTAL = questions.length;
-let userName="", userAnswers=new Array(TOTAL).fill(null), clickHistory={};
-let timeLeft=195*60, timerInterval=null, startTime=0, submitted=false;
-let userIP="Fetching...", userLocation="Unknown", ipSource="-";
-let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0};
-let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasNotified50=false;
-
+/* ============= ESC + MATH FORMATTER ============= */
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-/* ================= MATH FORMATTER ================= */
 const SUPF='⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣᵉᵗ',SUPT='0123456789+−nxet',SUBF='₀₁₂₃₄₅₆₇₈₉₋',SUBT='0123456789−';
 const FN='(?:sin|cos|tan|cot|sec|cosec|log) ',AT='(?:\\u0001\\d+\\u0002|[A-Za-z0-9π.′])+';
 function fmt(s){
@@ -363,25 +323,8 @@ function fmtQuestion(text){
   s=s.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>');
   return s.replace(/\n/g,'<br>');
 }
-/* ================= END MATH FORMATTER ================= */
 
-document.addEventListener("DOMContentLoaded",()=>{
-  const c=document.getElementById('desc-ans-container');
-  c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
-    <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
-      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${fmt(dq.q)}</p>
-      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${fmt(dq.a)}</div>
-    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
-
-  const lc=document.getElementById('long-ans-container');
-  lc.innerHTML = longAnswerQuestions.length ? longAnswerQuestions.map(dq=>`
-    <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
-      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${fmt(dq.q)}</p>
-      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${fmt(dq.a)}</div>
-    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No long answer questions.</p>';
-});
-
-// Forensics
+/* ============= FORENSICS ============= */
 function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
 async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
 async function getHardwareDetails(){
@@ -399,280 +342,631 @@ async function getHardwareDetails(){
   let battery="API Blocked"; try{ if(navigator.getBattery){ const b=await navigator.getBattery(); battery=`${Math.round(b.level*100)}% ${b.charging?'(Charging)':''}`; } }catch(e){}
   let net="Unknown"; try{ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; if(c) net=`${c.effectiveType||''} | ${c.downlink||'?'}Mbps | RTT: ${c.rtt||'?'}ms`; }catch(e){}
   let gpu="Unknown"; try{ const gl=document.createElement('canvas').getContext('webgl'); const d=gl.getExtension('WEBGL_debug_renderer_info'); if(d) gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }catch(e){}
-  deviceDetails={ ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
+  return { ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
 }
-document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
-document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
-document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
 
 async function getIPAndLocation(){
   const sources=[
     {url:'https://ipapi.co/json/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country_name,org:d.org,src:'ipapi.co'})},
     {url:'https://ipwho.is/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country,org:d.connection?.isp,src:'ipwho.is'})}
   ];
-  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ userIP=m.ip; userLocation=`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource=m.src; deviceDetails.ipOrg=m.org||'-'; return; } }catch(e){} }
-  userIP="Blocked"; ipSource="none";
+  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ return {ip:m.ip, location:`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''), src:m.src, org:m.org||'-'}; } }catch(e){} }
+  return {ip:"Blocked", location:"Unknown", src:"none", org:"-"};
 }
 
-getIPAndLocation().then(getHardwareDetails).then(async()=>{
-  try{
-    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_math5');
-    const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
-    if(!res.committed) return;
-    const visitorNum=res.snapshot.val();
-    const resultsRef=window.firebaseRef(window.firebaseDB,'math_paper5_results');
-    await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
-    sendTelegramNotification(`🚨 <b>New Visitor (Math Paper 5)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
-  }catch(e){ console.error(e); }
-});
-
-window.tc=0; window.tt;
-document.getElementById('main-title').addEventListener('click',()=>{
-  window.tc++;
-  if(window.tc===1) window.tt=setTimeout(()=>window.tc=0,1500);
-  else if(window.tc===4){ clearTimeout(window.tt); window.tc=0; window.openAdminPanel(); }
-});
-
-window.startQuiz=function(){
-  userName=document.getElementById('username').value.trim();
-  if(!userName){ alert("Please enter your name!"); return; }
-  document.getElementById('start-screen').classList.add('hidden');
-  document.getElementById('quiz-screen').classList.remove('hidden');
-  window.renderAllQuestions(); window.updateProgress(); startTime=Date.now(); window.startTimer();
+/* Firebase config placeholder */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
 };
 
-window.renderAllQuestions=function(){
-  const container=document.getElementById('all-questions-container'); let html='';
-  questions.forEach((q,index)=>{
-    let optionsHTML=q.o.map((opt,i)=>`
-      <label class="block relative mb-2 cursor-pointer group">
-        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
-        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 bg-white shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30">
-          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3 transition-colors">${LETTERS[i]}</span>
-          <span class="text-sm md:text-base text-gray-700 leading-snug">${fmt(opt)}</span>
-        </div>
-      </label>`).join('');
-    html+=`
-      <div class="bg-white/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 border-l-4 border-l-primary question-card" data-qindex="${index}">
-        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed">Q${index+1}. ${fmtQuestion(q.q)}</div>
-        <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
-      </div>`;
-  });
-  container.innerHTML=html;
-};
+/* ==================== REACT COMPONENTS ==================== */
 
-window.switchTab=function(tab){
-  document.querySelectorAll('.tab-btn').forEach(btn=>{ btn.classList.remove('bg-primary','text-white'); btn.classList.add('bg-gray-200','text-gray-800'); });
-  document.getElementById('tab-'+tab).classList.remove('bg-gray-200','text-gray-800');
-  document.getElementById('tab-'+tab).classList.add('bg-primary','text-white');
-  document.getElementById('all-questions-container').classList.add('hidden');
-  document.getElementById('subjective-container').classList.add('hidden');
-  document.getElementById('long-container').classList.add('hidden');
-  if(tab==='obj') document.getElementById('all-questions-container').classList.remove('hidden');
-  else if(tab==='desc') document.getElementById('subjective-container').classList.remove('hidden');
-  else document.getElementById('long-container').classList.remove('hidden');
-};
+function App(){
+  const [screen, setScreen] = useState('start'); // start | quiz | admin
+  const [userName, setUserName] = useState('');
+  const [answers, setAnswers] = useState(new Array(questions.length).fill(null));
+  const [clickHistory, setClickHistory] = useState({});
+  const [timeLeft, setTimeLeft] = useState(195*60);
+  const [submitted, setSubmitted] = useState(false);
+  const [tab, setTab] = useState('obj');
+  const [score, setScore] = useState({score:0, correct:0, wrong:0, skipped:0, percentage:0});
+  const [adminData, setAdminData] = useState([]);
+  const [search, setSearch] = useState('');
+  const [modalUser, setModalUser] = useState(null);
+  const [modalFilter, setModalFilter] = useState('all');
+  const [hasNotified50, setHasNotified50] = useState(false);
 
-window.selectOption=function(qi,letter){
-  if(submitted) return;
-  userAnswers[qi]=letter;
-  if(!clickHistory[qi]) clickHistory[qi]=[];
-  const timeSpent=startTime?Math.floor((Date.now()-startTime)/1000):0;
-  clickHistory[qi].push({opt:letter,time:timeSpent});
-  window.updateProgress();
-  const attempted=userAnswers.filter(a=>a!==null).length;
-  if(attempted===50 && !hasNotified50){ hasNotified50=true; alert("⚠️ NOTICE: Bihar Board me sirf 50 MCQ hi attempt karne hain! Aapne abhi tak 50 attempt kar liye hain."); }
-};
+  const startTimeRef = useRef(0);
+  const timerRef = useRef(null);
+  const titleClickRef = useRef({count:0, timer:null});
+  const userMetaRef = useRef({ip:'-', location:'-', ipSource:'-', device:{} });
+  const firebaseRef = useRef(null);
 
-window.updateProgress=function(){ document.getElementById('progress').innerText=`(${userAnswers.filter(a=>a!==null).length}/${TOTAL})`; };
+  /* Load Firebase dynamically */
+  useEffect(()=>{
+    (async ()=>{
+      try {
+        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js");
+        const { getDatabase, ref, push, get, runTransaction } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js");
+        const app = initializeApp(FIREBASE_CONFIG);
+        const db = getDatabase(app);
+        firebaseRef.current = { db, ref, push, get, runTransaction };
+      } catch(e){ console.warn('Firebase init failed:', e); }
+    })();
 
-window.startTimer=function(){
-  const display=document.getElementById('timer-display'); clearInterval(timerInterval);
-  timerInterval=setInterval(()=>{
-    if(timeLeft<=0){ clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true,"Timeout"); return; }
-    timeLeft--; const m=Math.floor(timeLeft/60), s=timeLeft%60;
-    display.innerText=`${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
-  },1000);
-};
+    (async ()=>{
+      const ipData = await getIPAndLocation();
+      const device = await getHardwareDetails();
+      userMetaRef.current = { ip: ipData.ip, location: ipData.location, ipSource: ipData.src, device: {...device, ipOrg: ipData.org} };
+      // log visit
+      if (firebaseRef.current){
+        try {
+          const { db, ref, push, runTransaction } = firebaseRef.current;
+          const counterRef = ref(db, 'global_counter_math5');
+          const res = await runTransaction(counterRef, c => (c||0)+1);
+          if (res.committed){
+            const num = res.snapshot.val();
+            await push(ref(db, 'math_paper5_results'), {
+              name: `User ${num}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,
+              timeTaken:"-", totalClicks:0, ip: ipData.ip, ipSource: ipData.src, location: ipData.location,
+              deviceModel: device.model, deviceDetails: {...device, ipOrg: ipData.org}, behavioralData:{tabSwitches:0,rightClicks:0,copyAttempts:0},
+              timestamp: new Date().toLocaleString(), ts: Date.now(), answers:{}, clickHistory:{}
+            });
+          }
+        } catch(e){ console.warn('Visit log failed', e); }
+      }
+    })();
 
-window.promptSubmit=function(){
-  if(submitted) return;
-  const left=userAnswers.filter(a=>a===null).length;
-  let msg="Are you sure you want to submit your test?";
-  if(left>0) msg=`You left ${left} questions unattempted. Are you sure you want to submit?`;
-  if(confirm(msg)) window.submitQuiz(true,"Manual Submit");
-};
+    const onVis = ()=>{ if (document.hidden) userMetaRef.current.visits = (userMetaRef.current.visits||0)+1; };
+    document.addEventListener('visibilitychange', onVis);
+    return ()=>document.removeEventListener('visibilitychange', onVis);
+  }, []);
 
-window.submitQuiz=function(force,reason="Manual"){
-  if(submitted) return; clearInterval(timerInterval); submitted=true;
-  let score=0,correct=0,wrong=0,skipped=0;
-  questions.forEach((q,i)=>{ const ua=userAnswers[i]; if(ua===null) skipped++; else if(ua===q.a){ score++; correct++; } else wrong++; });
-  const percentage=Math.round((score/TOTAL)*100);
+  /* Title click 4x → admin */
+  const handleTitleClick = ()=>{
+    const t = titleClickRef.current;
+    t.count++;
+    if (t.count === 1) t.timer = setTimeout(()=>{t.count=0;}, 1500);
+    else if (t.count === 4){
+      clearTimeout(t.timer); t.count = 0;
+      setScreen('admin');
+      loadAdminData();
+    }
+  };
 
-  const scoreDisp=document.getElementById('inline-score-display');
-  scoreDisp.classList.remove('hidden');
-  document.getElementById('inline-score').innerText=score;
-  document.getElementById('inline-percentage').innerText=percentage+'%';
-  document.getElementById('inline-correct').innerText=`✅ ${correct}`;
-  document.getElementById('inline-wrong').innerText=`❌ ${wrong}`;
-  document.getElementById('inline-left').innerText=`⚪ ${skipped}`;
+  const loadAdminData = ()=>{
+    if (!firebaseRef.current) return;
+    const { db, ref, get } = firebaseRef.current;
+    get(ref(db, 'math_paper5_results')).then(snapshot=>{
+      if (!snapshot.exists()){ setAdminData([]); return; }
+      const arr = [];
+      snapshot.forEach(c=>{ const val = c.val(); if (val && typeof val==='object'){ val._key = c.key; arr.push(val); } });
+      arr.sort((a,b)=>(b.ts||0)-(a.ts||0));
+      setAdminData(arr);
+    }).catch(e=>console.warn('Load admin data failed', e));
+  };
 
-  questions.forEach((q,index)=>{
-    const card=document.querySelector(`.question-card[data-qindex="${index}"]`); if(!card) return;
-    const labels=card.querySelectorAll('.option-label'); const ua=userAnswers[index];
-    labels.forEach((label,optIdx)=>{
-      const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
-      label.classList.remove('group-hover:border-primary/50','group-hover:bg-blue-50/30');
-      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full'; b.textContent='✓ Correct'; label.appendChild(b); } }
-      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+  /* Timer */
+  useEffect(()=>{
+    if (screen !== 'quiz' || submitted) return;
+    timerRef.current = setInterval(()=>{
+      setTimeLeft(t=>{
+        if (t <= 0){ clearInterval(timerRef.current); return 0; }
+        return t-1;
+      });
+    }, 1000);
+    return ()=>clearInterval(timerRef.current);
+  }, [screen, submitted]);
+
+  /* Auto submit on timeout */
+  useEffect(()=>{
+    if (screen==='quiz' && timeLeft===0 && !submitted){
+      submitQuiz(true, "Timeout");
+    }
+  }, [timeLeft]);
+
+  const startQuiz = ()=>{
+    if (!userName.trim()){ alert("Please enter your name!"); return; }
+    setScreen('quiz');
+    startTimeRef.current = Date.now();
+  };
+
+  const selectOption = (qi, letter)=>{
+    if (submitted) return;
+    setAnswers(prev=>{
+      const copy = [...prev]; copy[qi] = letter; return copy;
     });
-  });
+    setClickHistory(prev=>{
+      const ts = startTimeRef.current ? Math.floor((Date.now()-startTimeRef.current)/1000) : 0;
+      const list = prev[qi] ? [...prev[qi]] : [];
+      list.push({opt: letter, time: ts});
+      return {...prev, [qi]: list};
+    });
+    const attemptedNow = answers.filter(a=>a!==null).length + (answers[qi]===null?1:0);
+    if (attemptedNow === 50 && !hasNotified50){
+      setHasNotified50(true);
+      alert("⚠️ NOTICE: Bihar Board me sirf 50 MCQ hi attempt karne hain!");
+    }
+  };
 
-  const btn=document.getElementById('submit-btn');
-  if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; btn.classList.add('opacity-60','cursor-not-allowed'); }
-  setTimeout(()=>{ scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+  const promptSubmit = ()=>{
+    if (submitted) return;
+    const left = answers.filter(a=>a===null).length;
+    let msg = "Are you sure you want to submit your test?";
+    if (left > 0) msg = `You left ${left} questions unattempted. Are you sure you want to submit?`;
+    if (window.confirm(msg)) submitQuiz(true, "Manual Submit");
+  };
 
-  const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
-  let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
-  const resultsRef=window.firebaseRef(window.firebaseDB,'math_paper5_results');
-  window.firebasePush(resultsRef,{ name:userName,event:"Test Submitted",score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, submitReason:reason, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:userAnswers, clickHistory }).catch(e=>console.error(e));
-  sendTelegramNotification(`📝 <b>Test Submitted (Math Paper 5)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
-};
+  const submitQuiz = (force, reason="Manual")=>{
+    if (submitted) return;
+    clearInterval(timerRef.current);
+    setSubmitted(true);
 
-window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); };
+    let correct=0,wrong=0,skipped=0;
+    questions.forEach((q,i)=>{
+      const ua = answers[i];
+      if (ua===null) skipped++;
+      else if (ua===q.a) correct++;
+      else wrong++;
+    });
+    const percentage = Math.round((correct/questions.length)*100);
+    setScore({score: correct, correct, wrong, skipped, percentage});
 
-window.loadAdminData=function(){
-  const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
-  const dbRef=window.firebaseRef(window.firebaseDB,'math_paper5_results');
-  window.firebaseGet(dbRef).then(snapshot=>{
-    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
-    globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._key=c.key; globalAdminData.push(val); } });
-    globalAdminData.sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdminTable(globalAdminData);
-  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
-};
+    // Save to firebase
+    if (firebaseRef.current){
+      const { db, ref, push } = firebaseRef.current;
+      const secs = Math.floor((Date.now()-startTimeRef.current)/1000);
+      const totalClicks = Object.values(clickHistory).reduce((s,arr)=>s+arr.length,0);
+      const meta = userMetaRef.current;
+      push(ref(db, 'math_paper5_results'), {
+        name: userName, event:"Test Submitted", score: correct, correct, wrong, unattempted: skipped,
+        timeTaken:`${Math.floor(secs/60)}m ${secs%60}s`, totalClicks,
+        ip: meta.ip, ipSource: meta.ipSource, location: meta.location,
+        deviceModel: meta.device.model, deviceDetails: meta.device,
+        behavioralData:{tabSwitches: meta.visits||0, rightClicks:0, copyAttempts:0},
+        submitReason: reason, timestamp: new Date().toLocaleString(), ts: Date.now(),
+        answers, clickHistory
+      }).catch(e=>console.warn('Save failed', e));
+    }
+  };
 
-function renderAdminTable(data){
-  const tb=document.getElementById('admin-table-body'); let html='';
-  data.forEach(d=>{
-    const originalIndex=globalAdminData.indexOf(d);
-    const eventBadge=d.event==='Website Visit'?'<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
-    const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
-    const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
-    const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
-    html+=`<tr class="cursor-pointer hover:bg-blue-50 transition-colors border-b border-gray-100" onclick="openUserModal(${originalIndex})">
-      <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
-      <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
-      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
-      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td><td class="p-3 ${tsColor}">${ts}</td>
-      <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td></tr>`;
-  });
-  tb.innerHTML=html;
+  const resetAll = ()=>{
+    setScreen('start'); setUserName(''); setAnswers(new Array(questions.length).fill(null));
+    setClickHistory({}); setSubmitted(false); setTimeLeft(195*60); setScore({score:0,correct:0,wrong:0,skipped:0,percentage:0});
+    setHasNotified50(false); setTab('obj');
+  };
+
+  /* ============ RENDER ============ */
+  return (
+    <>
+      <Header onTitleClick={handleTitleClick} />
+      {screen === 'start' && <StartScreen userName={userName} setUserName={setUserName} onStart={startQuiz} />}
+      {screen === 'quiz' && (
+        <QuizScreen
+          timeLeft={timeLeft}
+          submitted={submitted}
+          answers={answers}
+          clickHistory={clickHistory}
+          tab={tab}
+          setTab={setTab}
+          onSelect={selectOption}
+          onSubmit={promptSubmit}
+          score={score}
+          userMeta={userMetaRef.current}
+          userName={userName}
+          startTime={startTimeRef.current}
+        />
+      )}
+      {screen === 'admin' && (
+        <AdminScreen
+          data={adminData}
+          search={search}
+          setSearch={setSearch}
+          onReload={loadAdminData}
+          onOpenUser={setModalUser}
+          onExit={resetAll}
+        />
+      )}
+      {modalUser && (
+        <UserModal
+          user={modalUser}
+          filter={modalFilter}
+          setFilter={setModalFilter}
+          onClose={()=>setModalUser(null)}
+        />
+      )}
+    </>
+  );
 }
 
-window.filterAdminData=function(){
-  const q=document.getElementById('admin-search').value.toLowerCase();
-  const f=globalAdminData.filter(d=>(d.name&&d.name.toLowerCase().includes(q))||(d.ip&&d.ip.toLowerCase().includes(q))||(d.deviceModel&&d.deviceModel.toLowerCase().includes(q)));
-  renderAdminTable(f);
-};
+/* ============ HEADER ============ */
+function Header({onTitleClick}){
+  return (
+    <>
+      <div className="sbi-top"><span>🔒 Secure Examination Portal</span><span>Bihar Board • Class 12 • 2027</span></div>
+      <header className="sbi-head">
+        <div className="wrap">
+          <div className="flex items-center gap-3">
+            <div className="sbi-logo"></div>
+            <div>
+              <div className="eyebrow">Studycare</div>
+              <h1 id="main-title" className="cursor-pointer select-none" onClick={onTitleClick}>
+                Mathematics <span>Model Paper 5</span>
+              </h1>
+              <div className="sub">Brilliant Practice Series • 100 MCQs • 195 Minutes</div>
+            </div>
+          </div>
+          <div className="hidden md:flex flex-col items-end gap-1 text-xs font-semibold text-blue-100">
+            <span>📘 Bihar Board Pattern</span><span>🛡️ Forensic Monitored</span>
+          </div>
+        </div>
+      </header>
+    </>
+  );
+}
 
-window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
-
-window.renderUserModal=function(){
-  const user=globalAdminData[currentModalUserIndex]; if(!user) return;
-  const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
-  title.innerText=`Forensics: ${user.name}`;
-  let answersArr=Array.isArray(user.answers)?user.answers:[], clickHist=user.clickHistory||{};
-  let correctList=[],wrongList=[],highConfusionCount=0;
-  for(const [qi,clicks] of Object.entries(clickHist)){ if(!Array.isArray(clicks)||clicks.length===0) continue; if(clicks.length>=4) highConfusionCount++; }
-  let questionsData=[];
-  if(user.event==='Test Submitted'&&answersArr.length){
-    answersArr.forEach((ans,i)=>{ const q=questions[i]; if(!q) return; const qNum=i+1, ch=clickHist[i]||[]; let status='skipped'; if(ans===q.a){ correctList.push(qNum); status='correct'; } else if(ans){ wrongList.push(qNum); status='wrong'; } questionsData.push({q,ans,qNum,status,ch}); });
-  }
-  const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
-  let html=`
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches}</div></div>
-    <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center"><div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div></div>
-    <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div><div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div></div>
-    <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center"><div class="text-xs text-purple-600 font-bold mb-1">High Confusion</div><div class="text-2xl font-black text-purple-700">${highConfusionCount}</div></div>
-  </div>
-  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
-    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
-    <div class="space-y-2 text-sm"><p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p><p><b>Location:</b> ${esc(user.location)}</p><p><b>ISP/Org:</b> ${esc(dd.ipOrg||'-')}</p><p><b>Connection:</b> ${esc(dd.net||'-')}</p></div>
-  </div>
-  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
-    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
-      <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
-      <p><b>Platform:</b> ${esc(dd.platform||'-')}</p><p><b>Screen:</b> ${esc(dd.screen||'-')}</p>
-      <p><b>CPU Cores:</b> ${esc(dd.cores||'-')} | <b>RAM:</b> ${esc(dd.memory||'-')}</p><p><b>Battery:</b> ${esc(dd.battery||'-')}</p>
-      <p><b>Language:</b> ${esc(dd.lang||'-')} | <b>Timezone:</b> ${esc(dd.tz||'-')}</p>
-      <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu||'-')}</span></p>
+/* ============ START ============ */
+function StartScreen({userName, setUserName, onStart}){
+  return (
+    <div className="max-w-3xl mx-auto px-4 my-6">
+      <div className="glass p-6 md:p-8">
+        <div className="rounded-lg p-5 mb-6" style={{background:'#e8f0fb',border:'1px solid #d8e0ee',borderLeft:'4px solid var(--gold)'}}>
+          <div className="flex items-start gap-3">
+            <div className="text-2xl">📝</div>
+            <div>
+              <h4 className="font-bold mb-1" style={{color:'var(--navy)'}}>Instructions for Candidates</h4>
+              <ul className="text-sm space-y-1 text-slate-700 list-disc ml-4">
+                <li>Total Objective Questions: <b>100</b> (Answer any 50) | <b>Time: 3 Hours 15 Mins</b></li>
+                <li>Section-B: Short Answer Questions (Q1–30, 2 marks each, Answer any 15)</li>
+                <li>Section-C: Long Answer Questions (Q31–38, 5 marks each, Answer any 4)</li>
+                <li>No negative marking for wrong answers.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <label className="block text-sm font-bold mb-2" style={{color:'var(--ink)'}}>Your Full Name</label>
+        <input type="text" value={userName} onChange={e=>setUserName(e.target.value)}
+          className="w-full px-4 py-3.5 rounded-lg border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white"
+          placeholder="Enter your name to begin" />
+        <button className="btn-3d w-full text-lg" onClick={onStart}><span className="text-xl">▶</span> Start Test</button>
+        <p className="text-center text-xs text-slate-500 mt-4">Click <b>Studycare</b> title 4× for admin panel</p>
+      </div>
     </div>
-    <div class="mt-4 pt-3 border-t border-gray-200"><p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p><div class="fingerprint-hash">${esc(dd.canvasHash||'Not Collected')}</div><p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p><div class="fingerprint-hash">${esc(dd.audioHash||'Not Collected')}</div></div>
-  </div>`;
+  );
+}
 
-  if(user.event==='Test Submitted'){
-    html+=`<div class="bg-white p-4 rounded-xl border-2 border-primary/30">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
-        <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
-        <div class="flex gap-2 w-full md:w-auto">
-          <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='all'?'bg-primary text-white border-primary':'bg-gray-100 text-gray-700 border-transparent'}">All (${questionsData.length})</button>
-          <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='correct'?'bg-green-500 text-white border-green-500':'bg-green-50 text-green-700 border-transparent'}">Correct (${correctList.length})</button>
-          <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='wrong'?'bg-red-500 text-white border-red-500':'bg-red-50 text-red-700 border-transparent'}">Wrong (${wrongList.length})</button>
+/* ============ QUIZ ============ */
+function QuizScreen({timeLeft, submitted, answers, clickHistory, tab, setTab, onSelect, onSubmit, score, userMeta, userName, startTime}){
+  const done = answers.filter(a=>a!==null).length;
+  const progress = ((done/questions.length)*100).toFixed(1);
+  const mm = String(Math.floor(timeLeft/60)).padStart(2,'0');
+  const ss = String(timeLeft%60).padStart(2,'0');
+  const warn = timeLeft <= 300;
+
+  return (
+    <div id="quiz-screen">
+      <div className="sticky top-0 z-40">
+        <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white font-black shadow-md" style={{background:'linear-gradient(180deg,var(--blue),var(--navy))'}}>M5</div>
+            <div className="min-w-0">
+              <div className="text-xs text-slate-500 font-semibold">Mathematics M-5 <span className="font-black" style={{color:'var(--blue)'}}>({done}/{questions.length})</span></div>
+              <div className="text-sm font-extrabold text-ink truncate">Brilliant Model Paper 5</div>
+            </div>
+          </div>
+          <div className={`timer-pill ${warn?'timer-warn':''}`}>{mm}:{ss}</div>
+        </div>
+        <div className="max-w-5xl mx-auto px-4 pb-2">
+          <div className="progress-bar-outer"><div className="progress-bar-inner" style={{width:`${progress}%`}}></div></div>
+        </div>
+        <div className="max-w-5xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+          <button onClick={()=>setTab('obj')} className={`tab-btn ${tab==='obj'?'active':''}`}>Section A • Objective</button>
+          <button onClick={()=>setTab('desc')} className={`tab-btn ${tab==='desc'?'active':''}`}>Section B • Short</button>
+          <button onClick={()=>setTab('long')} className={`tab-btn ${tab==='long'?'active':''}`}>Section C • Long</button>
         </div>
       </div>
-      <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div></div>`;
-  } else {
-    html+=`<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
-  }
-  body.innerHTML=html;
-  if(user.event==='Test Submitted') renderModalQuestions(questionsData);
-  modal.classList.remove('hidden'); modal.classList.add('flex');
-};
 
-window.setModalFilter=function(f){ currentModalFilter=f; window.renderUserModal(); };
+      {tab==='obj' && (
+        <div className="max-w-5xl mx-auto px-3 md:px-4 mt-4">
+          {questions.map((q,i)=>(
+            <QuestionCard key={i} q={q} index={i} selected={answers[i]} submitted={submitted} onSelect={onSelect} />
+          ))}
+        </div>
+      )}
+      {tab==='desc' && (
+        <div className="max-w-5xl mx-auto px-3 md:px-4 mt-4">
+          {descriptiveQuestions.map((dq,i)=>(
+            <AnswerCard key={i} q={dq.q} a={dq.a} marks={2} />
+          ))}
+        </div>
+      )}
+      {tab==='long' && (
+        <div className="max-w-5xl mx-auto px-3 md:px-4 mt-4">
+          {longAnswerQuestions.map((dq,i)=>(
+            <AnswerCard key={i} q={dq.q} a={dq.a} marks={5} />
+          ))}
+        </div>
+      )}
 
-function renderModalQuestions(allData){
-  const container=document.getElementById('modal-questions-container'); if(!container) return;
-  let filteredData=allData;
-  if(currentModalFilter==='correct') filteredData=allData.filter(d=>d.status==='correct');
-  else if(currentModalFilter==='wrong') filteredData=allData.filter(d=>d.status==='wrong');
-  filteredData.sort((a,b)=>a.qNum-b.qNum);
-  if(filteredData.length===0){ container.innerHTML='<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
-  let html='';
-  filteredData.forEach(d=>{
-    const {q,ans,qNum,status,ch}=d;
-    let statusBadge,rowBg,borderCol;
-    if(status==='correct'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg='bg-green-50/50'; borderCol='border-green-200'; }
-    else if(status==='wrong'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg='bg-red-50/50'; borderCol='border-red-200'; }
-    else { statusBadge=`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg='bg-gray-50'; borderCol='border-gray-200'; }
-    let clickTraceStr='—', timeSpentStr='', isHigh=false;
-    if(ch.length){ isHigh=ch.length>=4; const firstTime=ch[0].time, lastTime=ch[ch.length-1].time; timeSpentStr=`<span class="text-[10px] bg-gray-200 px-1.5 py-0.5 rounded text-gray-600">⏱️ ${lastTime-firstTime}s spent</span>`; clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
-    html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
-      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
-        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${fmt(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
-        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${fmt(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      <div className="text-center mt-10 mb-6 px-4">
+        <button disabled={submitted} className="btn-3d btn-3d-green w-full md:w-auto text-lg md:px-16" onClick={onSubmit}>
+          <span className="text-xl">✅</span> {submitted?'Test Submitted':'Submit Test'}
+        </button>
       </div>
-      <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
-        <div class="text-[11px] text-gray-500 flex flex-wrap items-center gap-1"><b>Click Trace:</b> ${clickTraceStr}</div>
-        ${isHigh?'<span class="px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-[10px] font-bold shadow-sm animate-pulse">⚠️ HIGH GUESS / CONFUSION</span>':''}
-      </div></div>`;
-  });
-  container.innerHTML=html;
+
+      {submitted && (
+        <div className="max-w-5xl mx-auto px-3 md:px-4 mb-10">
+          <div className="card p-6 text-center" style={{borderTop:'4px solid var(--gold)'}}>
+            <div className="pill-heading mb-3">📊 Your Result</div>
+            <div className="flex justify-center flex-wrap gap-8 items-center mt-2">
+              <div><div className="text-5xl font-black" style={{color:'var(--navy)'}}>{score.score}</div><div className="text-xs text-slate-500 font-bold mt-1">SCORE / 100</div></div>
+              <div className="w-px h-14 bg-slate-200 hidden md:block"></div>
+              <div><div className="text-5xl font-black" style={{color:'var(--green)'}}>{score.percentage}%</div><div className="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div></div>
+            </div>
+            <div className="flex justify-center flex-wrap gap-3 mt-5 text-sm font-bold">
+              <span className="px-4 py-2 rounded-lg" style={{background:'#e7f7ee',color:'var(--green)',border:'1px solid #b6e5cb'}}>✅ {score.correct} Correct</span>
+              <span className="px-4 py-2 rounded-lg" style={{background:'#fdecec',color:'var(--red)',border:'1px solid #f5c2c2'}}>❌ {score.wrong} Wrong</span>
+              <span className="px-4 py-2 rounded-lg" style={{background:'#f1f5fb',color:'#64748b',border:'1px solid #dfe7f5'}}>⚪ {score.skipped} Skipped</span>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
-window.closeModal=function(){ const m=document.getElementById('userModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+function QuestionCard({q, index, selected, submitted, onSelect}){
+  return (
+    <div className="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7" data-qindex={index}>
+      <div className="flex items-start mb-4">
+        <span className="qnum-badge">{index+1}</span>
+        <div className="qtext mathq flex-1 min-w-0" dangerouslySetInnerHTML={{__html: fmtQuestion(q.q)}} />
+      </div>
+      <div className="flex flex-col gap-2.5">
+        {q.o.map((opt, i)=>{
+          const letter = LETTERS[i];
+          const isSelected = selected === letter;
+          const isCorrect = letter === q.a;
+          const isWrong = submitted && isSelected && !isCorrect;
+          const showCorrect = submitted && isCorrect;
+          return (
+            <label key={i} className="block relative">
+              <input type="radio" name={`q${index}`} value={letter} className="option-radio"
+                checked={isSelected} disabled={submitted}
+                onChange={()=>onSelect(index, letter)} />
+              <div className={`option-label ${showCorrect?'option-correct':''} ${isWrong?'option-wrong':''}`}>
+                <span className="letter-box">{letter}</span>
+                <span className="text-[15px] leading-relaxed opt-math flex-1 min-w-0" style={{color:'var(--ink)'}} dangerouslySetInnerHTML={{__html: fmt(opt)}} />
+                {showCorrect && <span className="badge-correct ml-auto">✓ Correct</span>}
+                {isWrong && <span className="badge-wrong ml-auto">✗ Your Answer</span>}
+              </div>
+            </label>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
-window.exportToCSV=function(){
-  if(globalAdminData.length===0) return alert("No data to export!");
-  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device\n";
-  globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},"${row.location}",${model}\n`; });
-  const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
-  link.setAttribute("href",encodedUri); link.setAttribute("download","math_paper5_forensics.csv");
-  document.body.appendChild(link); link.click(); document.body.removeChild(link);
-};
+function AnswerCard({q, a, marks}){
+  return (
+    <div className="card p-5 mb-3" style={{borderLeft:'4px solid var(--blue)'}}>
+      <p className="font-bold mb-3 mathq text-[15px]" style={{color:'var(--ink)'}}>
+        <span dangerouslySetInnerHTML={{__html: fmtQuestion(q)}} />
+        <span className="badge-mark">{marks} Marks</span>
+      </p>
+      <div className="text-sm p-4 rounded-lg overflow-x-auto mathq" style={{color:'var(--ink)',background:'#eaf1fb',border:'1px solid #d8e0ee'}}>
+        <b style={{color:'var(--navy)'}}>Answer:</b> <span dangerouslySetInnerHTML={{__html: fmt(a)}} />
+      </div>
+    </div>
+  );
+}
+
+/* ============ ADMIN ============ */
+function AdminScreen({data, search, setSearch, onReload, onOpenUser, onExit}){
+  const filtered = useMemo(()=>{
+    const q = search.toLowerCase();
+    if (!q) return data;
+    return data.filter(d=>
+      (d.name && d.name.toLowerCase().includes(q)) ||
+      (d.ip && d.ip.toLowerCase().includes(q)) ||
+      (d.deviceModel && d.deviceModel.toLowerCase().includes(q))
+    );
+  }, [data, search]);
+
+  const exportCSV = ()=>{
+    if (data.length===0) return alert("No data to export!");
+    let csv = "data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device\n";
+    data.forEach(row=>{
+      const ts = row.behavioralData?row.behavioralData.tabSwitches:0;
+      const model = row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown');
+      csv += `${row.timestamp},${row.event},"${row.name}",${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},"${row.location}",${model}\n`;
+    });
+    const link = document.createElement("a");
+    link.href = encodeURI(csv); link.download = "math_paper5_forensics.csv";
+    document.body.appendChild(link); link.click(); document.body.removeChild(link);
+  };
+
+  return (
+    <div id="admin-screen" className="max-w-7xl mx-auto my-6 p-4 md:p-6">
+      <div className="card p-5 md:p-6 shadow-xl">
+        <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
+          <div>
+            <div className="pill-heading mb-1">🔒 Forensic Admin</div>
+            <h2 className="text-xl md:text-2xl font-extrabold text-ink">Session Analytics</h2>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <input type="text" value={search} onChange={e=>setSearch(e.target.value)}
+              placeholder="Search name, IP, device..." className="px-3 py-2 rounded-lg border border-slate-200 outline-none text-sm w-56 focus:border-primary" />
+            <button className="btn-3d btn-3d-light text-sm py-2 px-4" onClick={onReload}>🔄 Refresh</button>
+            <button className="btn-3d btn-3d-green text-sm py-2 px-4" onClick={exportCSV}>⬇ CSV</button>
+            <button className="btn-3d btn-3d-light text-sm py-2 px-4" onClick={onExit}>Exit</button>
+          </div>
+        </div>
+        <div className="overflow-x-auto rounded-lg border border-slate-200">
+          <table className="w-full text-sm text-left whitespace-nowrap">
+            <thead className="text-white text-xs uppercase tracking-wider" style={{background:'var(--navy)'}}>
+              <tr><th className="p-3">Time</th><th className="p-3">Event</th><th className="p-3">Name</th><th className="p-3">Score</th><th className="p-3">✅</th><th className="p-3">❌</th><th className="p-3">Clicks</th><th className="p-3">Tabs</th><th className="p-3">Device</th></tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {filtered.length===0 ? (
+                <tr><td colSpan="9" className="p-4 text-center text-gray-500">No data found</td></tr>
+              ) : filtered.map((d,i)=>(
+                <tr key={i} className="admin-row border-b border-slate-100" onClick={()=>onOpenUser(d)}>
+                  <td className="p-3 text-xs text-gray-500">{d.timestamp}</td>
+                  <td className="p-3">{d.event==='Website Visit'?<span className="bg-slate-200 text-slate-700 px-2 py-1 rounded text-xs font-bold">Visit</span>:<span className="bg-emerald-100 text-emerald-800 px-2 py-1 rounded text-xs font-bold">Test</span>}</td>
+                  <td className="p-3 font-bold text-gray-800">{d.name}</td>
+                  <td className="p-3 font-bold" style={{color:'var(--blue)'}}>{d.score}</td>
+                  <td className="p-3 font-semibold" style={{color:'var(--green)'}}>{d.correct}</td>
+                  <td className="p-3 font-semibold" style={{color:'var(--red)'}}>{d.wrong}</td>
+                  <td className="p-3 font-bold" style={{color:'var(--blue)'}}>{d.totalClicks||0}</td>
+                  <td className={`p-3 ${((d.behavioralData?.tabSwitches)||0)>3?'text-red-500 font-bold':'text-gray-500'}`}>{d.behavioralData?.tabSwitches||0}</td>
+                  <td className="p-3 text-xs text-gray-500">{d.deviceModel||d.deviceDetails?.model||'Unknown'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============ USER MODAL ============ */
+function UserModal({user, filter, setFilter, onClose}){
+  const answersArr = Array.isArray(user.answers)?user.answers:[];
+  const clickHist = user.clickHistory||{};
+  let highConfusion = 0;
+  Object.values(clickHist).forEach(clicks=>{ if (Array.isArray(clicks) && clicks.length>=4) highConfusion++; });
+
+  const questionsData = useMemo(()=>{
+    if (user.event !== 'Test Submitted' || !answersArr.length) return [];
+    const arr = [];
+    answersArr.forEach((ans,i)=>{
+      const q = questions[i]; if (!q) return;
+      let status='skipped';
+      if (ans===q.a) status='correct';
+      else if (ans) status='wrong';
+      arr.push({q, ans, qNum:i+1, status, ch: clickHist[i]||[]});
+    });
+    return arr;
+  }, [user]);
+
+  let filtered = questionsData;
+  if (filter==='correct') filtered = questionsData.filter(d=>d.status==='correct');
+  if (filter==='wrong') filtered = questionsData.filter(d=>d.status==='wrong');
+  filtered = [...filtered].sort((a,b)=>a.qNum-b.qNum);
+
+  const bd = user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0};
+  const dd = user.deviceDetails||{};
+  const finalModel = user.deviceModel||dd.model||'Unknown Device';
+
+  return (
+    <div className="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-3">
+      <div className="bg-white rounded-xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden">
+        <div className="flex justify-between items-center p-4 border-b bg-slate-50">
+          <h2 className="text-lg font-extrabold truncate" style={{color:'var(--navy)'}}>Forensics: {user.name}</h2>
+          <button onClick={onClose} className="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-red-500 hover:border-red-300 text-2xl leading-none flex items-center justify-center">&times;</button>
+        </div>
+        <div className="modal-scroll p-4 md:p-6 overflow-y-auto space-y-5 text-sm">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="bg-blue-50 p-3 rounded-lg border border-blue-200 text-center"><div className="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div className={`text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}`}>{bd.tabSwitches}</div></div>
+            <div className="bg-orange-50 p-3 rounded-lg border border-orange-200 text-center"><div className="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div className="text-2xl font-black text-orange-700">{bd.rightClicks}</div></div>
+            <div className="bg-red-50 p-3 rounded-lg border border-red-200 text-center"><div className="text-xs text-red-600 font-bold mb-1">Copy Attempts</div><div className="text-2xl font-black text-red-700">{bd.copyAttempts}</div></div>
+            <div className="bg-purple-50 p-3 rounded-lg border border-purple-200 text-center"><div className="text-xs text-purple-600 font-bold mb-1">High Confusion</div><div className="text-2xl font-black text-purple-700">{highConfusion}</div></div>
+          </div>
+
+          <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+            <h4 className="font-bold mb-3 flex items-center gap-2" style={{color:'var(--navy)'}}><span className="text-xl">🌐</span> Network & Location</h4>
+            <div className="space-y-2 text-sm">
+              <p><b>IP:</b> <span className="font-mono bg-gray-200 px-1 rounded">{user.ip}</span> ({user.ipSource||'-'})</p>
+              <p><b>Location:</b> {user.location}</p>
+              <p><b>ISP/Org:</b> {dd.ipOrg||'-'}</p>
+              <p><b>Connection:</b> {dd.net||'-'}</p>
+            </div>
+          </div>
+
+          <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+            <h4 className="font-bold mb-3 flex items-center gap-2" style={{color:'var(--navy)'}}><span className="text-xl">📱</span> Device & Hardware</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+              <p className="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span style={{color:'var(--blue)'}}>{finalModel}</span></p>
+              <p><b>Platform:</b> {dd.platform||'-'}</p><p><b>Screen:</b> {dd.screen||'-'}</p>
+              <p><b>CPU Cores:</b> {dd.cores||'-'} | <b>RAM:</b> {dd.memory||'-'}</p><p><b>Battery:</b> {dd.battery||'-'}</p>
+              <p><b>Language:</b> {dd.lang||'-'} | <b>Timezone:</b> {dd.tz||'-'}</p>
+              <p className="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span className="text-xs">{dd.gpu||'-'}</span></p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-gray-200">
+              <p className="text-xs mb-1 text-gray-500"><b>Canvas Hash:</b></p><div className="fingerprint-hash">{dd.canvasHash||'Not Collected'}</div>
+              <p className="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash:</b></p><div className="fingerprint-hash">{dd.audioHash||'Not Collected'}</div>
+            </div>
+          </div>
+
+          {user.event === 'Test Submitted' ? (
+            <div className="bg-white p-4 rounded-lg border-2" style={{borderColor:'var(--blue)'}}>
+              <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+                <h4 className="font-bold flex items-center gap-2" style={{color:'var(--navy)'}}><span className="text-xl">📝</span> Question-wise Breakdown</h4>
+                <div className="flex gap-2 w-full md:w-auto">
+                  <button onClick={()=>setFilter('all')} className="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold" style={filter==='all'?{background:'var(--navy)',color:'#fff'}:{background:'#f1f5f9',color:'#334155'}}>All ({questionsData.length})</button>
+                  <button onClick={()=>setFilter('correct')} className="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold" style={filter==='correct'?{background:'var(--green)',color:'#fff'}:{background:'#e7f7ee',color:'#0b7a45'}}>Correct ({questionsData.filter(d=>d.status==='correct').length})</button>
+                  <button onClick={()=>setFilter('wrong')} className="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold" style={filter==='wrong'?{background:'var(--red)',color:'#fff'}:{background:'#fdecec',color:'#a31f1f'}}>Wrong ({questionsData.filter(d=>d.status==='wrong').length})</button>
+                </div>
+              </div>
+              <div className="max-h-[500px] overflow-y-auto pr-2 space-y-4">
+                {filtered.length===0 ? (
+                  <p className="text-gray-500 text-center py-4">No questions match this filter.</p>
+                ) : filtered.map(d=>{
+                  const {q,ans,qNum,status,ch} = d;
+                  const isHigh = ch.length>=4;
+                  const timeSpent = ch.length ? ch[ch.length-1].time - ch[0].time : 0;
+                  return (
+                    <div key={qNum} className={`p-4 rounded-lg border-l-4 ${status==='correct'?'border-green-200 bg-green-50/50':status==='wrong'?'border-red-200 bg-red-50/50':'border-gray-200 bg-gray-50'} border border-gray-100 shadow-sm flex flex-col gap-2`}>
+                      <div className="flex justify-between items-start gap-2">
+                        <div className="font-bold text-gray-800 text-sm md:text-base leading-snug mathq">
+                          <span className="qnum-badge">{qNum}</span>
+                          <span dangerouslySetInnerHTML={{__html: fmtQuestion(q.q)}} />
+                        </div>
+                        <div className="flex flex-col items-end gap-1 flex-shrink-0">
+                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${status==='correct'?'bg-green-200 text-green-800':status==='wrong'?'bg-red-200 text-red-800':'bg-gray-200 text-gray-800'}`}>
+                            {status==='correct'?'✅ Correct':status==='wrong'?'❌ Wrong':'Skipped'}
+                          </span>
+                          {ch.length>0 && <span className="text-[10px] bg-gray-200 px-1.5 py-0.5 rounded text-gray-600">⏱️ {timeSpent}s</span>}
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm opt-math">
+                        <div className="text-gray-600">
+                          <b>Your Answer:</b>{' '}
+                          {ans ? <span className={status==='wrong'?'hl-wrong':'hl-correct'}>{ans}) <span dangerouslySetInnerHTML={{__html: fmt(q.o[LETTERS.indexOf(ans)])}} /></span> : <span className="italic text-gray-400">Not Attempted</span>}
+                        </div>
+                        <div className="text-gray-600">
+                          <b>Correct Answer:</b>{' '}
+                          <span className="hl-correct">{q.a}) <span dangerouslySetInnerHTML={{__html: fmt(q.o[LETTERS.indexOf(q.a)])}} /></span>
+                        </div>
+                      </div>
+                      {isHigh && <span className="self-start px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-[10px] font-bold">⚠️ HIGH CONFUSION</span>}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div className="bg-blue-50 p-4 rounded-lg text-sm font-semibold text-center" style={{border:'1px solid #d8e0ee',color:'var(--navy)'}}>
+              User visited but did not submit the test.
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* Mount */
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 </script>
 </body>
 </html>
