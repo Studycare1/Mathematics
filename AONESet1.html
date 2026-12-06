@@ -50,14 +50,10 @@ tailwind.config = {
   .card { background: var(--card); border:1px solid #e3ebff; border-radius:20px; }
 
   #main-title{
-    font-size: 2.4rem;
-    letter-spacing:-.5px;
+    font-size: 2.4rem; letter-spacing:-.5px;
     background: linear-gradient(180deg,#3b82ff 0%, #0b5cff 55%, #0849c7 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 4px 10px rgba(11,92,255,.25));
-    transition: transform .15s ease;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 10px rgba(11,92,255,.25)); transition: transform .15s ease;
   }
   #main-title:hover{ transform: scale(1.02); }
   @media(min-width:768px){ #main-title{ font-size: 3.1rem; } }
@@ -68,8 +64,7 @@ tailwind.config = {
     padding:.95rem 1.4rem; background:linear-gradient(180deg,#3b82ff 0%, #0b5cff 55%, #0849c7 100%);
     box-shadow: 0 1px 0 #0a4bd6, 0 2px 0 #083fb8, 0 3px 0 #06349a, 0 4px 0 #052a7c, 0 10px 20px rgba(11,92,255,.35);
     transform: translateY(0); transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
-    border:1px solid rgba(255,255,255,.25);
-    text-shadow: 0 1px 0 rgba(0,0,0,.18);
+    border:1px solid rgba(255,255,255,.25); text-shadow: 0 1px 0 rgba(0,0,0,.18);
     user-select:none; cursor:pointer;
   }
   .btn-3d:hover{ transform: translateY(-1px); filter:brightness(1.05); }
@@ -91,11 +86,9 @@ tailwind.config = {
 
   .question-card{
     background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
-    border:1px solid #e3ebff;
-    border-radius: 22px;
+    border:1px solid #e3ebff; border-radius: 22px;
     box-shadow: 0 2px 4px rgba(15,23,42,.03), 0 12px 28px rgba(11,92,255,.06);
-    position:relative; overflow:hidden;
-    animation: cardIn .35s ease both;
+    position:relative; overflow:hidden; animation: cardIn .35s ease both;
   }
   .question-card::before{
     content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
@@ -118,8 +111,7 @@ tailwind.config = {
   .option-label{
     position:relative; display:flex; align-items:flex-start; gap:.75rem;
     padding:.9rem 1rem; border-radius:16px; cursor:pointer;
-    border:1.6px solid #e5edff; background:#ffffff;
-    transition: all .16s ease;
+    border:1.6px solid #e5edff; background:#ffffff; transition: all .16s ease;
   }
   .option-label:hover{ border-color:#9db9ff; background:#f6f9ff; transform:translateY(-1px); }
 
@@ -160,12 +152,9 @@ tailwind.config = {
   .badge-wrong{ background: linear-gradient(180deg,#f0546a, #e0344d); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
 
   .timer-pill{
-    background: linear-gradient(180deg,#ffffff,#eef3ff);
-    color:#0b5cff; font-weight:800; font-size:1rem;
-    padding:.45rem 1rem; border-radius:12px;
-    border:1px solid #dbe6ff;
-    font-variant-numeric: tabular-nums;
-    min-width:96px; text-align:center;
+    background: linear-gradient(180deg,#ffffff,#eef3ff); color:#0b5cff; font-weight:800; font-size:1rem;
+    padding:.45rem 1rem; border-radius:12px; border:1px solid #dbe6ff;
+    font-variant-numeric: tabular-nums; min-width:96px; text-align:center;
   }
   .timer-warn{ color:#e0344d; animation: pulse 1.2s infinite; }
   @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.55} }
@@ -200,9 +189,9 @@ tailwind.config = {
     <div>
       <div class="text-[18px] font-black tracking-[4px] text-primary/70 uppercase mb-1">Studycare</div>
       <h1 id="main-title" class="font-extrabold cursor-pointer select-none tracking-tight leading-tight">
-        A One <span style="background:linear-gradient(180deg,#60a5fa,#0b5cff 60%,#0849c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Model Set 1</span>
+        A One <span style="background:linear-gradient(180deg,#60a5fa,#0b5cff 60%,#0849c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Model Paper 1</span>
       </h1>
-      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1">• Mathematics XII • 195 Minutes</p>
+      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1">• 100 MCQs • 195 Minutes</p>
     </div>
     <div class="hidden md:flex items-center gap-2">
       <div class="pill-heading">🔒 Forensic Mode</div>
@@ -223,7 +212,6 @@ tailwind.config = {
             <li>Total Objective Questions: <b>100</b> (Answer any 50) | <b>Time: 3 Hours 15 Mins</b></li>
             <li>Section-B: Short Answer Questions (Q1–30, 2 marks, Answer any 15)</li>
             <li>Section-C: Long Answer Questions (Q31–38, 5 marks, Answer any 4)</li>
-            <li>No negative marking for wrong answers.</li>
           </ul>
         </div>
       </div>
@@ -245,8 +233,8 @@ tailwind.config = {
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 flex items-center justify-center text-white font-black shadow-md">A1</div>
         <div class="min-w-0">
-          <div class="text-xs text-slate-500 font-semibold">Mathematics XII <span id="progress" class="text-primary font-black"></span></div>
-          <div class="text-sm font-extrabold text-ink truncate">A One Model Set 1</div>
+          <div class="text-xs text-slate-500 font-semibold">Mathematics A-One-1 <span id="progress" class="text-primary font-black"></span></div>
+          <div class="text-sm font-extrabold text-ink truncate">A One Model Paper 1</div>
         </div>
       </div>
       <div id="timer-display" class="timer-pill">195:00</div>
@@ -345,154 +333,153 @@ window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = pu
 
 const LETTERS = ['A','B','C','D'];
 
-// ================== A ONE MODEL SET 1 QUESTIONS ==================
-const D=`If R be a relation in any set A such that (x,y) ∈ R, (y,z) ∈ R ⇒ (x,z) ∈ R then the relation R is called | reflexive | symmetric | transitive | equivalence | C
-cos⁻¹x, x ∈ [-1, 1] = | π/2 + sin⁻¹ x | π - sin⁻¹ x | 2π + sin⁻¹ x | π/2 - sin⁻¹ x | D
-tan⁻¹x + tan⁻¹y = | tan⁻¹((x+y)/(1+xy)) | tan⁻¹((x+y)/(1-xy)) | tan⁻¹((1-xy)/(x+y)) | tan⁻¹((x-y)/(1+xy)) | B
+// ================== A ONE MODEL PAPER 1 QUESTIONS ==================
+const D=`If R be a relation in any set A such that (x,y)∈R, (y,z)∈R ⇒ (x,z)∈R, then the relation R is called: | Reflexive | Symmetric | Transitive | Equivalence | C
+cos⁻¹ x, x ∈ [-1, 1], is equal to: | π/2 + sin⁻¹ x | π − sin⁻¹ x | 2π + sin⁻¹ x | π/2 − sin⁻¹ x | D
+tan⁻¹ x + tan⁻¹ y = | tan⁻¹ [(x + y)/(1 + xy)] | tan⁻¹ [(x + y)/(1 − xy)] | tan⁻¹ [(1 − xy)/(x + y)] | tan⁻¹ [(x − y)/(1 + xy)] | B
 |8 9; 2 3| = | 16 | 11 | 6 | 42 | C
-|p q; 4 5| = 0 ⇒ | 4p - 5q = 0 | p/5 + q/4 = 0 | p/4 - q/5 = 0 | p/4 + q/5 = 0 | C
-|8 3 -4; 7 5 6; 15 8 2| = | 126 | 234 | 0 | 55 | C
-If A = [7 5; 1 0] then A' = | [1 0; 0 1] | [3 0; 0 3] | [3 0; 0 2] | [3 3; 3 3] | A
-If [x y; z w] then 3A = | [3x y; 3z w] | [3x 3y; z w] | [3x 3y; 3z w] | [3x 3y; -3z 3w] | C
-Which one of the following is a zero matrix? | [4 0; 0 0] | [0 0; 0 0] | [0 1; 0 0] | [0 -1; 0 0] | B
+|p q; 4 5| = 0 ⇒ | 4p − 5q = 0 | p/5 + q/4 = 0 | p/4 − q/5 = 0 | p/4 + q/5 = 0 | C
+|8 3 −4; 7 5 6; 15 8 2| = | 126 | 234 | 0 | 55 | C
+If A = [1 0; 0 1], then A⁻¹ = | [1 0; 0 1] | [3 0; 0 3] | [3 0; 0 2] | [3 3; 3 3] | A
+If A = [1 0; 0 1], then 3A = | [1 0; 0 1] | [3 0; 0 3] | [3 0; 0 2] | [3 3; 3 3] | B
+Which one of the following is a zero matrix? | [4 0; 0 0] | [0 0; 0 0] | [0 1; 0 0] | [0 −1; 0 0] | B
 d/dx (5x²) = | 5x | 5x³/3 | 10x | 5 | C
-5[x 2; 3 5] + 3[1 -3; 2 y] = [23 1; 21 52] ⇒ (x, y) = | (4, 6) | (5, 9) | (4, 9) | (9, 4) | C
-d/dx (sin 3x / 3) = | 3 cos 3x | cos 3x | (cos 3x)/9 | -cos 3x | B
+5[x 2; 3 5] + 3[1 −3; 2 y] = [23 1; 21 52], then (x, y) = | (4, 6) | (5, 9) | (4, 9) | (9, 4) | A
+d/dx (sin 3x/3) = | 3 cos 3x | cos 3x | cos 3x/9 | −cos 3x | B
 d/dx (e²ˣ) = | e²ˣ | e²ˣ/2 | 2e²ˣ | 3e²ˣ | C
-d/dx (cos 2x) = | sin 2x | 2 sin 2x | -2 sin 2x | -2 cos 2x | C
-d/dx (cos x + eˣ) = | cos x - eˣ | -sin x - eˣ | -sin x + eˣ | sin x + eˣ | C
-d/dx (log 2x) = | 1/(2x) | 1/x | 2/x | 2x | B
-The slope of the normal to the curve y = 2x² + 3 sin x at x = 0 is | 3 | -1/3 | 1/3 | -3 | B
-d/dx (a²ˣ), a > 0 = | 2a²ˣ | 2a²ˣ log a | a²ˣ log a | a²ˣ / log a | B
-x = a cos θ, y = a sin θ ⇒ dy/dx = | sec 2θ | -cot θ | -tan θ | cot²θ | B
+d/dx (cos 2x) = | sin 2x | 2 sin 2x | −2 sin 2x | −2 cos 2x | C
+d/dx (cos x + eˣ) = | cos x − eˣ | −sin x − eˣ | −sin x + eˣ | sin x + eˣ | C
+d/dx (log 2x) = | 1/2x | 1/x | 2/x | 2x | B
+The slope of the normal to the curve y = 2x² + 3 sin x at x = 0 is: | 3 | −1/3 | 1/3 | −3 | B
+d/dx (a²ˣ), a > 0 = | 2a²ˣ | 2a²ˣ log a | a²ˣ log a | a²ˣ/log a | B
+x = a cos θ, y = a sin θ ⇒ dy/dx = | sec 2θ | −cot θ | −tan θ | cot² θ | B
 d²/dx² (x²⁰) = | 20x¹⁹ | 20x¹⁸ | 380x¹⁸ | x¹⁸ | C
-The slope of the tangent to the curve y = x³ - 2x at x = 2 is | 9 | 10 | 11 | None of these | B
-For all real values of x, the minimum value of (1 - x + x²)/(1 + x + x²) is | 1 | 0 | 1/3 | None of these | C
-The normal of the curve x² = 4y at point (2, 1) is | x + y = 3 | x - y = 3 | x + y = 1 | None of these | A
-3 ∫ x² dx = | x³/3 + C | x³ + C | x² + C | 6x + C | B
-4 ∫ sin 4x dx = | K - cos 4x | K - (cos 4x)/4 | K + (cos 4x)/4 | K + cos 4x | A
-∫ cos 7x dx = | K - sin 7x | K - 7 sin 7x | K + (sin 7x)/7 | K + sin 7x | C
-∫ eˣ dx = | eˣ + K | eˣ⁺¹/(x+1) + K | log |x| + K | 2e²ˣ + K | A
-∫ (x² - 5x + 6)/(x - 2) dx = | x³/3 - (5/2)x² + 6x + K | x²/2 - 3x + K | x²/2 + 3x + K | x³/4 - 6x² + K | B
-∫ sec x dx = | log |tan x| + K | log |sec x| + K | log |sec x + tan x| + K | log |cot x| + K | C
-∫ cos² x dx = | (cos³ x)/3 + K | x/2 + (1/4) sin 2x + K | x + sin 2x + K | x/2 - (1/4) sin 2x + K | B
-∫ dx/(a² - x²) = | (1/2a) log |a² - x²| + K | (1/2a) log |a² + x²| + K | (1/2a) log |(a+x)/(a-x)| + K | (1/2a) log |(a-x)/(a+x)| + K | C
-∫(2 to 3) x² dx = | 19 | 19/2 | 19/3 | 19/6 | C
-∫ (sin²x - cos²x)/(sin²x cos²x) dx = | tan x + cot x + K | tan x + cosec x + K | -tan x + cot x + K | tan x + sec x + K | A
-∫(-π/2 to π/2) sin⁵ x dx = | 0 | 1 | 1/4 | 3/4 | A
-∫(0 to 1) (tan⁻¹x + cot⁻¹x) dx = | π/2 | 0 | -1 | π/4 | A
-The degree of the differential equation d³y/dx² + 2(d²y/dx³)² - dy/dx + y = 0 is | 1 | 2 | 3 | 0 | B
-The order of the differential equation d²y/dx² + y(dy/dx)³ + y = 0 is | 1 | 2 | 3 | 0 | B
-The solution of the differential equation dy/dx = (1+y²)/(1+x²) is | sin⁻¹ y = sin⁻¹ x + K | cos⁻¹ y = cos⁻¹ x + K | tan⁻¹ y = tan⁻¹ x + K | None of these | C
-The integrating factor of the differential equation dy/dx - y = cos x is | e^(cos x) | e^(-cos x) | e^(-x) | e^x | D
-The solution of the differential equation x(dy/dx) - y = x³, x > 0 is | y = x³ + K | y = x³ + Kx | y = 3x² + K | None of these | B
-|j| = | 0 | 1 | 2 | 3 | B
-|i + j + k| = | 1 | 3 | 2 | √3 | D
-i . j = | 0 | 1 | 2 | K | A
-Which one of the following is true? | a × a = 0 | j × j = i | a × b = b × a | i × k = j | A
-The direction cosines of the y-axis are | 0, 0, 0 | 1, 0, 0 | 0, 1, 0 | 0, 0, 1 | C
-If the direction cosines of two straight lines be l₁, m₁, n₁ and l₂, m₂, n₂ and the lines be mutually perpendicular, then | l₁/l₂ = m₁/m₂ = n₁/n₂ | l₁/l₂ + m₁/m₂ + n₁/n₂ = 0 | l₁l₂ + m₁m₂ + n₁n₂ = 0 | l₁²l₂² + m₁²m₂² + n₁²n₂² = 0 | C
-If the direction ratios of a straight line are -18, 12, -4 then its direction cosines are | -9/11, 6/11, -1/11 | 9/11, -6/11, 2/11 | -9/11, -6/11, -2/11 | None of these | A
+The slope of the tangent to the curve y = x³ − 2x at x = 2 is: | 9 | 10 | 11 | None of these | B
+For all real values of x, the minimum value of (1 − x + x²)/(1 + x + x²) is: | 1 | 0 | 1/3 | None of these | C
+The normal of the curve x² = 4y at point (2, 1) is: | x + y = 3 | x − y = 3 | x + y = 1 | None of these | A
+3∫x² dx = | x³/3 + C | x³ + C | x² + C | 6x + C | B
+4∫sin 4x dx = | K − cos 4x | K − cos 4x/4 | K + cos 4x/4 | K + cos 4x | A
+∫cos 7x dx = | K − sin 7x | K − 7 sin 7x | K + sin 7x/7 | K + sin 7x | C
+∫eˣ dx = | eˣ + K | eˣ⁺¹/(x + 1) + K | log |x| + K | 2e²ˣ + K | A
+∫[(x² − 5x + 6)/(x − 2)] dx = | x³/3 − 5x²/2 + 6x + K | x²/2 − 3x + K | x²/2 + 3x + K | x³/4 − 6x² + K | B
+∫sec x dx = | log |tan x| + K | log |sec x| + K | log |sec x + tan x| + K | log |cot x| + K | C
+∫cos² x dx = | cos³ x/3 + K | x/2 + sin 2x/4 + K | x + sin 2x + K | x/2 − sin 2x/4 + K | B
+∫ dx/(a² − x²) = | 1/2a log |a² − x²| + K | 1/2a log |a² + x²| + K | 1/2a log |(a + x)/(a − x)| + K | 1/2a log |(a − x)/(a + x)| + K | C
+∫₂³ x² dx = | 19 | 19/2 | 19/3 | 19/6 | C
+∫[(sin²x − cos²x)/(sin²x cos²x)] dx = | tan x + cot x + K | tan x + cosec x + K | −tan x + cot x + K | tan x + sec x + K | A
+∫₋π/₂^π/₂ sin⁵x dx = | 0 | 1 | 1/4 | 3/4 | A
+∫₀¹ (tan⁻¹x + cot⁻¹x) dx = | π/2 | 0 | −1 | π/4 | A
+The degree of the differential equation: d³y/dx³ + 2(d²y/dx²)² − dy/dx + y = 0 is: | 1 | 2 | 3 | 0 | B
+The order of the differential equation: d²y/dx² + y(dy/dx)³ + ... = 0 is: | 1 | 2 | 3 | 0 | B
+The solution of the differential equation dy/dx = (1 + y²)/(1 + x²) is: | sin⁻¹ y = sin⁻¹ x + K | cos⁻¹ y = cos⁻¹ x + K | tan⁻¹ y = tan⁻¹ x + K | None of these | C
+The integrating factor of the differential equation dy/dx + y = cos x is: | eᶜᵒˢ ˣ | e⁻ᶜᵒˢ ˣ | eˣ | e⁻ˣ | C
+The solution of the differential equation x(dy/dx) − 3y = x⁴, x > 0, is: | y = x³ + K | y = x³ + Kx³ | y = 3x² + K | None of these | A
+|j⃗| = | 0 | 1 | 2 | 3 | B
+|i⃗ + j⃗ + k⃗| = | 1 | 3 | 2 | √3 | D
+i⃗ · j⃗ = | 0 | 1 | 2 | k⃗ | A
+Which one of the following is true? | a⃗ × a⃗ = 0 | j⃗ × j⃗ = i⃗ | a⃗ × b⃗ = b⃗ × a⃗ | i⃗ × k⃗ = j⃗ | A
+The direction cosines of the y-axis are: | 0, 0, 0 | 1, 0, 0 | 0, 1, 0 | 0, 0, 1 | C
+If the direction cosines of two straight lines are l₁, m₁, n₁ and l₂, m₂, n₂ and the lines are mutually perpendicular, then: | l₁/l₂ = m₁/m₂ = n₁/n₂ | l₁ + m₁ + n₁ = 0 | l₁l₂ + m₁m₂ + n₁n₂ = 0 | l₁²l₂² + m₁²m₂² + n₁²n₂² = 0 | C
+If the direction ratios of a straight line are −18, 12, −4, then its direction cosines are: | −9/11, 6/11, −2/11 | 9/11, −6/11, 2/11 | −9/11, −6/11, −2/11 | None of these | A
 Which of the following is an objective function? | x ≥ 0 | y ≥ 0 | z = x + y | All of the above | C
 Which of the following is not a constraint? | x ≥ 0, y ≥ 0 | 2x + 3y ≤ 5 | z = 7x + 3y | All of the above | C
-Substituting to constraints x + y ≥ 5, x ≥ 0, y ≥ 0, the maximum value of z = 2x + 3y is | 10 | 15 | 20 | None of these | B
-Which of the following is true? [P(F) ≠ 0] | P(E/F) = P(E∪F)/P(E) | P(E/F) = P(E∩F)/P(F) | P(E/F) = P(E).P(F) | P(E/F) = P(E) + P(F) | B
-A coin is tossed 10 times. The probability of exactly six heads is | 101/512 | 103/512 | 105/512 | 109/512 | C
-Let a be a binary operation on N such that a * b = a³ + b² ∀ a,b ∈ N then 2 * 3 equals | 35 | 53 | 46 | none of these | D
-a₁ . (a₂ × a₃) = | a | 3a | |a|³ | 0 | D
-[j k i] = | 0 | 1 | -1 | 2 | B
-(j × k) × i = | 0 | 1 | -1 | -2 | A
-* is a binary operation on N defined as a * b = a² + b². Which of the following is true? | * is both associative and commutative | * is commutative but not associative | * is associative but not commutative | * is neither commutative nor associative | B
-The acute angle between the planes 2x - y + z + 8 = 0 and x + y + 2z - 14 = 0 is | 30° | 45° | 60° | 90° | C
-Two cards are drawn at random from a deck of cards. If X be the number of aces obtained then the value of E(X) is | 37/221 | 5/13 | 1/13 | 2/13 | D
-Let X = {1, 2, 3} then the number of equivalence relations containing (1, 2) and (2, 1) is | 1 | 2 | 3 | None of these | B
-If the function f : N → N defined as f(x) = 4x + 3, then f⁻¹(x) = | 4x - 3 | (4x - 3)/2 | (x + 3)/2 | (x - 3)/4 | D
-The set natural numbers defined as the relation less than is | only reflexive | only symmetric | equivalence | only transitive | D
-The operation * defined as a * b such that a² + b² then (1 * 2) * 5 is | 3125 | 625 | 125 | 50 | B
-If the function f : R → R defined as f(x) = (3 - x³)^(1/3) then fof(x) is | x¹³ | x³ | (3 - x³) | x | D
-sin⁻¹(sin(2π/3)) = | 2π/3 | π/6 | 4π/3 | π/3 | D
-tan⁻¹√3 - cot⁻¹(-√3) = | π | 0 | 2√3 | -π/2 | D
-cos⁻¹(cos(7π/6)) is equal to | 7π/6 | 5π/6 | π/3 | π/6 | B
-∫ (sec²x / cosec²x) dx = | tan x + x + c | tan x - x + c | tan x - x + c | -tan x - x + c | B
-∫ cos 2x / (sin x + cos x)² dx = | 1/(sin x + cos x) + c | log(sin x + cos x) + c | log|sin x - cos x| + c | 1/(sin x + cos x)² + c | A
-If x = (1 - t²)/(1 + t²) and y = 2t/(1 + t²) then dy/dx = | -y/x | y/x | -x/y | x/y | A
-A matrix A = [aᵢⱼ]ₙₓₙ is symmetric if | aᵢⱼ = 0 | aᵢⱼ = -aⱼᵢ | aᵢⱼ = aⱼᵢ | aᵢⱼ = 1 | C
-If √x + √y = 5 then dy/dx = ? at (4, 9) | 2/3 | 3/2 | -3/2 | -2/3 | C
-∫ tan²(x/2) dx = | tan(x/2) - x + c | tan(x/2) + x + c | 2tan(x/2) + x + c | 2tan(x/2) - x + c | D
-∫(0 to π/2) √cos x / (√sin x + √cos x) dx = | π/4 | -π/4 | 0 | π/2 | A
-Let A be a square matrix of order 3 × 3 then |kA| is equal to | k|A| | k²|A| | k³|A| | 3k|A| | C
-If A = [aᵢⱼ] and cofactor of aᵢⱼ is Aᵢⱼ then which of following is the value of Δ? | a₁₁A₃₁ + a₁₂A₃₂ + a₁₃A₃₃ | a₁₁A₁₁ + a₁₂A₂₁ + a₁₃A₃₁ | a₂₁A₁₁ + a₂₂A₂₂ + a₂₃A₁₃ | a₁₁A₁₁ + a₂₁A₂₁ + a₃₁A₃₁ | D
-If f(x) = x, if x is an integer; 0, if x is not integer. Then the value of the function at x = 2 is | Continuous | Discontinuous | Well defined | None of these | A
-If y = log(log x) then the value of dy/dx is | x log x | 1/(x log x) | 1/log x | 1/x | B
-If y = sec(tan⁻¹ x) then dy/dx is equal to | x/√(1+x²) | -x/√(1+x²) | x/√(1-x²) | None of these | C
-If f(x) = sin(x²) then df/dx is equal to | 2x sin x² | 2x cos x² | 2 cos x | 2x sin x | B
-The rate of change of the area of the circle with respect to r = 7 cm is | 42 cm²/cm | 44 cm²/cm | 28 cm²/cm | 22 cm²/cm | B
-The function f(x) = x³ - 6x² + 12x - 18 is | Strictly decreases for each x ∈ R | Strictly increasing ∀ x ∈ R | Increasing in ]-∞, 0[ and decreasing in [0, ∞[ | None of these | B
-The total revenue in Rupees received from the sale of x units of a product is given by R(x) = 3x² + 36x + 5. The marginal revenue, when x = 15 is | Rs. 116 | Rs. 96 | Rs. 90 | Rs. 126 | D
-What is the slope of the tangent to the curve y = x³ - x + 1 at the point whose x-coordinate is 2? | 11 | 21 | 31 | 41 | A
-∫ (10x⁹ + 10ˣ logₑ 10) / (x¹⁰ + 10ˣ) dx is equal to | 10ˣ - x¹⁰ + C | 10ˣ + x¹⁰ + C | (10ˣ - x¹⁰)⁻¹ + C | log(10ˣ + x¹⁰) + C | D
-∫ x dx / ((x-1)(x-2)) is equal to | log |(x-1)²/(x-2)| + C | log |(x-2)²/(x-1)| + C | log |(x-1)/(x-2)|² + C | log (x-1)(x-2) + C | B
-The value of ∫(0 to π/2) log((4 + 3 sin x)/(4 + 3 cos x)) dx is | 2 | 3/4 | 0 | -2 | C
-If f(a + b - x) = f(x) then ∫(a to b) x f(x) dx is equal to | (a+b)/2 ∫(a to b) f(b-x) dx | (a+b)/2 ∫(a to b) f(b+x) dx | (b-a)/2 ∫(a to b) f(x) dx | (a+b)/2 ∫(a to b) f(x) dx | D
-Area lying in the first quadrant and bounded by the circle x² + y² = 4 and the lines x = 0 and x = 2 is | π | π/2 | π/3 | π/4 | A
-The value of ∫ (sin²x - cos²x)/(sin²x cos²x) dx is equal to | tan x + cot x + C | tan x + cosec x + C | -tan x + cot x + C | tan x + sec x + C | A
-The value of ∫(0 to π/2) cos 2x dx is | 0 | 1 | 2 | 3 | A
-The degree of differential equation (d²y/dx²)³ + (dy/dx)² + sin(dy/dx) + 1 = 0 is | 3 | 2 | 1 | None of these | D
-The degree and order of differential equation (d²y/dx²)² = (y + dy/dx)^(1/2) is | 4, 2 | 2, 4 | 3, 4 | 4, 3 | A
-The general solution of diff. eqn. (y dx - x dy)/y = 0 is | xy = c | x = cy² | y = cx | y = cx² | C
-The number of arbitrary constant in the solution of differential equation of fourth order is | 0 | 2 | 3 | 4 | D
-The general solution of diff. eqn. dy/dx = e^(x+y) is | eˣ + eʸ = c | eˣ + e⁻ʸ = c | eˣ + eʸ = c | eˣ + eʸ = c | A
-Let the vectors a and b be such that |a| = 3 and |b| = √2/3, then a × b is a unit vector if the angle between a and b is | π/6 | π/4 | π/3 | π/2 | B
-If a = 2i - 5j + k and b = i + 2j - k then | a . b = 0 | a . b ≠ 0 | a . b = -9 | a + b | C
-a₁i + n₁j + n₁k is equal to | 0 | 1 | -1 | None of these | B
-The dr's of any line is 2, -1, -2 then dc's is | 2/3, -1/3, -2/3 | 1/3, 2/3, -2/3 | 2/3, 1/3, -2/3 | 1/3, 2/3, 2/3 | A`;
+Subject to constraints x + y ≤ 5, x ≥ 0, y ≥ 0, the maximum value of Z = 2x + 3y is: | 10 | 15 | 20 | None of these | B
+Which of the following is true? If P(F) ≠ 0: | P(E/F) = P(E ∪ F)/P(F) | P(E/F) = P(E ∩ F)/P(F) | P(E/F) = P(E) × P(F) | P(E/F) = P(E) + P(F) | B
+A coin is tossed 10 times. The probability of exactly six heads is: | 101/512 | 103/512 | 105/512 | 109/512 | C
+Let * be a binary operation on N such that a * b = a³ + b³, ∀ a, b ∈ N. Then 2 * 3 equals: | 35 | 53 | 46 | None of these | A
+a⃗ · (a⃗ × a⃗) = | a⃗ | 3a⃗ | |a⃗|³ | 0 | D
+[j⃗ k⃗ i⃗] = | 0 | 0⃗ | 1 | −1 | C
+(j⃗ × k⃗) × i⃗ = | 0⃗ | 1 | −1 | −2 | A
+0 is a binary operation on N defined as a 0 b = a² + b². Which of the following is true? | 0 is both associative and commutative. | 0 is commutative but not associative. | 0 is associative but not commutative. | 0 is neither commutative nor associative. | B
+The acute angle between the planes 2x − y + z + 8 = 0 and x + y + 2z − 14 = 0 is: | 30° | 45° | 60° | 90° | C
+Two cards are drawn at random from a deck of cards. If X is the number of aces obtained, then the value of E(X) is: | 37/221 | 5/13 | 1/13 | 2/13 | D
+Let X = {1, 2, 3}. Then the number of equivalence relations containing (1, 2) and (2, 1) is: | 1 | 2 | 3 | None of these | B
+If the function f : N → N is defined as f(x) = 4x + 3, then f⁻¹(x) = | 4x − 3 | (4x − 3)/2 | (x + 3)/2 | (x − 3)/4 | D
+The set of natural numbers defined as the relation less than is: | Only reflexive | Only symmetric | Equivalence | Only transitive | D
+The operation * defined as a * b = a² + b². Then (1 * 2) * 5 is: | 3125 | 625 | 125 | 50 | A
+If the function f : R → R is defined as f(x) = (3 − x³)^(1/3), then f∘f(x) is: | x^(1/3) | x³ | (3 − x³) | x | D
+sin⁻¹(sin 2π/3) = | 2π/3 | π/6 | 4π/3 | π/3 | D
+tan⁻¹√3 − cot⁻¹(−√3) = | π | 0 | 2√3 | −π/2 | D
+cos⁻¹(cos 7π/6) is equal to: | 7π/6 | 5π/6 | π/3 | π/6 | B
+∫ sec²x/cosec²x dx = | x + tan x + C | tan x + x + C | tan x − x + C | −tan x − x + C | C
+∫ [cos 2x/(sin x + cos x)²] dx = | 1/(sin x + cos x) + C | log(sin x + cos x) + C | log|sin x − cos x| + C | 1/(sin x + cos x)² + C | B
+If x = (1 − t²)/(1 + t²) and y = 2t/(1 + t²), then dy/dx = | −y/x | y/x | −x/y | x/y | A
+A matrix A = [aᵢⱼ]ₙₓₙ is symmetric if: | aᵢⱼ = 0 | aᵢⱼ = −aⱼᵢ | aᵢⱼ = aⱼᵢ | aᵢⱼ = 1 | C
+If √x + √y = 5, then dy/dx at (4, 9) is: | 2/3 | 3/2 | −3/2 | −3/3 | C
+∫ tan²(x/2) dx = | tan(x/2) − x + C | tan(x/2) + x + C | 2tan(x/2) + x + C | 2tan(x/2) − x + C | D
+∫₀^π/² [√cos x/(√sin x + √cos x)] dx = | π/4 | −π/4 | 0 | π/2 | A
+Let A be a square matrix of order 3 × 3, then |KA| is equal to: | K|A| | K²|A| | K³|A| | 3K|A| | C
+If A = [aᵢⱼ] and cofactor of aᵢⱼ is Aᵢⱼ, then which of the following is the value of Δ? | a₁₁A₁₁ + a₁₂A₁₂ + a₁₃A₁₃ | a₁₁A₂₁ + a₁₂A₂₂ + a₁₃A₂₃ | a₂₁A₁₁ + a₂₂A₁₂ + a₂₃A₁₃ | a₁₁A₁₁ + a₂₁A₂₁ + a₃₁A₃₁ | D
+If f(x) = {x, if x is an integer; 0, if x is not an integer}, then the value of the function at x = 2 is: | Continuous | Discontinuous | Well defined | None of these | A
+If y = log(log x), then the value of dy/dx is: | x log x | 1/(x log x) | 1/log x | 1/x | B
+If y = sec(tan⁻¹x), then dy/dx is equal to: | x/√(1 + x²) | −x/√(1 + x²) | x/√(1 − x²) | None of these | A
+If f(x) = sin(x²), then df/dx is equal to: | 2x sin x² | 2x cos x² | 2 cos x | 2x sin x | B
+The rate of change of the area of the circle with respect to r = 7 cm is: | 42 cm²/cm | 44 cm²/cm | 28 cm²/cm | 22 cm²/cm | B
+The function f(x) = x³ − 6x² + 12x − 18 is: | Strictly decreases for each x ∈ R | Strictly increasing ∀ x ∈ R | Increasing in ]−∞, 0[ and decreasing in [0, ∞[ | None of these | B
+The total revenue in Rupees received from the sale of x units of a product is given by R(x) = 3x² + 36x + 5. The marginal revenue, when x = 15, is: | Rs. 116 | Rs. 96 | Rs. 90 | Rs. 126 | D
+What is the slope of the tangent to the curve y = x³ − x + 1 at the point whose x-coordinate is 2? | 11 | 21 | 31 | 41 | A
+∫ [(10x⁹ + 10ˣ logₑ10)/(x¹⁰ + 10ˣ)] dx is equal to: | 10ˣ − x¹⁰ + C | 10ˣ + x¹⁰ + C | (10ˣ − x¹⁰)⁻¹ + C | log(10ˣ + x¹⁰) + C | D
+∫ [x dx/((x − 1)(x − 2))] is equal to: | log |(x − 1)²/(x − 2)| + C | log |(x − 2)²/(x − 1)| + C | log |(x − 1)/(x − 2)| + C | log |(x − 1)(x − 2)| + C | B
+The value of ∫₀^π/² log[(4 + 3 sin x)/(4 + 3 cos x)] dx is: | 2 | 3/4 | 0 | −2 | C
+If f(a + b − x) = f(x), then ∫ₐᵇ x f(x) dx is equal to: | (a + b)/2 ∫ₐᵇ f(b − x) dx | (a + b)/2 ∫ₐᵇ f(b + x) dx | (b − a)/2 ∫ₐᵇ f(x) dx | (a + b)/2 ∫ₐᵇ f(x) dx | D
+Area lying in the first quadrant and bounded by the circle x² + y² = 4 and the coordinate axes is: | π | π/2 | π/3 | π/4 | A
+The value of ∫ [(sin²x − cos²x)/(sin²x cos²x)] dx is equal to: | tan x + cot x + C | tan x + cosec x + C | −tan x + cot x + C | tan x + sec x + C | A
+The value of ∫₀^π/² cos 2x dx is: | 0 | 1 | 2 | 3 | A
+The degree of differential equation: (d²y/dx²)³ + (dy/dx)² + sin(dy/dx) + 1 = 0 is: | 3 | 2 | 1 | None of these | D
+The degree and order of differential equation: [(d²y/dx²)² − (y + dy/dx)^(1/2)] = 0 | 4, 2 | 2, 4 | 3, 4 | 4, 3 | A
+The general solution of differential equation: (y dx − x dy)/y = 0 is: | xy = c | x = cy² | y = cx | y = cx² | C
+The number of arbitrary constants in the solution of differential equation of fourth order is: | 0 | 2 | 3 | 4 | D
+The general solution of differential equation dy/dx = e^(x + y) is: | eˣ + eʸ = c | eˣ + e⁻ʸ = c | e⁻ˣ + eʸ = c | eˣ + eʸ = c | C
+Let the vectors a⃗ and b⃗ be such that |a⃗| = 3 and |b⃗| = √2/3, then a⃗ × b⃗ is a unit vector if the angle between a⃗ and b⃗ is: | π/6 | π/4 | π/3 | π/2 | B
+If a⃗ = 2i⃗ − 5j⃗ + k⃗ and b⃗ = i⃗ + 2j⃗ − k⃗, then: | a⃗ · b⃗ = 0 | a⃗ · b⃗ ≠ 0 | a⃗ · b⃗ = −9 | a⃗ + b⃗ | B
+n⁰ + n⁰ is equal to: | 0 | 1 | −1 | None of these | D
+The direction cosines of any line are: | 2/3, 1/3, −2/3 | −1/3, 2/3, −2/3 | 2/3, −2/3, 1/3 | 1/3, 2/3, −2/3 | C`;
+
 const questions = D.split('\n').map(r=>{const a=r.split('|');return {q:a[0],o:[a[1],a[2],a[3],a[4]],a:a[5].trim()};});
 
-// ================== SECTION-B: SHORT ANSWER QUESTIONS ==================
 const shortAnswerData = [
-  ["Q.1. Let * be a binary operation on N, N being set of natural numbers defined by a * b = a^b for all a, b ∈ N. Show that * is neither commutative nor associative.", "Ans. 2 * 3 = 2³ = 8 and 3 * 2 = 3² = 9. Since 8 ≠ 9, * is not commutative.<br>2 * (2 * 3) = 2 * 8 = 2⁸ = 256. (2 * 2) * 3 = 4 * 3 = 4³ = 64. Since 256 ≠ 64, * is not associative."],
-  ["Q.2. Examine whether the function f: R → R is one-one (injective) if f(x) = x³, x ∈ R.", "Ans. Let x₁, x₂ ∈ R such that f(x₁) = f(x₂).<br>⇒ x₁³ = x₂³ ⇒ x₁³ - x₂³ = 0<br>⇒ (x₁ - x₂)(x₁² + x₁x₂ + x₂²) = 0<br>Since x₁² + x₁x₂ + x₂² ≠ 0, we get x₁ - x₂ = 0 ⇒ x₁ = x₂.<br>Hence, f is one-one."],
-  ["Q.3. Prove that tan[1/2 sin⁻¹(2x/(1+x²)) + 1/2 cos⁻¹((1-x²)/(1+x²))] = 2x/(1-x²)", "Ans. Let x = tan θ. Then sin⁻¹(2x/(1+x²)) = 2θ and cos⁻¹((1-x²)/(1+x²)) = 2θ.<br>L.H.S. = tan[1/2(2θ) + 1/2(2θ)] = tan(2θ) = 2tan θ/(1 - tan² θ) = 2x/(1 - x²). Proved."],
-  ["Q.4. Prove that sin⁻¹(3/5) - cos⁻¹(12/13) = sin⁻¹(16/65)", "Ans. L.H.S. = sin⁻¹(3/5) - sin⁻¹(5/13).<br>Using formula: sin⁻¹A - sin⁻¹B = sin⁻¹(A√(1-B²) - B√(1-A²))<br>= sin⁻¹[(3/5)(12/13) - (5/13)(4/5)] = sin⁻¹(36/65 - 20/65) = sin⁻¹(16/65). Proved."],
-  ["Q.5. Find the values of x and y when |2 3; y x| = 4 and |x y; 2 1| = 7/2.", "Ans. From first: 2x - 3y = 4.<br>From second: x - 2y = 7/2 ⇒ 2x - 4y = 7.<br>Subtracting: (2x - 3y) - (2x - 4y) = 4 - 7 ⇒ y = -3.<br>Substituting: 2x - 3(-3) = 4 ⇒ 2x = -5 ⇒ x = -5/2."],
-  ["Q.6. Prove that |x+a b c; a x+b c; a b x+c| = x²(a+b+c)", "Ans. Apply C1 → C1 + C2 + C3, then take (x+a+b+c) common from C1. Apply R2 → R2 - R1, R3 → R3 - R1, expand to get x²(a+b+c)."],
-  ["Q.7. If f(x) = |cos x -sin x 0; sin x cos x 0; 0 0 1|, then prove that f(x+y) = f(x).f(y)", "Ans. Matrix represents rotation. By matrix multiplication, f(x)f(y) results in the matrix with cos(x+y) and sin(x+y), which equals f(x+y)."],
-  ["Q.8. Find the value of x, such that [1 0 2; 0 2 1; 2 0 3] [x; 4; 1] = [x -5 -1] = 0", "Ans. Expanding the matrix multiplication gives x + 2 = x, 8 + 1 = 9. Comparing with RHS, we solve the corresponding equations for x. (Detailed expansion required for exact x)."],
-  ["Q.9. Find dy/dx, when x = y log(xy)", "Ans. x = y(log x + log y). Differentiating: 1 = y'(log x + log y) + y(1/x + y'/y). 1 - y/x = y'(log(xy) + 1). dy/dx = (x - y) / [x(log(xy) + 1)]."],
-  ["Q.10. If y = tan⁻¹(cos x / (1 + sin x)), then find dy/dx.", "Ans. cos x / (1 + sin x) = tan(π/4 - x/2). So y = π/4 - x/2. dy/dx = -1/2."],
-  ["Q.11. If y = √(x + √(x + √(x + ... ∞))), then find dy/dx.", "Ans. y = √(x+y) ⇒ y² = x + y. Differentiating: 2y(dy/dx) = 1 + dy/dx ⇒ dy/dx = 1/(2y - 1)."],
-  ["Q.12. Integrate : ∫ sec^n θ . tan θ dθ", "Ans. Let sec θ = t ⇒ sec θ tan θ dθ = dt. ∫ t^(n-1) dt = t^n / n + C = sec^n θ / n + C."],
-  ["Q.13. Prove that ∫(0 to 2π) |cos x| dx = 4", "Ans. Due to symmetry, ∫(0 to 2π) |cos x| dx = 4 ∫(0 to π/2) cos x dx = 4[sin x]₀^(π/2) = 4(1) = 4."],
-  ["Q.14. Evaluate: lim(n→∞) Σ(r=1 to n) (n+r)/(n²+r²)", "Ans. Convert to integral: lim Σ (1/n)(1 + r/n)/(1 + (r/n)²) = ∫(0 to 1) (1+x)/(1+x²) dx. = ∫ 1/(1+x²) dx + 1/2 ∫ 2x/(1+x²) dx = [tan⁻¹x]₀¹ + 1/2[log(1+x²)]₀¹ = π/4 + 1/2 log 2."],
-  ["Q.15. Solve : (x² - y²) dy/dx = 2xy", "Ans. Put y = vx. dy/dx = v + x(dv/dx). (1-v²)/(2v) dv = dx/x. Integrate to get log(y/(x²+y²)) = c."],
-  ["Q.16. Solve : x cos x dy/dx + y(x sin x + cos x) = 1", "Ans. Divide by x cos x: dy/dx + y(tan x + 1/x) = 1/(x cos x). I.F. = x sec x. Solution: y . x sec x = ∫ sec²x dx = tan x + C."],
-  ["Q.17. Prove by vector method, that the angle inscribed in a semi-circle is a right angle.", "Ans. Let O be center, A, B endpoints of diameter, P on circle. OA = -OB. PA = OA - OP, PB = OB - OP. PA.PB = (OA-OP).(-OA-OP) = |OP|² - |OA|² = 0. Hence PA ⊥ PB."],
-  ["Q.18. If a, b, c are three vectors and a + b + c = 0 prove that a × b = b × c = c × a", "Ans. a = -(b+c) ⇒ a × b = -(b+c) × b = -(b×b + c×b) = -c×b = b×c. Similarly, b = -(c+a) ⇒ b×c = c×a."],
-  ["Q.19. Find the value of P, if (2i + 6j + 27k) × (i + 3j + Pk) = 0", "Ans. Cross product is zero if vectors are parallel. So, coefficients are proportional: 2/1 = 6/3 = 27/P. This gives 2 = 27/P ⇒ P = 27/2."],
-  ["Q.20. Prove by direction numbers, that the point (1, -1, 3), (2, -4, 5) and (5, -13, 11) are in a straight line.", "Ans. Direction ratios of AB = (1, -3, 2). Direction ratios of BC = (3, -9, 6) = 3(1, -3, 2). Since AB and BC are proportional, points are collinear."],
-  ["Q.21. Find the distance of the point (4, -5, 6) from the plane r.(4i - 4j + 7k) = -6.", "Ans. Plane equation: 4x - 4y + 7k = -6. Distance = |4(4) - 4(-5) + 7(6) + 6| / √(4² + (-4)² + 7²) = |16 + 20 + 42 + 6| / √(16+16+49) = 84/9 = 28/3."],
-  ["Q.22. If A and B are two independent events then prove that P(A ∪ B) = 1 - P(A').P(B').", "Ans. P(A ∪ B) = P(A) + P(B) - P(A)P(B). L.H.S. = 1 - P(A').P(B') = 1 - (1-P(A))(1-P(B)) = 1 - (1 - P(A) - P(B) + P(A)P(B)) = P(A) + P(B) - P(A)P(B). Proved."],
-  ["Q.23. Odds are 8:5 against a man, who is 55 years old, living till he is 75 and 4:3 against his wife who is now 48, living till she is 68. Find the probability that the couple will be alive 20 years hence.", "Ans. P(man alive) = 5/13. P(wife alive) = 3/7. Since independent, P(both alive) = (5/13) × (3/7) = 15/91."],
-  ["Q.24. If tan⁻¹x + tan⁻¹y + tan⁻¹z = π/2, then prove that xy + yz + zx = 1", "Ans. tan⁻¹x + tan⁻¹y = π/2 - tan⁻¹z = cot⁻¹z. Taking tan both sides: (x+y)/(1-xy) = 1/z ⇒ z(x+y) = 1 - xy ⇒ xy + yz + zx = 1. Proved."],
-  ["Q.25. Integrate : ∫ tan⁻¹ x dx", "Ans. Using integration by parts: u = tan⁻¹x, dv = dx. = x tan⁻¹x - ∫ x/(1+x²) dx = x tan⁻¹x - 1/2 log(1+x²) + C."],
-  ["Q.26. Find integrating factor of differential equation x(dy/dx) + y = x³.", "Ans. Standard form: dy/dx + y/x = x². I.F. = e^(∫1/x dx) = e^(log x) = x."],
-  ["Q.27. Two dice are thrown. Find the probability that the number appeared has a sum 8 if it is known that the second dice always exhibits 4?", "Ans. Given second die = 4. For sum = 8, first die must be 4. Sample space for first die is {1,2,3,4,5,6}. P = 1/6."],
-  ["Q.28. Evaluate lim(n→∞) Σ(r=1 to n) r²/n³", "Ans. lim (1/n) Σ(r/n)² = ∫(0 to 1) x² dx = [x³/3]₀¹ = 1/3."],
-  ["Q.29. Find the area between the x-axis and the curve y = sin x, from x = 0 to x = π.", "Ans. Area = ∫(0 to π) sin x dx = [-cos x]₀^π = -cos π + cos 0 = 1 + 1 = 2 sq units."],
-  ["Q.30. Solve : tan y dx + tan x dy = 0.", "Ans. dy/tan y + dx/tan x = 0 ⇒ cot y dy + cot x dx = 0. Integrating: log|sin y| + log|sin x| = log C ⇒ sin x sin y = C."]
+  ["Q.1. Let * be a binary operation on N, N being set of natural number defined by a * b = a^b for all a, b ∈ N.", "Ans. Given binary operation is a * b = a^b. Let 2, 3 ∈ N. So, 2 * 3 = 2³ = 8 and 3 * 2 = 3² = 9. ∴ 2 * 3 ≠ 3 * 2. So, '*' is not commutative on N. Also, 2 * (2 * 3) = 2 * 2³ = 2 * 8 = 2⁸ = 256 and (2 * 2) * 3 = 2² * 3 = 4 * 3 = 4³ = 64. So, 2 * (2 * 3) ≠ (2 * 2) * 3. So, '*' is not associative on 'N'."],
+  ["Q.2. Examine whether the function f: R → R is one-one (injective) if f(x) = x³, x ∈ R.", "Ans. A function f: R → R is given f(x) = x³, x ∈ R. Test for function to be one-one. Let x₁ ∈ R, x₂ ∈ R ⇒ f(x₁) = x₁³ and f(x₂) = x₂³. If f(x₁) = f(x₂) ⇒ x₁³ = x₂³ ⇒ x₁³ - x₂³ = 0 ⇒ (x₁ - x₂)(x₁² + x₁x₂ + x₂²) = 0 ∴ x₁ - x₂ = 0 but x₁² + x₁x₂ + x₂² ≠ 0. Thus x₁ = x₂. Hence function will be one-one."],
+  ["Q.3. Prove that tan[1/2 sin⁻¹(2x/(1+x²)) + 1/2 cos⁻¹((1-x²)/(1+x²))] = 2x/(1-x²)", "Ans. L.H.S. = tan[1/2 sin⁻¹(2x/(1+x²)) + 1/2 cos⁻¹((1-x²)/(1+x²))] = tan[1/2 × 2 tan⁻¹ x + 1/2 × 2 tan⁻¹ x] = tan[tan⁻¹ x + tan⁻¹ x] = tan[2 tan⁻¹ x] = tan[tan⁻¹(2x/(1-x²))] = 2x/(1-x²) = R.H.S. Proved."],
+  ["Q.4. Prove that sin⁻¹(3/5) - cos⁻¹(12/13) = sin⁻¹(16/65)", "Ans. L.H.S. = sin⁻¹(3/5) - cos⁻¹(12/13) = sin⁻¹(3/5) - sin⁻¹(5/13) = sin⁻¹[ (3/5)√(1 - (5/13)²) - (5/13)√(1 - (3/5)²) ] = sin⁻¹[ (3/5)(12/13) - (5/13)(4/5) ] = sin⁻¹[ 36/65 - 20/65 ] = sin⁻¹(16/65) = R.H.S. Proved."],
+  ["Q.5. Find the values of x and y when |2 3; y x| = 4 and |x y; 2 1| = 7/2.", "Ans. |2 3; y x| = 4 ⇒ 2x - 3y = 4. |x y; 2 1| = 7/2 ⇒ x - 2y = 7/2 ⇒ 2x - 4y = 7. Solving: (2x - 3y) - (2x - 4y) = 4 - 7 ⇒ y = -3. Then 2x - 3(-3) = 4 ⇒ 2x = -5 ⇒ x = -5/2. So x = -5/2, y = -3."],
+  ["Q.6. Prove that |x+a b c; a x+b c; a b x+c| = x²(a+b+c)", "Ans. Let Δ = |x+a b c; a x+b c; a b x+c|. Apply R1 → R1 - R2, then R2 → R2 - R3, simplify and expand to get x²(a+b+c)."],
+  ["Q.7. If f(x) = |cos x -sin x 0; sin x cos x 0; 0 0 1|, then prove that f(x+y) = f(x).f(y)", "Ans. Expand the determinant to get f(x) = cos²x + sin²x = 1. Similarly, f(y) = 1 and f(x+y) = 1. Hence f(x+y) = f(x).f(y) = 1."],
+  ["Q.8. Find the value of x, such that [1 0 2; 0 2 1; 2 0 3] [x; 4; 1] [x -5 -1] = 0", "Ans. Simplify the matrix multiplication and solve the resulting quadratic for x."],
+  ["Q.9. Find dy/dx, when x = y log(xy)", "Ans. x = y(log x + log y). Differentiate both sides w.r.t. x and solve for dy/dx."],
+  ["Q.10. If y = tan⁻¹(cos x / (1 + sin x)), then find dy/dx.", "Ans. y = tan⁻¹( (cos x)/(1+sin x) ). Use half-angle identities: cos x = cos²(x/2) - sin²(x/2) and 1 + sin x = (sin(x/2) + cos(x/2))². Simplifying, y = π/4 - x/2. Therefore, dy/dx = -1/2."],
+  ["Q.11. If y = √(x + √(x + √(x + ... ∞))), then find dy/dx.", "Ans. y = √(x + y) ⇒ y² = x + y. Differentiate: 2y dy/dx = 1 + dy/dx ⇒ dy/dx = 1/(2y - 1)."],
+  ["Q.12. Integrate: ∫ secⁿ θ . tan θ dθ", "Ans. Let sec θ = t ⇒ sec θ tan θ dθ = dt. Then ∫ tⁿ⁻¹ dt = tⁿ/n + C = secⁿθ/n + C."],
+  ["Q.13. Prove that ∫(0 to 2π) |cos x| dx = 4", "Ans. ∫(0 to 2π) |cos x| dx = 4 ∫(0 to π/2) cos x dx = 4[sin x]₀^(π/2) = 4(1-0) = 4."],
+  ["Q.14. Evaluate: lim (n→∞) Σ(r=1 to n) (n+r)/(n²+r²)", "Ans. Convert to Riemann sum: lim (n→∞) (1/n) Σ (1 + r/n)/(1 + (r/n)²) = ∫(0 to 1) (1+x)/(1+x²) dx = [tan⁻¹x + (1/2)log(1+x²)]₀¹ = π/4 + (1/2)log 2."],
+  ["Q.15. Solve: (x² - y²) dy/dx = 2xy", "Ans. Put y = vx, solve homogeneous differential equation to get x² + y² = Cy."],
+  ["Q.16. Solve: x cos x dy/dx + y(x sin x + cos x) = 1.", "Ans. Divide by x cos x: dy/dx + y(tan x + 1/x) = sec x / x. This is linear D.E. I.F. = x sec x. Multiply and solve."],
+  ["Q.17. Prove by vector method, that the angle inscribed in a semi-circle is a right angle.", "Ans. Let O be the center, A and B ends of diameter, P any point. Use (PA).(PB) = 0 to show angle is 90°."],
+  ["Q.18. If a, b, c are three vectors and a + b + c = 0 prove that a × b = b × c = c × a", "Ans. a = -(b+c) ⇒ a × b = -(b+c)×b = -(b×b + c×b) = -c×b = b×c. Similarly, b = -(c+a) ⇒ b×c = c×a."],
+  ["Q.19. Find the value of P, if (2i + 6j + 27k) × (i + 3j + Pk) = 0", "Ans. For parallel vectors, cross product is 0. 2/1 = 6/3 = 27/P ⇒ 2 = 27/P ⇒ P = 27/2."],
+  ["Q.20. Prove by direction numbers, that the point (1, -1, 3), (2, -4, 5) and (5, -13, 11) are in a straight line.", "Ans. Find DRs of AB and BC. Show they are proportional, e.g., 1/3 = -3/-9 = 2/6. Hence collinear."],
+  ["Q.21. Find the distance of the point (4, -5, 6) from the plane r.(4i - 4j + 7k) = -6.", "Ans. Distance = |4(4) + (-5)(-4) + 6(7) + 6| / √(16 + 16 + 49) = |16 + 20 + 42 + 6| / √81 = 84/9 = 28/3."],
+  ["Q.22. If A and B are two independent events then prove that P(A ∪ B) = 1 - P(A').P(B').", "Ans. P(A ∪ B) = P(A) + P(B) - P(A)P(B) = 1 - P(A') + 1 - P(B') - (1 - P(A'))(1 - P(B')) = ... = 1 - P(A')P(B')."],
+  ["Q.23. Odds are 8:5 against a man, who is 55 years old, living till he is 75 and 4:3 against his wife who is now 48, living till she is 68. Find the probability that the couple will be alive 20 years hence.", "Ans. P(man alive) = 5/13, P(woman alive) = 3/7. Since independent, P(both alive) = (5/13) × (3/7) = 15/91."],
+  ["Q.24. If tan⁻¹ x + tan⁻¹ y + tan⁻¹ z = π/2, then prove that xy + yz + zx = 1", "Ans. tan⁻¹ x + tan⁻¹ y = π/2 - tan⁻¹ z. Take tan on both sides: (x+y)/(1-xy) = cot(tan⁻¹ z) = 1/z ⇒ z(x+y) = 1 - xy ⇒ xy + yz + zx = 1."],
+  ["Q.25. Integrate: ∫ tan⁻¹ x dx", "Ans. Using integration by parts with u = tan⁻¹ x, dv = dx: = x tan⁻¹x - ∫ x/(1+x²) dx = x tan⁻¹x - (1/2)log(1+x²) + C."],
+  ["Q.26. Find integrating factor of differential equation x dy/dx + y = x³.", "Ans. Divide by x: dy/dx + y/x = x². I.F. = e^(∫(1/x)dx) = e^(log x) = x."],
+  ["Q.27. Two dice are thrown. Find the probability that the number appeared has a sum 8 if it is known that the second dice always exhibits 4?", "Ans. Given second die is 4. Sum 8 requires first die = 4. Probability = 1/6."],
+  ["Q.28. Evaluate: lim (n→∞) Σ(r=1 to n) r²/n³", "Ans. = lim (n→∞) (1/n³) Σ r² = lim (1/n³) [n(n+1)(2n+1)/6] = 2/6 = 1/3."],
+  ["Q.29. Find the area between the x-axis and the curve y = sin x, from x = 0 to x = π.", "Ans. Area = ∫(0 to π) sin x dx = [-cos x]₀^π = 2 sq units."],
+  ["Q.30. Solve: tan y dx + tan x dy = 0.", "Ans. tan y dx = -tan x dy ⇒ dx/tan x = -dy/tan y ⇒ cot x dx = -cot y dy. Integrate: log|sin x| = -log|sin y| + log C ⇒ sin x . sin y = C."]
 ];
 const descriptiveQuestions = shortAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
 
-// ================== SECTION-C: LONG ANSWER QUESTIONS ==================
 const longAnswerData = [
-  ["Q.31. Find the maximum and minimum values of x³ - 2x² + x + 6.", "Ans. f'(x) = 3x² - 4x + 1 = (3x-1)(x-1). Critical points: x = 1/3, 1. f''(x) = 6x - 4. At x=1/3, f'' = -2 < 0 (Max), f(1/3) = 166/27. At x=1, f'' = 2 > 0 (Min), f(1) = 6."],
-  ["Q.32. If x^m . y^n = (x + y)^(m+n) then prove that dy/dx = y/x.", "Ans. Taking log: m log x + n log y = (m+n) log(x+y). Differentiating: m/x + (n/y)(dy/dx) = (m+n)/(x+y) (1 + dy/dx). Rearranging and solving gives dy/dx = y/x."],
-  ["Q.33. Prove that ∫(0 to π/2) log(tan θ + cot θ) dθ = π log 2.", "Ans. tan θ + cot θ = 1/(sin θ cos θ) = 2/sin 2θ. Integral = ∫ log 2 dθ - ∫ log(sin 2θ) dθ. ∫(0 to π/2) log(sin 2θ) dθ = (1/2) ∫(0 to π) log(sin x) dx = (1/2)(-π/2 log 2) = -π/4 log 2. So, I = (π/2)log 2 - (-π/4 log 2) = (3π/4) log 2. (Note: The question might have a typo, standard result for (sin+cos) gives π log 2)."],
-  ["Q.34. Find the area of the smaller portion of the circle x² + y² = 4 cut off by the line x + y = 2.", "Ans. Intersection points: (2, 0) and (0, 2). Area = ∫(0 to 2) √(4-x²) dx - ∫(0 to 2) (2-x) dx. First integral is area of quarter circle = π. Second is 2. Area = π - 2."],
-  ["Q.35. Prove by vector method, that in any Δ ABC, a/sin A = b/sin B = c/sin C.", "Ans. Area of Δ = 1/2 bc sin A = 1/2 ca sin B = 1/2 ab sin C. Divide all by abc: sin A/a = sin B/b = sin C/c. Hence a/sin A = b/sin B = c/sin C."],
-  ["Q.36. Evaluate : ∫ x eˣ / (x+1)² dx", "Ans. Rewrite x/(x+1)² = (x+1-1)/(x+1)² = 1/(x+1) - 1/(x+1)². Integral = ∫ eˣ [1/(x+1) - 1/(x+1)²] dx. Using ∫ eˣ[f(x) + f'(x)] dx = eˣ f(x) + C, where f(x) = 1/(x+1), we get eˣ/(x+1) + C."],
-  ["Q.37. Show that the line joining the points (4, 7, 8), (2, 3, 4) is parallel to the line joining the points (2, 4, 10), (-2, -4, 2).", "Ans. DRs of first line = (2-4, 3-7, 4-8) = (-2, -4, -4) or (1, 2, 2). DRs of second line = (-2-2, -4-4, 2-10) = (-4, -8, -8) or (1, 2, 2). Since DRs are proportional, lines are parallel."],
-  ["Q.38. Maximize : Z = 7x + 3y Subject to x + 2y ≥ 3, x + y ≤ 4, x ≥ 0, y ≥ 0", "Ans. Corner points: A(3, 0) Z=21; B(4, 0) Z=28; C(5/2, 3/2) Z=22; D(0, 3/2) Z=4.5. Maximum value is 28 at (4, 0)."]
+  ["Q.31. Find the maximum and minimum values of x³ - 2x² + x + 6.", "Ans. f'(x) = 3x² - 4x + 1 = (3x - 1)(x - 1). Critical points: x = 1, 1/3. f''(x) = 6x - 4. At x = 1, f''(1) = 2 > 0 (Min), f(1) = 6. At x = 1/3, f''(1/3) = -2 < 0 (Max), f(1/3) = 160/27."],
+  ["Q.32. If xᵐ . yⁿ = (x+y)ᵐ⁺ⁿ then prove that dy/dx = y/x.", "Ans. Take log: m log x + n log y = (m+n) log(x+y). Differentiate and simplify to get dy/dx = y/x."],
+  ["Q.33. Prove that ∫(0 to π/2) log(tan θ + cot θ) dθ = π log 2", "Ans. tan θ + cot θ = 1/(sin θ cos θ) = 2/sin 2θ. Integral becomes ∫ log 2 - ∫ log(sin 2θ) = (π/2)log 2 - (-(π/2)log 2) = π log 2."],
+  ["Q.34. Find the area of the smaller portion of the circle x² + y² = 4 cut off by the line x + y = 2.", "Ans. Area = ∫(0 to 2) (√(4 - x²) - (2 - x)) dx = π/2 - 2 sq units."],
+  ["Q.35. Prove by vector method, that in any Δ ABC, a/sin A = b/sin B = c/sin C", "Ans. Area of triangle = 1/2 bc sin A = 1/2 ca sin B = 1/2 ab sin C. Divide each by abc to get sin A/a = sin B/b = sin C/c."],
+  ["Q.36. Evaluate: ∫ x eˣ / (x+1)² dx", "Ans. = ∫ eˣ [ (x+1 - 1)/(x+1)² ] dx = ∫ eˣ [ 1/(x+1) - 1/(x+1)² ] dx = eˣ / (x+1) + C."],
+  ["Q.37. Show that the line joining the points (4, 7, 8), (2, 3, 4) is parallel to the line joining the points (2, 4, 10), (-2, -4, 2).", "Ans. DRs of first line: -2, -4, -4 or 1, 2, 2. DRs of second line: -4, -8, -8 or 1, 2, 2. Since proportional, lines are parallel."],
+  ["Q.38. Maximize: Z = 7x + 3y Subject to x + 2y ≥ 3, x + y ≤ 4, x ≥ 0, y ≥ 0", "Ans. Corner points: A(3, 0) Z=21; B(4, 0) Z=28; C(1, 3) Z=16; D(0, 3/2) Z=9/2. Maximum is 28 at (4, 0)."]
 ];
 const longAnswerQuestions = longAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
 
@@ -881,4 +868,4 @@ window.exportToCSV=function(){
 };
 </script>
 </body>
-</html>
+        </html>
