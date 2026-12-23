@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare · Mathematics XII Forensic Quiz 2027</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Poppins', 'sans-serif'] },
+        colors: {
+          primary: '#0ea5e9',
+          primaryDark: '#0284c7',
+          correct: '#10b981',
+          wrong: '#ef4444',
+          unattempted: '#94a3b8'
+        }
+      }
+    }
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { background: radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.15), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.15), transparent 40%), linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); min-height: 100vh; }
+  .dark body { background: radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.3), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.2), transparent 40%), linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+  .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.8); }
+  .dark .glass { background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(255,255,255,0.1); }
+  .option-radio { display: none; }
+  .option-radio:checked + .option-label { background-color: #e0f2fe; border-color: #0ea5e9; font-weight: 600; transform: scale(0.99); }
+  .dark .option-radio:checked + .option-label { background-color: #0c4a6e; border-color: #0ea5e9; }
+  .option-radio:checked + .option-label .letter-box { background-color: #0ea5e9; color: white; border-color: #0ea5e9; }
+  @keyframes popIn { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+  .hl { background: #fef08a; color: #854d0e; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+  .hl-correct { background: #d1fae5; color: #065f46; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+  .hl-wrong { background: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+  .dark .hl-correct { background: #064e3b; color: #d1fae5; }
+  .dark .hl-wrong { background: #7f1d1d; color: #fee2e2; }
+  .fingerprint-hash { font-family: monospace; font-size: 10px; background: #e2e8f0; padding: 2px 4px; border-radius: 4px; word-break: break-all; }
+  .dark .fingerprint-hash { background: #334155; }
+  .option-correct { background-color: #d1fae5 !important; border-color: #10b981 !important; }
+  .dark .option-correct { background-color: #064e3b !important; border-color: #10b981 !important; }
+  .option-wrong { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+  .dark .option-wrong { background-color: #7f1d1d !important; border-color: #ef4444 !important; }
+  .option-correct .letter-box { background-color: #10b981 !important; color: white !important; border-color: #10b981 !important; }
+  .option-wrong .letter-box { background-color: #ef4444 !important; color: white !important; border-color: #ef4444 !important; }
+  .review-question { animation: popIn 0.3s ease-out; }
+</style>
+</head>
+<body class="text-gray-800 dark:text-gray-200 pb-20 font-sans antialiased transition-colors duration-300">
+
+<!-- Header -->
+<div class="text-center pt-6 pb-2 relative">
+  <button onclick="toggleDarkMode()" class="absolute right-4 top-6 text-2xl hover:scale-110 transition-transform">🌓</button>
+  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary cursor-pointer inline-block select-none drop-shadow-md">Studycare</h1>
+  <p class="text-lg font-semibold text-gray-700 dark:text-gray-300">Mathematics : XII (BSEB Model Paper - 2027)</p>
+</div>
+
+<!-- START SCREEN -->
+<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
+  <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-xl mb-6 border border-blue-200 dark:border-blue-800">
+    <h4 class="text-blue-700 dark:text-blue-400 font-bold mb-2">📝 Instructions for Candidates:</h4>
+    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700 dark:text-gray-300">
+      <li>Total Objective Questions: 100 (Answer any 50) | <b>Time: 50 Minutes</b></li>
+      <li>Section-B: 30 Short Answer (any 15) + 8 Long Answer (any 4)</li>
+      <li>No negative marking for wrong answers.</li>
+    </ul>
+  </div>
+  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 dark:bg-gray-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 transition-all text-lg" placeholder="Enter Your Name">
+  <div class="text-center">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all active:scale-95 text-lg" onclick="startQuiz()">Start Test</button>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
+    <h3 class="text-sm md:text-lg font-semibold">Mathematics Paper 2027 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
+    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">50:00</div>
+  </div>
+  
+  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
+    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
+    <button onclick="switchTab('short')" id="tab-short" class="tab-btn bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Short)</button>
+    <button onclick="switchTab('long')" id="tab-long" class="tab-btn bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Long)</button>
+  </div>
+
+  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
+  
+  <div id="short-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="short-ans-container" class="space-y-4"></div>
+  </div>
+  <div id="long-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="long-ans-container" class="space-y-4"></div>
+  </div>
+
+  <!-- SCORE DISPLAY -->
+  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-4">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center">
+      <h3 class="text-lg font-bold text-gray-800 dark:text-gray-200 mb-2">📊 Your Result</h3>
+      <div class="flex justify-center flex-wrap gap-6 items-center">
+        <div>
+          <div class="text-4xl font-black text-primary" id="inline-score">0</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 font-semibold">Score / 100</div>
+        </div>
+        <div class="w-px h-12 bg-gray-300 dark:bg-gray-600 hidden md:block"></div>
+        <div>
+          <div class="text-4xl font-black text-green-600 dark:text-green-400" id="inline-percentage">0%</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 font-semibold">Percentage</div>
+        </div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
+        <span class="text-correct bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
+        <span class="text-wrong bg-red-50 dark:bg-red-900/30 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
+        <span class="text-unattempted bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center my-8">
+    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div class="glass hidden max-w-4xl mx-auto my-6 p-6 rounded-2xl shadow-xl" id="result-screen">
+  <h2 class="text-2xl font-bold text-center mb-4 text-gray-800 dark:text-gray-100">Test Result</h2>
+  <div class="text-center bg-white/70 dark:bg-gray-800/70 p-6 rounded-xl shadow-sm mb-6 border border-white dark:border-gray-700">
+    <h3 id="final-score" class="text-4xl font-bold text-primary mb-1">0</h3>
+    <p class="text-gray-600 dark:text-gray-400 mb-4">Total Objective Score (Out of 50)</p>
+    <div class="flex justify-center flex-wrap gap-4 font-bold text-sm md:text-base">
+      <span class="text-correct bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded-md" id="stat-correct">✅ Correct: 0</span>
+      <span class="text-wrong bg-red-50 dark:bg-red-900/30 px-3 py-1 rounded-md" id="stat-wrong">❌ Wrong: 0</span>
+      <span class="text-unattempted bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-md" id="stat-e">⚪ Left: 0</span>
+    </div>
+    <p id="time-taken-display" class="mt-4 text-sm font-semibold text-gray-500 dark:text-gray-400"></p>
+  </div>
+  <h3 class="text-lg font-bold mb-3 text-center">Objective Review</h3>
+  <div id="review-container" class="max-h-[500px] overflow-y-auto pr-2 space-y-3"></div>
+  <div class="text-center mt-6">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all" onclick="location.reload()">Take Test Again</button>
+  </div>
+</div>
+
+<!-- ADMIN SCREEN -->
+<div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel (Forensic Mode)</h2>
+  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
+    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name, IP, Device..." class="px-3 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600 outline-none text-sm w-64">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">Refresh</button>
+    <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="exportToCSV()">Export CSV</button>
+    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="location.reload()">Exit</button>
+  </div>
+  <div class="overflow-x-auto rounded-xl shadow-inner bg-white dark:bg-gray-800">
+    <table class="w-full text-sm text-left whitespace-nowrap">
+      <thead class="bg-primary text-white">
+        <tr>
+          <th class="p-3">Date & Time</th>
+          <th class="p-3">Event</th>
+          <th class="p-3">Name</th>
+          <th class="p-3">Score</th>
+          <th class="p-3">Right</th>
+          <th class="p-3">Wrong</th>
+          <th class="p-3">Clicks</th>
+          <th class="p-3">Tab Switches</th>
+          <th class="p-3">Device Model</th>
+        </tr>
+      </thead>
+      <tbody id="admin-table-body" class="divide-y divide-gray-200 dark:divide-gray-700"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_0.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
+    </div>
+    <div id="modal-body" class="p-4 md:p-6 overflow-y-auto space-y-6 text-sm md:text-base"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database;
+window.firebaseRef = ref;
+window.firebasePush = push;
+window.firebaseRunTransaction = runTransaction;
+window.firebaseGet = get;
+
+// ============ TELEGRAM NOTIFICATION ============
+const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE'; 
+const TG_CHAT_ID = 'YOUR_CHAT_ID_HERE';     
+
+async function sendTelegramNotification(message) {
+    if (TG_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TG_CHAT_ID === 'YOUR_CHAT_ID_HERE') return;
+    try {
+        const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
+        await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: TG_CHAT_ID, text: message, parse_mode: 'HTML' })
+        });
+    } catch(e) { console.error("Telegram error", e); }
+}
+
+// ============ 100 OBJECTIVE QUESTIONS (Mathematics 2027) ============
+const questions = [
+    {id:1, q:"If f(x) = (2x−3)/(3x+4), x ≠ −4/3, then (f∘f)(x) =", o:["x","(2x−3)","(4x−6)/(3x+4)","None of these"], a:"A"},
+    {id:2, q:"If f(x+1/x) = x²+1/x² then f(x) = ; x≠0", o:["x²","(x²−1)","(x²−2)","None of these"], a:"C"},
+    {id:3, q:"tan⁻¹(√3) − sec⁻¹(−2) =", o:["π/3","−π/3","2π/3","π"], a:"B"},
+    {id:4, q:"sin(π/3 − sin⁻¹(−√3/2)) =", o:["√3/2","1","1/√2","1/2"], a:"B"},
+    {id:5, q:"cos(cos⁻¹(−√3/2) + π/6) =", o:["1","−1","√3/2","1/√3"], a:"A"},
+    {id:6, q:"sin⁻¹(2x/(1+x²)) + sin⁻¹(2y/(1+y²)) = ; |x|<1, |y|<1", o:["tan⁻¹((x+y)/(1−xy))","(1/2)tan⁻¹((x+y)/(1−xy))","2tan⁻¹((x+y)/(1−xy))","2tan⁻¹((x−y)/(1+xy))"], a:"C"},
+    {id:7, q:"cot⁻¹(√(1−x²)/x) + cot⁻¹(x/√(1−x²)) = ; x∈(0,1)", o:["1","x","1/x","π"], a:"D"},
+    {id:8, q:"sin(2cos⁻¹(−3/5)) =", o:["24/25","−24/25","−8/25","8/25"], a:"B"},
+    {id:9, q:"cos(sin⁻¹(3/5) + sin⁻¹(4/5)) =", o:["63/65","33/65","−33/65","−63/65"], a:"C"},
+    {id:10, q:"cot⁻¹(−1/5) = θ ⇒ sinθ =", o:["5/√26","5/√24","−15/√26","15/√26"], a:"C"},
+    {id:11, q:"If [2x 4] [x; −8] = [0], then x =", o:["4","−4","16","Both (A) and (B)"], a:"D"},
+    {id:12, q:"If A = [[ab, b²],[−a², −ab]], then A² =", o:["[[2ab, b²+a²],[a²+b², 2ab]]","[[0,0],[0,0]]","[[a,b],[b,a]]","[[b(a+b), b²a²],[−b²a², −b(a+b)]]"], a:"B"},
+    {id:13, q:"If 2A + B + X = O, where A = [[−1,2],[3,4]] and B = [[3,−2],[1,5]] then X =", o:["[[−1,2],[7,13]]","[[1,2],[7,13]]","[[−1,−2],[−7,−13]]","None of these"], a:"A"},
+    {id:14, q:"[[2x−y, 5],[3, y]] = [[6, 5],[3, −2]] ⇒ x =", o:["−2","2","4","−4"], a:"B"},
+    {id:15, q:"If A = [[cosα, −sinα],[sinα, cosα]] then A·A′ =", o:["[[cos2α, sin2α],[sin2α, cos2α]]","[[1,0],[0,1]]","[[0,0],[0,0]]","[[cos2α, −sin2α],[sin2α, cos2α]]"], a:"B"},
+    {id:16, q:"A = [[1,−1],[−1,1]] ⇒ A² =", o:["2A","4A","3A","A"], a:"A"},
+    {id:17, q:"|1 −1; y x| + (x−y) =", o:["2x","2x−2y","0","2x+2y"], a:"A"},
+    {id:18, q:"|x 15; 4 4x| − |4x 4; 5 x| =", o:["40","−40","80","−80"], a:"B"},
+    {id:19, q:"|1 √3 √3+1; 2 4 6; 3 7 10| =", o:["√3−70","0","13+5√3","35"], a:"B"},
+    {id:20, q:"If 7 and 2 are two roots of the equation |x 3 7; 2 x 2; 7 6 x| = 0 then the third root is", o:["−9","14","1/2","None of these"], a:"A"},
+    {id:21, q:"λ[[a,b],[c,d]] =", o:["[[λa, λb],[λc, λd]]","[[λa, b],[c, d]]","[[λa, b],[λc, d]]","[[λa, b],[λc, λd]]"], a:"A"},
+    {id:22, q:"If a, b, c are in A.P. then |x+1 x+2 x+a; x+2 x+3 x+b; x+3 x+4 x+c| =", o:["3","−3","0","None of these"], a:"C"},
+    {id:23, q:"|a a x; a a a; b x b| = 0 ⇒ x =", o:["a, −b","−a, b","a, b","4a+4b"], a:"A"},
+    {id:24, q:"If OA→ = 2i−j+k, OB→ = i−3j−5k then |OA→ × OB→| =", o:["8i+11j−5k","√210","√40","sinθ"], a:"B"},
+    {id:25, q:"(a→−b→) × (a→+b→) =", o:["a→×b→","2(a→×b→)","a→²−b→²","2b→×a→"], a:"B"},
+    {id:26, q:"(i−1/2j+3k)⋅(2i+j−1/2k) =", o:["2","4","0","1"], a:"C"},
+    {id:27, q:"(2i−3j+2k)⋅(i+4j+5k) =", o:["24","4","0","−24"], a:"C"},
+    {id:28, q:"If a→ and b→ are any two vectors then (a→×b→)² =", o:["(a→)²(b→)²−(a→⋅b→)²","(a→)²(b→)²+(a→⋅b→)²","(a→⋅b→)²","(a→)²(b→)²"], a:"A"},
+    {id:29, q:"If a→=i−j+k, b→=i+2j−k, c→=3i+pj+5k are coplanar, then p =", o:["6","−6","2","−2"], a:"B"},
+    {id:30, q:"|xi|+|yj|+|zk| =", o:["√(x²+y²+z²)","√(x+y+z)","x²+y²+z²","x+y+z"], a:"A"},
+    {id:31, q:"a→, b→, c→ will be coplanar, if", o:["(a→⋅b→)c→=0","a→⋅(b→×c→)=0","a→×(b→×c→)=0→","a→⋅(b→+c→)=0"], a:"B"},
+    {id:32, q:"1/(|i|+|j|+|k|) =", o:["1/√3","1/3","1","√3"], a:"B"},
+    {id:33, q:"The direction cosines of x-axis are", o:["x, 0, 0","1, 0, 0","0, 1, 0","0, 0, 1"], a:"B"},
+    {id:34, q:"The direction cosines of i+j+k are", o:["(1/3, 1/3, 1/3)","(1/√3, 1/√3, 1/√3)","(√3, √3, √3)","(1, 1, 1)"], a:"B"},
+    {id:35, q:"If equation of a plane is x+2y+3z+4=0, then the direction ratio of the normal to the plane is", o:["2,3,4","1,2,4","1,2,3","1/4, 1/2, 3/2"], a:"C"},
+    {id:36, q:"Equation of a plane parallel to the x-axis is", o:["y=p","x+z=p","x=p","x=0"], a:"A"},
+    {id:37, q:"The coordinate of the foot of the perpendicular from the origin to the plane 3x+4y−5z=25 are", o:["(3/2, 2, −5/2)","(3, 4, 0)","(6, 8, −10)","(0, 0, −5)"], a:"A"},
+    {id:38, q:"The foot of the perpendicular from the origin to a plane is (1,1,1), then the equation of the plane is", o:["x+y+z=4√3","x+y+z=3","x+y+z=√3","x+2y−z=2"], a:"B"},
+    {id:39, q:"If the points A(−1,3,2), B(−4,2,−2) and C(5,5,λ) are collinear then λ =", o:["5","7","8","10"], a:"C"},
+    {id:40, q:"The vector equation of the x-axis is", o:["r→=i","r→=j+k","r→=λi","None of these"], a:"C"},
+    {id:41, q:"Which of the following is an objective function?", o:["Z=2x+3y","x>0","y>0","None of these"], a:"A"},
+    {id:42, q:"The maximum value of 11x+2y subject to constraints x+y≤7, x≥0, y≥0 is", o:["77","14","0","−14"], a:"A"},
+    {id:43, q:"The minimum value of Z=3x−4y subject to constraints x+y≤5, x≥0, y≥0 is", o:["0","15","−20","20"], a:"C"},
+    {id:44, q:"∫ dx/√(1−4x²) =", o:["sin⁻¹(2x)+K","(1/2)sin⁻¹(2x)+K","2sin⁻¹(2x)+K","(1/2)sin⁻¹x+K"], a:"B"},
+    {id:45, q:"∫ dx/(5x−4) =", o:["log(5x−4)+K","(1/5)log(x−4/5)+K","5log(5x−4)+K","−(1/5)log(5x−4)+K"], a:"B"},
+    {id:46, q:"∫ x dx/(1+x⁴) =", o:["(1/2)log(1+x⁴)+K","(1/2)tan⁻¹(x²)+K","2tan⁻¹(x²)+K","tan⁻¹(x²)+K"], a:"B"},
+    {id:47, q:"∫ x dx/√(x²−a²) =", o:["2√(x²−a²)+K","√(x²−a²)+K","(1/2)√(x²−a²)+K","sin⁻¹(x/a)+K"], a:"B"},
+    {id:48, q:"∫ eˣ/√(1−e²ˣ) dx =", o:["sin⁻¹(eˣ)+K","2√(1−e²ˣ)+K","(1/2)sin⁻¹(eˣ)+K","sin⁻¹(e²ˣ)+K"], a:"A"},
+    {id:49, q:"∫ log x dx =", o:["x log x + K","x log x − x + K","log(x²/2)+K","Both (B) & (C)"], a:"D"},
+    {id:50, q:"∫ eˣ(√x + 1/(2√x)) dx =", o:["eˣ·1/(2√x)+K","eˣ·√x+K","2eˣ√x+K","(1/2)eˣ√x+K"], a:"B"},
+    {id:51, q:"∫₀¹ x³/(1+x⁴) dx =", o:["(1/4)log2","4log2","(1/4)log(1/2)","(1/2)log2"], a:"A"},
+    {id:52, q:"∫ (0!)/(0!+1!) dx =", o:["x+K","(1/2)x+K","2x+K","K"], a:"B"},
+    {id:53, q:"∫(x⁴+4x³+6x²+4x+1) dx =", o:["x⁵/5+x⁴+2x³+2x²+x+K","(x+1)⁴/4+K","(x+1)⁵/5+K","Both (A) & (C)"], a:"D"},
+    {id:54, q:"∫₀¹ (1 + nC₁x + nC₂x² + nC₃x³ + ... + nCₙxⁿ) dx =", o:["(1+n)","2ⁿ","(2ⁿ⁺¹−1)/(n−1)","(2ⁿ⁺¹−1)/(n+1)"], a:"D"},
+    {id:55, q:"∫₀^(π/2) dx/(1+tan²x) =", o:["0","1","π/2","π/4"], a:"D"},
+    {id:56, q:"∫₁^(e³) π sin(π log x)/x dx =", o:["1","−1","2","−2"], a:"C"},
+    {id:57, q:"∫₀^π dx/(a²−2a cos x+1) = ; 0<a<1", o:["π/(1−a²)","π/(a²−1)","2π/(a²−1)","3π/4"], a:"A"},
+    {id:58, q:"lim_{n→∞} Σ_{r=1}^n (n+r)/(n²+r²) =", o:["π/4 − (1/2)log2","π/4 + (1/2)log2","π/4 + log2","π/2 + (1/2)log2"], a:"B"},
+    {id:59, q:"∫_{−π/2}^{π/2} cos x dx =", o:["−2","2","0","1"], a:"B"},
+    {id:60, q:"∫₁³ x² dx =", o:["26","26/3","−26/3","13/3"], a:"B"},
+    {id:61, q:"∫ (1/x²)e^(−1/x) dx =", o:["−e^(−1/x)+K","e^(−1/x)+K","−e^(−1/x)/x+K","e^(−1/x)/x+K"], a:"B"},
+    {id:62, q:"P(A/B) =", o:["10/35","4/7","2/5","4/14"], a:"B"},
+    {id:63, q:"P(B/A) =", o:["2/5","2/3","4/7","2/7"], a:"A"},
+    {id:64, q:"P(A∩B) =", o:["22/10","2/5","1/5","4/5"], a:"C"},
+    {id:65, q:"P(A′) =", o:["8/5","2/5","3/7","3/10"], a:"D"},
+    {id:66, q:"P(B′) =", o:["17/10","3/10","2/5","8/5"], a:"B"},
+    {id:67, q:"P(A′∩B′) =", o:["19/10","1/10","3/10","13/10"], a:"B"},
+    {id:68, q:"P(A′)+P(B′) =", o:["7/10","14/10","1/10","12/10"], a:"A"},
+    {id:69, q:"P(A′/B′) =", o:["1/3","2/3","1/6","1/4"], a:"B"},
+    {id:70, q:"P(B′/A′) =", o:["1/4","1/3","2/3","1/5"], a:"B"},
+    {id:71, q:"∫₀¹ sin⁻¹(2x/(1+x²)) dx =", o:["π/2−log2","(1/2)(π/2−log2)","π/2+log2","π−2log2"], a:"A"},
+    {id:72, q:"∫_π^(2π) |sin x| dx =", o:["0","1","2","−2"], a:"C"},
+    {id:73, q:"∫₁² |x²−3x+2| dx =", o:["−1/6","1/6","1/3","2/3"], a:"B"},
+    {id:74, q:"∫_{−a}^a log((a−x)/(a+x)) dx =", o:["2a","a","0","1"], a:"C"},
+    {id:75, q:"∫_{−π}^π x⁴ sin x dx =", o:["2π","π","0","1"], a:"C"},
+    {id:76, q:"∫₀^(π/4) log(1+tan x) dx =", o:["π/4","(π/4)log2","(π/8)log2","0"], a:"C"},
+    {id:77, q:"∫_{−a}^a |x|/x dx =", o:["0","2a","2a³/3","−2a"], a:"A"},
+    {id:78, q:"∫_{−π}^π (sin⁶¹x + x¹²³) dx =", o:["2π","0","π/2","π/124"], a:"B"},
+    {id:79, q:"∫_{−1}^1 log(x+√(x²+1)) dx =", o:["log(1/2)","log2","(1/2)log2","0"], a:"D"},
+    {id:80, q:"∫₀^(π/2) log cos x dx =", o:["(π/2)log2","−(π/2)log2","−(π/2)log(1/2)","−(π/2)log(π)"], a:"B"},
+    {id:81, q:"∫₀^(π/2) log(tan x) dx =", o:["π/2","0","π","π/4"], a:"B"},
+    {id:82, q:"d/dx[cos⁻¹((x²−1)/(x²+1))] =", o:["2/(1+x²)","−2/(1+x²)","2x/(1+x²)","−2x/(1+x²)"], a:"A"},
+    {id:83, q:"d/dx[sin⁻¹(3x−4x³)] =", o:["−3/√(1−x²)","3/√(1−x²)","4/√(1−x²)","1/(3√(1−x²))"], a:"B"},
+    {id:84, q:"d/dx[log x³ + 3x log x + 3] =", o:["1/x³ + 3 + 3log x","3/x + 3 + log x","3(1/x + log x + 1)","3/x + 3log x + 1"], a:"C"},
+    {id:85, q:"d/dx[sin⁻¹x + cos⁻¹x + sin 2x] =", o:["π/2 + sin 2x","sin 2x","cos 2x","−sin 2x"], a:"D"},
+    {id:86, q:"d/dx[e^(2x) + 2eˣ + 1] =", o:["(eˣ+1)²","2(eˣ+1)","(2e^(2x)+2eˣ)","e^(2x)/2 + 2eˣ"], a:"C"},
+    {id:87, q:"d/dx[lim_{n→1} (xⁿ⁺¹)/(x+1)] =", o:["1","1/2","n/2","0"], a:"B"},
+    {id:88, q:"Solution of the differential equation x dy + y dx = 0 is", o:["x²/2 + y²/2 = K","xy = K","x²/2 + y² = K","x + y = K"], a:"B"},
+    {id:89, q:"Integrating factor of the differential equation dy/dx + (1/x)tan y = (1/x²)tan y·sin y is", o:["−1/x","x","1/x","−x"], a:"C"},
+    {id:90, q:"Integrating factor of the differential equation dy/dx + x sin 2y = x³ cos²y is", o:["eˣ","e^(x²)","e^(x²/2)","e^(2x²)"], a:"C"},
+    {id:91, q:"Solution of the differential equation (x dy − y dx)/(xy) = 0 is", o:["x = Ky","x²/2 − y²/2 = K","log x = Ky","xy² = log K"], a:"A"},
+    {id:92, q:"d/dx[lim_{x→1} (xⁿ−aⁿ)/(x−a)] =", o:["n a^(n−1)","n x^(n−1)","1","0"], a:"A"},
+    {id:93, q:"d/dx[log(cos²x·x⁴)] =", o:["−2tan x + 4/x","−2tan x + 4/x","2tan x + 4/x","−tan x + 4/x"], a:"B"},
+    {id:94, q:"If x²y³ = (x+y)⁵ ⇒ dy/dx =", o:["−y/x","x/y","−x/y","y/x"], a:"D"},
+    {id:95, q:"d/dx[(nC₀ + nCₙ)x] =", o:["1","0","2","−2"], a:"C"},
+    {id:96, q:"d/dx[x²·0! + 2x·0! + 1] =", o:["0","(x+1)²","2(x+1)","1"], a:"C"},
+    {id:97, q:"d/dx[log₉x] =", o:["1/x","log x/log 9","1/(x log_e 9)","1/(9x)"], a:"C"},
+    {id:98, q:"∫(log_y x · log_x y) dz =", o:["x+K","y+K","z+K","xyz+K"], a:"C"},
+    {id:99, q:"d/dx(1+2+3+...+n) =", o:["n(n+1)/2","1","0","(1/2)[2n+1]"], a:"C"},
+    {id:100, q:"d/dx[π − sin⁻¹x − cos⁻¹x] =", o:["π/2","1","0","−2"], a:"C"}
+];
+
+// ============ 30 SHORT ANSWER QUESTIONS ============
+const shortQuestions = [
+    {q:"Q1. If f: R→R such that f(x) = 3x−4 then find f⁻¹(x).", a:"Let y = 3x−4 ⇒ x = (y+4)/3. So f⁻¹(x) = (x+4)/3."},
+    {q:"Q2. Examine whether the function f: R→R is one-one (injective) if f(x) = x², x∈R.", a:"f(x) = x² is not one-one because f(2) = f(−2) = 4. Different inputs give same output."},
+    {q:"Q3. Prove that tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)), when xy < 1.", a:"Let tan⁻¹x = α, tan⁻¹y = β. Then tan(α+β) = (tanα+tanβ)/(1−tanαtanβ) = (x+y)/(1−xy). Since xy<1, α+β lies in (−π/2, π/2), so α+β = tan⁻¹((x+y)/(1−xy))."},
+    {q:"Q4. Solve for x: cot⁻¹x + sin⁻¹(1/√5) = π/4.", a:"sin⁻¹(1/√5) = tan⁻¹(1/2). So cot⁻¹x = π/4 − tan⁻¹(1/2) = tan⁻¹(1) − tan⁻¹(1/2) = tan⁻¹((1−1/2)/(1+1/2)) = tan⁻¹(1/3). Thus x = 3."},
+    {q:"Q5. Prove that sin⁻¹(√x/√(x+a)) = tan⁻¹(√(x/a)).", a:"Let θ = sin⁻¹(√x/√(x+a)). Then sinθ = √x/√(x+a). Construct right triangle: opposite = √x, hypotenuse = √(x+a), adjacent = √a. So tanθ = √x/√a = √(x/a). Hence θ = tan⁻¹(√(x/a))."},
+    {q:"Q6. Find the value of x, when |x 7; x x| + |x 4; 2 2x| = −8.", a:"|x 7; x x| = x²−7x. |x 4; 2 2x| = 2x²−8. Sum = 3x²−7x−8 = −8 ⇒ 3x²−7x = 0 ⇒ x(3x−7)=0 ⇒ x=0 or x=7/3."},
+    {q:"Q7. Find the value of the determinant |29 26 22; 25 31 27; 63 54 46|.", a:"Apply R3 → R3 − R1 − R2: |29 26 22; 25 31 27; 9 −3 −3|. Expand: 29(−93+81) − 26(−75+243) + 22(−75−279) = 29(−12) − 26(168) + 22(−354) = −348 − 4368 − 7788 = −12504."},
+    {q:"Q8. Find x, y, z and w, when 3[[x,y],[z,w]] = [[x,6],[−1,2w]] + [[4,x+y],[z+w,3]].", a:"3x = x+4 ⇒ x=2. 3y = 6+x+y ⇒ 2y = 8 ⇒ y=4. 3z = −1+z+w ⇒ 2z−w = −1. 3w = 2w+3 ⇒ w=3. Then 2z−3 = −1 ⇒ z=1. So x=2, y=4, z=1, w=3."},
+    {q:"Q9. If A = [[1,−1],[−1,1]], then find A³.", a:"A² = [[2,−2],[−2,2]] = 2A. A³ = A²·A = 2A·A = 2A² = 4A = [[4,−4],[−4,4]]."},
+    {q:"Q10. If A = [[2],[4],[3]] and B = [2 3 4], (if possible) then find AB and BA.", a:"AB = [[4,6,8],[8,12,16],[6,9,12]] (3×3 matrix). BA = [2·2+3·4+4·3] = [4+12+12] = [28] (1×1 matrix)."},
+    {q:"Q11. If G is the centroid of △ABC, prove that GA→ + GB→ + GC→ = 0→.", a:"Let position vectors of A, B, C be a→, b→, c→. Centroid G has position vector (a→+b→+c→)/3. GA→ = a→ − G, GB→ = b→ − G, GC→ = c→ − G. Sum = (a→+b→+c→) − 3G = 0. Hence proved."},
+    {q:"Q12. Find the modulus of the vector 2i−7j+3k.", a:"|v| = √(2²+(−7)²+3²) = √(4+49+9) = √62."},
+    {q:"Q13. Find the direction cosines of the vector 5i−j+2k.", a:"|v| = √(25+1+4) = √30. Direction cosines: (5/√30, −1/√30, 2/√30)."},
+    {q:"Q14. Prove that the planes 4x−3y+9z=0 and 3x−5y−3z=5 are perpendicular to each other.", a:"Normal vectors: n₁ = (4,−3,9), n₂ = (3,−5,−3). Dot product = 12+15−27 = 0. Since dot product is zero, planes are perpendicular."},
+    {q:"Q15. Find the direction ratios and the direction cosines of the line joining the points (−1,3,2) and (2,3,5).", a:"Direction ratios: (2−(−1), 3−3, 5−2) = (3, 0, 3). |d| = √(9+0+9) = 3√2. Direction cosines: (3/(3√2), 0, 3/(3√2)) = (1/√2, 0, 1/√2)."},
+    {q:"Q16. Prove that two straight lines whose direction ratios are (2,3,4) and (5,−6,2) are perpendicular to each other.", a:"Dot product = 2·5 + 3·(−6) + 4·2 = 10 − 18 + 8 = 0. Since dot product is zero, lines are perpendicular."},
+    {q:"Q17. Maximize: Z = 2x+5y subject to x+y≤4, x≥0, y≥0.", a:"Vertices: (0,0) Z=0; (4,0) Z=8; (0,4) Z=20. Maximum Z = 20 at (0,4)."},
+    {q:"Q18. Minimize: Z = −3x+3y subject to x+2y≤8, x≥0, y≥0.", a:"Vertices: (0,0) Z=0; (8,0) Z=−24; (0,4) Z=12. Minimum Z = −24 at (8,0)."},
+    {q:"Q19. If P(A∩B)=1/3, P(B)=1/2 and P(A∪B)=11/12 then show that events A and B are not independent.", a:"P(A∪B) = P(A)+P(B)−P(A∩B) ⇒ 11/12 = P(A)+1/2−1/3 ⇒ P(A) = 11/12−1/6 = 9/12 = 3/4. P(A)·P(B) = (3/4)(1/2) = 3/8 ≠ 1/3 = P(A∩B). Hence not independent."},
+    {q:"Q20. If P be probability and A is any event then show that P(A′) = 1−P(A).", a:"A and A′ are mutually exclusive and exhaustive events. P(A∪A′) = P(A)+P(A′) = 1. Therefore P(A′) = 1−P(A)."},
+    {q:"Q21. Integrate: ∫ sec x dx.", a:"∫ sec x dx = log|sec x + tan x| + K."},
+    {q:"Q22. Evaluate: ∫ dx/√(x²−9).", a:"∫ dx/√(x²−9) = log|x + √(x²−9)| + K."},
+    {q:"Q23. Integrate: ∫ dx/(81x²+1).", a:"∫ dx/(81x²+1) = (1/9)tan⁻¹(9x) + K."},
+    {q:"Q24. Find the value: ∫₀^(π/2) (cosθ + sinθ)² dθ.", a:"(cosθ+sinθ)² = 1+sin2θ. ∫₀^(π/2)(1+sin2θ)dθ = [θ − cos2θ/2]₀^(π/2) = (π/2 + 1/2) − (0 − 1/2) = π/2 + 1."},
+    {q:"Q25. Find dy/dx, when y = √(sin√2x).", a:"y = (sin√2x)^(1/2). dy/dx = (1/2)(sin√2x)^(−1/2)·cos√2x·√2 = (√2 cos√2x)/(2√(sin√2x))."},
+    {q:"Q26. Find dy/dx, when y = x log(xy).", a:"y = x(log x + log y). Differentiating: dy/dx = log(xy) + x(1/x + (1/y)dy/dx) = log(xy) + 1 + (x/y)dy/dx. So dy/dx(1−x/y) = log(xy)+1 ⇒ dy/dx = y(log(xy)+1)/(y−x)."},
+    {q:"Q27. Find the gradients at those points of the curve x²−2y²=8 where x=4.", a:"Differentiating: 2x−4y dy/dx = 0 ⇒ dy/dx = x/(2y). At x=4: 16−2y²=8 ⇒ y²=4 ⇒ y=±2. Gradient = 4/(2·2) = 1 at y=2; gradient = 4/(2·(−2)) = −1 at y=−2."},
+    {q:"Q28. Solve: x dy/dx − y = 2x²y.", a:"dy/dx − y/x = 2xy. This is linear in y? No, it's Bernoulli. Let v = 1/y? Actually: dy/dx − y/x = 2xy. Divide by y: (1/y)dy/dx − 1/x = 2x. Let u = log y: du/dx − 1/x = 2x. IF = e^(−∫1/x dx) = 1/x. Solution: u/x = ∫2x·(1/x)dx = 2x + C. So log y = 2x² + Cx."},
+    {q:"Q29. Solve: tan y dx + tan x dy = 0.", a:"Separating variables: dx/tan x + dy/tan y = 0 ⇒ cot x dx + cot y dy = 0. Integrating: log|sin x| + log|sin y| = log C ⇒ sin x·sin y = C."},
+    {q:"Q30. Find dy/dx, if y = log(x²y).", a:"y = 2log x + log y. Differentiating: dy/dx = 2/x + (1/y)dy/dx ⇒ dy/dx(1−1/y) = 2/x ⇒ dy/dx = 2y/(x(y−1))."}
+];
+
+// ============ 8 LONG ANSWER QUESTIONS ============
+const longQuestions = [
+    {q:"Q31. Prove that cos⁻¹((cosθ+cosφ)/(1+cosθcosφ)) = 2tan⁻¹(tan(θ/2)·tan(φ/2)).", a:"Let t = tan(θ/2)·tan(φ/2). Using cosθ = (1−tan²(θ/2))/(1+tan²(θ/2)), simplify LHS to get cos⁻¹((1−t²)/(1+t²)) = 2tan⁻¹(t) = RHS. Hence proved."},
+    {q:"Q32. Prove that [[cosθ, −sinθ],[sinθ, cosθ]] = [[1, −tan(θ/2)],[tan(θ/2), 1]] × [[1, tan(θ/2)],[−tan(θ/2), 1]]⁻¹.", a:"Compute RHS: Let A = [[1,−t],[t,1]], B = [[1,t],[−t,1]] where t=tan(θ/2). B⁻¹ = (1/(1+t²))[[1,−t],[t,1]]. AB⁻¹ = (1/(1+t²))[[1−t², −2t],[2t, 1−t²]] = [[cosθ, −sinθ],[sinθ, cosθ]]. Hence proved."},
+    {q:"Q33. Find dy/dx, when y+x = sin(y+x).", a:"Let u = y+x. Then u = sin u. Differentiating: du/dx = cos u·du/dx ⇒ du/dx(1−cos u) = 0. Since u≠constant, du/dx = 0 only if 1−cos u=0. But generally, y+x = sin(y+x) gives dy/dx = −1 + cos(y+x)(1+dy/dx) ⇒ dy/dx = (cos(y+x)−1)/(1−cos(y+x)) = −1."},
+    {q:"Q34. Solve: (1+y²)dx = (tan⁻¹y − x)dy.", a:"Rearrange: dx/dy + x/(1+y²) = tan⁻¹y/(1+y²). This is linear in x. IF = e^(∫1/(1+y²)dy) = e^(tan⁻¹y). Solution: x·e^(tan⁻¹y) = ∫tan⁻¹y·e^(tan⁻¹y)/(1+y²)dy. Let t=tan⁻¹y: = ∫t e^t dt = (t−1)e^t + C. So x = (tan⁻¹y − 1) + C e^(−tan⁻¹y)."},
+    {q:"Q35. Integrate: ∫(x+1)/√(x²−x+1) dx.", a:"Write x+1 = (1/2)(2x−1) + 3/2. ∫(x+1)/√(x²−x+1) dx = (1/2)∫(2x−1)/√(x²−x+1) dx + (3/2)∫dx/√(x²−x+1) = √(x²−x+1) + (3/2)log|x−1/2+√(x²−x+1)| + C."},
+    {q:"Q36. Find the coordinates of the point where the line joining the points P(1,−2,3) and Q(4,7,8) cuts the xy-plane.", a:"Line: (x−1)/3 = (y+2)/9 = (z−3)/5 = t. At xy-plane, z=0 ⇒ 3+5t=0 ⇒ t=−3/5. x = 1+3(−3/5) = −4/5. y = −2+9(−3/5) = −37/5. Point: (−4/5, −37/5, 0)."},
+    {q:"Q37. Maximize: Z = 60x+15y subject to x+y≤50, 3x+y≤90; x,y≥0.", a:"Vertices: (0,0) Z=0; (50,0) Z=3000; (0,50) Z=750; intersection of x+y=50 and 3x+y=90: 2x=40 ⇒ x=20, y=30, Z=60(20)+15(30)=1200+450=1650. Maximum Z=3000 at (50,0)."},
+    {q:"Q38. If a coin is tossed n times, find the probability that tail appears an odd number of times.", a:"P(odd tails) = (1/2)[1 − (1−2p)ⁿ] where p = probability of tail = 1/2. So P = (1/2)[1 − 0ⁿ] = 1/2 for n≥1. (For n=0, P=0)."}
+];
+
+const TOTAL = questions.length;
+const LETTERS = ['A','B','C','D'];
+let userName = "", userAnswers = new Array(TOTAL).fill(null);
+let clickHistory = {};
+let timeLeft = 50 * 60;
+let timerInterval = null, startTime = 0, submitted = false;
+let userIP = "Fetching...", userLocation = "Unknown", ipSource = "-";
+let deviceDetails = {};
+let behavioralData = { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
+let globalAdminData = [];
+let currentModalUserIndex = -1;
+let currentModalFilter = 'all'; 
+let hasNotified53 = false;
+
+if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+}
+window.toggleDarkMode = function() {
+    document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+};
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){
+  let safe = esc(text);
+  safe = safe.replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>');
+  return safe.replace(/\n/g,'<br>');
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById('short-ans-container').innerHTML = shortQuestions.map(dq => `
+        <div class="p-4 rounded-xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm mb-3">
+            <p class="font-bold text-gray-800 dark:text-gray-200 mb-2 whitespace-pre-line">${dq.q}</p>
+            <div class="text-sm text-gray-700 dark:text-gray-300 bg-blue-50 dark:bg-blue-900/30 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+        </div>
+    `).join('');
+    document.getElementById('long-ans-container').innerHTML = longQuestions.map(dq => `
+        <div class="p-4 rounded-xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm mb-3">
+            <p class="font-bold text-gray-800 dark:text-gray-200 mb-2 whitespace-pre-line">${dq.q}</p>
+            <div class="text-sm text-gray-700 dark:text-gray-300 bg-blue-50 dark:bg-blue-900/30 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+        </div>
+    `).join('');
+});
+
+// ============ HARDWARE & FORENSICS ============
+function getCanvasFingerprint() {
+    try {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.textBaseline = "top";
+        ctx.font = "14px 'Arial'";
+        ctx.fillStyle = "#f60";
+        ctx.fillRect(125, 1, 62, 20);
+        ctx.fillStyle = "#069";
+        ctx.fillText("Studycare, testing fingerprint!", 2, 15);
+        return btoa(canvas.toDataURL()).slice(-30);
+    } catch(e) { return "Blocked"; }
+}
+
+async function getAudioFingerprint() {
+    try {
+        const context = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100, 44100);
+        const oscillator = context.createOscillator();
+        oscillator.type = 'triangle';
+        oscillator.frequency.setValueAtTime(10000, context.currentTime);
+        const compressor = context.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-50, context.currentTime);
+        oscillator.connect(compressor);
+        compressor.connect(context.destination);
+        oscillator.start(0);
+        const buffer = await context.startRendering();
+        return buffer.getChannelData(0).slice(4500, 5000).reduce((acc, val) => acc + Math.abs(val), 0).toString().slice(-10);
+    } catch(e) { return "Blocked"; }
+}
+
+async function getHardwareDetails() {
+    let model = '';
+    let ua = navigator.userAgent;
+
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+        try {
+            const hints = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion']);
+            if (hints.model && hints.model.trim() !== "") model = hints.model;
+        } catch (e) { console.log("Hints blocked:", e); }
+    }
+
+    if (!model || model === "K" || model === "Unknown") {
+        if (/iPhone/i.test(ua)) model = "Apple iPhone";
+        else if (/iPad/i.test(ua)) model = "Apple iPad";
+        else if (/Macintosh/i.test(ua)) model = "Apple Mac";
+        else if (/Android/i.test(ua)) {
+            const m1 = ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);
+            if (m1 && m1[1] && m1[1] !== "K" && !m1[1].includes("wv")) {
+                model = m1[1].trim();
+            } else {
+                const m2 = ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/);
+                if (m2 && m2[1] !== "K") model = m2[1].trim();
+            }
+        } else if (/Windows NT/i.test(ua)) model = "Windows PC";
+        else if (/Linux/i.test(ua)) model = "Linux Device";
+    }
+    
+    if (!model || model === "K") model = "Privacy Blocked (Unknown)";
+
+    let battery = "API Blocked";
+    try {
+        if (navigator.getBattery) {
+            const bat = await navigator.getBattery();
+            battery = `${Math.round(bat.level * 100)}% ${bat.charging ? '(Charging)' : ''}`;
+        }
+    } catch(e) {}
+
+    let net = "Unknown";
+    try {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn) net = `${conn.effectiveType || ''} | ${conn.downlink || '?'}Mbps | RTT: ${conn.rtt || '?'}ms`;
+    } catch(e) {}
+
+    let gpu = "Unknown";
+    try {
+        const gl = document.createElement('canvas').getContext('webgl');
+        const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+        if (dbg) gpu = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
+    } catch(e) {}
+
+    deviceDetails = { 
+        ua, model, 
+        platform: navigator.platform || '-', 
+        screen: `${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, 
+        cores: navigator.hardwareConcurrency || '-',
+        memory: navigator.deviceMemory ? navigator.deviceMemory + 'GB' : '-',
+        lang: navigator.language || '-', 
+        tz: Intl.DateTimeFormat().resolvedOptions().timeZone || '-',
+        battery, net, gpu,
+        canvasHash: getCanvasFingerprint(),
+        audioHash: await getAudioFingerprint()
+    };
+}
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu', () => { behavioralData.rightClicks++; });
+document.addEventListener('copy', () => { behavioralData.copyAttempts++; });
+
+async function getIPAndLocation() {
+  const sources = [
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip, city:d.city, region:d.region, country:d.country_name, org:d.org, src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip, city:d.city, region:d.region, country:d.country, org:d.connection?.isp, src:'ipwho.is'})}
+  ];
+  for (const s of sources) {
+    try {
+      const r = await fetch(s.url);
+      if (!r.ok) continue;
+      const d = await r.json();
+      const m = s.map(d);
+      if (m.ip) {
+        userIP = m.ip;
+        userLocation = `${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,'');
+        ipSource = m.src;
+        deviceDetails.ipOrg = m.org || '-';
+        return;
+      }
+    } catch(e) {}
+  }
+  userIP = "Blocked"; ipSource = "none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async () => {
+  try {
+    const counterRef = window.firebaseRef(window.firebaseDB, 'global_counter');
+    const res = await window.firebaseRunTransaction(counterRef, c => (c || 0) + 1);
+    if (!res.committed) return;
+    const visitorNum = res.snapshot.val();
+    const resultsRef = window.firebaseRef(window.firebaseDB, 'maths_paper2027_results');
+    
+    await window.firebasePush(resultsRef, {
+      name: `User ${visitorNum}`, event: "Website Visit",
+      score:0, correct:0, wrong:0, unattempted:0, timeTaken:"-", totalClicks:0,
+      ip: userIP, ipSource, location: userLocation,
+      deviceModel: deviceDetails.model || 'Unknown',
+      deviceDetails, behavioralData,
+      timestamp: new Date().toLocaleString(), ts: Date.now(),
+      answers: {}, clickHistory: {}
+    });
+
+    sendTelegramNotification(`🚨 <b>New Visitor!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
+
+  } catch(e) { console.error("Visit log error", e); }
+});
+
+window.tc = 0; window.tt;
+document.getElementById('main-title').addEventListener('click', () => {
+  window.tc++;
+  if (window.tc === 1) window.tt = setTimeout(() => window.tc = 0, 1500);
+  else if (window.tc === 4) { clearTimeout(window.tt); window.tc = 0; window.openAdminPanel(); }
+});
+
+window.startQuiz = function() {
+  userName = document.getElementById('username').value.trim();
+  if (!userName) { alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions();
+  window.updateProgress();
+  startTime = Date.now();
+  window.startTimer();
+};
+
+window.renderAllQuestions = function() {
+  const container = document.getElementById('all-questions-container');
+  let html = '';
+  questions.forEach((q, index) => {
+    let optionsHTML = q.o.map((opt, i) => `
+      <label class="block relative mb-2 cursor-pointer group">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30 dark:group-hover:bg-blue-900/20">
+          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-sm font-bold text-gray-600 dark:text-gray-300 mr-3 transition-colors">${LETTERS[i]}</span>
+          <span class="text-sm md:text-base text-gray-700 dark:text-gray-300 leading-snug">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html += `
+      <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 dark:border-gray-700 border-l-4 border-l-primary question-card" data-qindex="${index}">
+        <div class="font-semibold text-gray-800 dark:text-gray-100 mb-4 text-sm md:text-base leading-relaxed">Q${index + 1}. ${fmtQuestion(q.q)}</div>
+        <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML = html;
+};
+
+window.switchTab = function(tab) {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.remove('bg-primary', 'text-white');
+    btn.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-800', 'dark:text-gray-200');
+  });
+  document.getElementById('tab-'+tab).classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-800', 'dark:text-gray-200');
+  document.getElementById('tab-'+tab).classList.add('bg-primary', 'text-white');
+
+  document.getElementById('all-questions-container').classList.add('hidden');
+  document.getElementById('short-container').classList.add('hidden');
+  document.getElementById('long-container').classList.add('hidden');
+
+  if (tab === 'obj') {
+    document.getElementById('all-questions-container').classList.remove('hidden');
+  } else if (tab === 'short') {
+    document.getElementById('short-container').classList.remove('hidden');
+  } else {
+    document.getElementById('long-container').classList.remove('hidden');
+  }
+};
+
+window.selectOption = function(qi, letter) {
+  if (submitted) return;
+  userAnswers[qi] = letter;
+  if (!clickHistory[qi]) clickHistory[qi] = [];
+  const timeSpent = startTime ? Math.floor((Date.now() - startTime)/1000) : 0;
+  clickHistory[qi].push({ opt: letter, time: timeSpent });
+  window.updateProgress();
+
+  const attempted = userAnswers.filter(a => a !== null).length;
+  if (attempted === 53 && !hasNotified53) {
+      hasNotified53 = true;
+      alert("⚠️ NOTICE: Bihar Board me sirf 50 MCQ hi attempt karne hain! Aapne abhi tak 53 attempt kar liye hain. Kripya dhyan rakhein.");
+      sendTelegramNotification(`⚠️ <b>Alert!</b> ${userName} ne 53 questions attempt kar liye hain.`);
+  }
+};
+
+window.updateProgress = function() {
+  const done = userAnswers.filter(a => a !== null).length;
+  document.getElementById('progress').innerText = `(${done}/${TOTAL})`;
+};
+
+window.startTimer = function() {
+  const display = document.getElementById('timer-display');
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      alert("Time up! Test submitted.");
+      window.submitQuiz(true, "Timeout");
+      return;
+    }
+    timeLeft--;
+    const m = Math.floor(timeLeft / 60);
+    const s = timeLeft % 60;
+    display.innerText = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+  }, 1000);
+};
+
+window.promptSubmit = function() {
+    if (submitted) return;
+    const left = userAnswers.filter(a => a === null).length;
+    let msg = "Are you sure you want to submit your test?";
+    if (left > 0) {
+        msg = `You left ${left} questions unattempted. Are you sure you want to submit?`;
+    }
+    if (confirm(msg)) {
+        window.submitQuiz(true, "Manual Submit");
+    }
+};
+
+window.submitQuiz = function(force, reason = "Manual") {
+  if (submitted) return;
+  clearInterval(timerInterval);
+  submitted = true;
+
+  let score = 0, correct = 0, wrong = 0, skipped = 0;
+
+  questions.forEach((q, i) => {
+    const ua = userAnswers[i];
+    if (ua === null) { skipped++; }
+    else if (ua === q.a) { score += 1; correct++; }
+    else { wrong++; }
+  });
+
+  const percentage = Math.round((score / TOTAL) * 100);
+
+  const scoreDisp = document.getElementById('inline-score-display');
+  scoreDisp.classList.remove('hidden');
+  document.getElementById('inline-score').innerText = score;
+  document.getElementById('inline-percentage').innerText = percentage + '%';
+  document.getElementById('inline-correct').innerText = `✅ ${correct}`;
+  document.getElementById('inline-wrong').innerText = `❌ ${wrong}`;
+  document.getElementById('inline-left').innerText = `⚪ ${skipped}`;
+
+  questions.forEach((q, index) => {
+    const card = document.querySelector(`.question-card[data-qindex="${index}"]`);
+    if (!card) return;
+    const labels = card.querySelectorAll('.option-label');
+    const ua = userAnswers[index];
+
+    labels.forEach((label, optIdx) => {
+      const letter = LETTERS[optIdx];
+      label.style.pointerEvents = 'none';
+      label.classList.remove('group-hover:border-primary/50', 'group-hover:bg-blue-50/30', 'dark:group-hover:bg-blue-900/20');
+
+      if (letter === q.a) {
+        label.classList.add('option-correct');
+        if (!label.querySelector('.badge-correct')) {
+          const badge = document.createElement('span');
+          badge.className = 'badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full';
+          badge.textContent = '✓ Correct';
+          label.appendChild(badge);
+        }
+      } else if (ua === letter && letter !== q.a) {
+        label.classList.add('option-wrong');
+        if (!label.querySelector('.badge-wrong')) {
+          const badge = document.createElement('span');
+          badge.className = 'badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full';
+          badge.textContent = '✗ Your Answer';
+          label.appendChild(badge);
+        }
+      }
+    });
+  });
+
+  const btn = document.getElementById('submit-btn');
+  if (btn) {
+    btn.innerText = "✅ Test Submitted";
+    btn.disabled = true;
+    btn.classList.add('opacity-60', 'cursor-not-allowed');
+  }
+
+  scoreDisp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  const secs = Math.floor((Date.now() - startTime) / 1000);
+  const tTaken = `${Math.floor(secs / 60)}m ${secs % 60}s`;
+  let totalClicks = 0;
+  Object.values(clickHistory).forEach(arr => totalClicks += arr.length);
+
+  const resultsRef = window.firebaseRef(window.firebaseDB, 'maths_paper2027_results');
+  window.firebasePush(resultsRef, {
+    name: userName, event: "Test Submitted",
+    score, correct, wrong, unattempted: skipped, timeTaken: tTaken,
+    totalClicks,
+    ip: userIP, ipSource, location: userLocation,
+    deviceModel: deviceDetails.model || 'Unknown',
+    deviceDetails, behavioralData,
+    submitReason: reason,
+    timestamp: new Date().toLocaleString(), ts: Date.now(),
+    answers: userAnswers, clickHistory
+  }).catch(e => console.error("Save error:", e));
+
+  sendTelegramNotification(`📝 <b>Test Submitted!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
+};
+
+window.openAdminPanel = function() {
+  ['start-screen','result-screen','quiz-screen'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  document.getElementById('admin-screen').classList.remove('hidden');
+  window.loadAdminData();
+};
+
+window.loadAdminData = function() {
+  const tb = document.getElementById('admin-table-body');
+  tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef = window.firebaseRef(window.firebaseDB, 'maths_paper2027_results');
+  window.firebaseGet(dbRef).then(snapshot => {
+    if (!snapshot.exists()) {
+      tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return;
+    }
+    globalAdminData = [];
+    snapshot.forEach(c => {
+      const val = c.val();
+      if (val && typeof val === 'object') {
+        val._key = c.key;
+        globalAdminData.push(val);
+      }
+    });
+    globalAdminData.sort((a,b) => (b.ts||0)-(a.ts||0));
+    renderAdminTable(globalAdminData);
+  }).catch(e => {
+    tb.innerHTML = `<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`;
+  });
+};
+
+function renderAdminTable(data) {
+  const tb = document.getElementById('admin-table-body');
+  let html = '';
+  data.forEach((d) => {
+    const originalIndex = globalAdminData.indexOf(d);
+    const eventBadge = d.event === 'Website Visit'
+      ? '<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>'
+      : '<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    
+    const ts = d.behavioralData ? d.behavioralData.tabSwitches : 0;
+    const tsColor = ts > 3 ? 'text-red-500 font-bold' : (ts > 0 ? 'text-orange-500 font-bold' : 'text-gray-500');
+    const modelStr = d.deviceModel || (d.deviceDetails ? d.deviceDetails.model : 'Unknown');
+
+    html += `
+      <tr class="cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors border-b border-gray-100 dark:border-gray-700" onclick="openUserModal(${originalIndex})">
+        <td class="p-3 text-xs text-gray-500 dark:text-gray-400">${esc(d.timestamp)}</td>
+        <td class="p-3">${eventBadge}</td>
+        <td class="p-3 font-bold text-gray-800 dark:text-gray-200">${esc(d.name)}</td>
+        <td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+        <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td>
+        <td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+        <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks || 0)}</td>
+        <td class="p-3 ${tsColor}">${ts}</td>
+        <td class="p-3 text-xs text-gray-500 dark:text-gray-400">${esc(modelStr)}</td>
+      </tr>`;
+  });
+  tb.innerHTML = html;
+}
+
+window.filterAdminData = function() {
+  const query = document.getElementById('admin-search').value.toLowerCase();
+  const filtered = globalAdminData.filter(d => 
+    (d.name && d.name.toLowerCase().includes(query)) || 
+    (d.ip && d.ip.toLowerCase().includes(query)) ||
+    (d.deviceModel && d.deviceModel.toLowerCase().includes(query))
+  );
+  renderAdminTable(filtered);
+};
+
+window.openUserModal = function(index) {
+  currentModalUserIndex = index;
+  currentModalFilter = 'all';
+  renderUserModal();
+};
+
+window.renderUserModal = function() {
+  const user = globalAdminData[currentModalUserIndex];
+  if (!user) return;
+  const modal = document.getElementById('userModal');
+  const title = document.getElementById('modal-title');
+  const body = document.getElementById('modal-body');
+  title.innerText = `Forensics: ${user.name}`;
+
+  let answersArr = Array.isArray(user.answers) ? user.answers : [];
+  let clickHist = user.clickHistory || {};
+  let correctList = [], wrongList = [];
+  let highConfusionCount = 0;
+
+  for (const [qi, clicks] of Object.entries(clickHist)) {
+    if (!Array.isArray(clicks) || clicks.length === 0) continue;
+    if (clicks.length >= 4) highConfusionCount++;
+  }
+
+  let questionsData = [];
+  if (user.event === 'Test Submitted' && answersArr.length) {
+    answersArr.forEach((ans, i) => {
+      const q = questions[i];
+      if (!q) return;
+      const qNum = i + 1;
+      const ch = clickHist[i] || [];
+      let status = 'skipped';
+      if (ans === q.a) { correctList.push(qNum); status = 'correct'; }
+      else if (ans) { wrongList.push(qNum); status = 'wrong'; }
+      
+      questionsData.push({ q, ans, qNum, status, ch });
+    });
+  }
+
+  const bd = user.behavioralData || { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
+  const dd = user.deviceDetails || {};
+  const finalModel = user.deviceModel || dd.model || "Unknown Device";
+
+  let html = `
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-xl border border-blue-200 dark:border-blue-800 text-center">
+            <div class="text-xs text-blue-600 dark:text-blue-400 font-bold mb-1">Tab Switches</div>
+            <div class="text-2xl font-black ${bd.tabSwitches > 2 ? 'text-red-500' : 'text-blue-700 dark:text-blue-300'}">${bd.tabSwitches}</div>
+        </div>
+        <div class="bg-orange-50 dark:bg-orange-900/20 p-3 rounded-xl border border-orange-200 dark:border-orange-800 text-center">
+            <div class="text-xs text-orange-600 dark:text-orange-400 font-bold mb-1">Right Clicks</div>
+            <div class="text-2xl font-black text-orange-700 dark:text-orange-300">${bd.rightClicks}</div>
+        </div>
+        <div class="bg-red-50 dark:bg-red-900/20 p-3 rounded-xl border border-red-200 dark:border-red-800 text-center">
+            <div class="text-xs text-red-600 dark:text-red-400 font-bold mb-1">Copy Attempts</div>
+            <div class="text-2xl font-black text-red-700 dark:text-red-300">${bd.copyAttempts}</div>
+        </div>
+        <div class="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-xl border border-purple-200 dark:border-purple-800 text-center">
+            <div class="text-xs text-purple-600 dark:text-purple-400 font-bold mb-1">High Confusion</div>
+            <div class="text-2xl font-black text-purple-700 dark:text-purple-300">${highConfusionCount}</div>
+        </div>
+    </div>
+
+    <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+      <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+      <div class="space-y-2 text-sm">
+        <p><b>IP:</b> <span class="font-mono bg-gray-200 dark:bg-gray-800 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p>
+        <p><b>Location:</b> ${esc(user.location)}</p>
+        <p><b>ISP/Org:</b> ${esc(dd.ipOrg || '-')}</p>
+        <p><b>Connection:</b> ${esc(dd.net || '-')}</p>
+      </div>
+    </div>
+
+    <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+      <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+        <p class="text-lg font-bold text-gray-800 dark:text-gray-200 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+        <p><b>Platform:</b> ${esc(dd.platform || '-')}</p>
+        <p><b>Screen:</b> ${esc(dd.screen || '-')}</p>
+        <p><b>CPU Cores:</b> ${esc(dd.cores || '-')} | <b>RAM:</b> ${esc(dd.memory || '-')}</p>
+        <p><b>Battery:</b> ${esc(dd.battery || '-')}</p>
+        <p><b>Language:</b> ${esc(dd.lang || '-')} | <b>Timezone:</b> ${esc(dd.tz || '-')}</p>
+        <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu || '-')}</span></p>
+      </div>
+      <div class="mt-4 pt-3 border-t border-gray-200 dark:border-gray-700">
+          <p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p>
+          <div class="fingerprint-hash">${esc(dd.canvasHash || 'Not Collected')}</div>
+          <p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p>
+          <div class="fingerprint-hash">${esc(dd.audioHash || 'Not Collected')}</div>
+      </div>
+    </div>
+  `;
+
+  if (user.event === 'Test Submitted') {
+    html += `
+      <div class="bg-white dark:bg-gray-800 p-4 rounded-xl border-2 border-primary/30">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+            <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+            <div class="flex gap-2 w-full md:w-auto">
+                <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'all' ? 'bg-primary text-white border-primary' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-transparent'}">All (${questionsData.length})</button>
+                <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'correct' ? 'bg-green-500 text-white border-green-500' : 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-transparent'}">Correct (${correctList.length})</button>
+                <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'wrong' ? 'bg-red-500 text-white border-red-500' : 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 border-transparent'}">Wrong (${wrongList.length})</button>
+            </div>
+        </div>
+        <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div>
+      </div>
+    `;
+  } else {
+    html += `<div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800 text-sm text-blue-800 dark:text-blue-300 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+
+  body.innerHTML = html;
+  
+  if (user.event === 'Test Submitted') {
+      renderModalQuestions(questionsData);
+  }
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+};
+
+window.setModalFilter = function(filterType) {
+    currentModalFilter = filterType;
+    window.renderUserModal(); 
+};
+
+function renderModalQuestions(allData) {
+    const container = document.getElementById('modal-questions-container');
+    if (!container) return;
+
+    let filteredData = allData;
+    if (currentModalFilter === 'correct') filteredData = allData.filter(d => d.status === 'correct');
+    else if (currentModalFilter === 'wrong') filteredData = allData.filter(d => d.status === 'wrong');
+    
+    filteredData.sort((a, b) => a.qNum - b.qNum);
+
+    if (filteredData.length === 0) {
+        container.innerHTML = '<p class="text-gray-500 text-center py-4">No questions match this filter.</p>';
+        return;
+    }
+
+    let html = '';
+    filteredData.forEach(d => {
+        const { q, ans, qNum, status, ch } = d;
+        let statusBadge, rowBg, borderCol;
+        
+        if (status === 'correct') { statusBadge = `<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg = 'bg-green-50/50 dark:bg-green-900/10'; borderCol = 'border-green-200 dark:border-green-800'; }
+        else if (status === 'wrong') { statusBadge = `<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg = 'bg-red-50/50 dark:bg-red-900/10'; borderCol = 'border-red-200 dark:border-red-800'; }
+        else { statusBadge = `<span class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg = 'bg-gray-50 dark:bg-gray-800'; borderCol = 'border-gray-200 dark:border-gray-700'; }
+
+        let clickTraceStr = '—';
+        let timeSpentStr = '';
+        let isHigh = false;
+
+        if (ch.length) {
+            isHigh = ch.length >= 4;
+            const firstTime = ch[0].time;
+            const lastTime = ch[ch.length - 1].time;
+            timeSpentStr = `<span class="text-[10px] bg-gray-200 dark:bg-gray-700 px-1.5 py-0.5 rounded text-gray-600 dark:text-gray-300">⏱️ ${lastTime - firstTime}s spent</span>`;
+            
+            clickTraceStr = ch.map(c => {
+                const isObj = typeof c === 'object';
+                const opt = isObj ? c.opt : c;
+                const time = isObj ? ` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>` : '';
+                return `<span class="inline-block bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`;
+            }).join(' <span class="text-gray-400">➔</span> ');
+        }
+
+        html += `
+        <div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col gap-2">
+            <div class="flex justify-between items-start gap-2">
+                <div class="font-bold text-gray-800 dark:text-gray-100 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div>
+                <div class="flex flex-col items-end gap-1 flex-shrink-0">
+                    ${statusBadge}
+                    ${timeSpentStr}
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+                <div class="text-gray-600 dark:text-gray-400">
+                    <b>Your Answer:</b> ${ans ? `<span class="${status === 'wrong' ? 'hl-wrong' : 'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>` : '<span class="italic text-gray-400">Not Attempted</span>'}
+                </div>
+                <div class="text-gray-600 dark:text-gray-400">
+                    <b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span>
+                </div>
+            </div>
+
+            <div class="mt-2 pt-2 border-t border-gray-200 dark:border-gray-700/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+                <div class="text-[11px] text-gray-500 dark:text-gray-400 flex flex-wrap items-center gap-1">
+                    <b>Click Trace:</b> ${clickTraceStr}
+                </div>
+                ${isHigh ? `<span class="px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-[10px] font-bold shadow-sm animate-pulse">⚠️ HIGH GUESS / CONFUSION</span>` : ''}
+            </div>
+        </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+window.closeModal = function() {
+  const modal = document.getElementById('userModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+};
+
+window.exportToCSV = function() {
+    if (globalAdminData.length === 0) return alert("No data to export!");
+    let csvContent = "data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device\n";
+    globalAdminData.forEach(row => {
+        const escapedName = `"${row.name}"`;
+        const ts = row.behavioralData ? row.behavioralData.tabSwitches : 0;
+        const model = row.deviceModel || (row.deviceDetails ? row.deviceDetails.model : 'Unknown');
+        csvContent += `${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},${row.location},${model}\n`;
+    });
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "maths_paper2027_forensics.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+};
+</script>
+</body>
+</html>
